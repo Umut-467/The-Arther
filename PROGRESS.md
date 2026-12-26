@@ -61,3 +61,7 @@ Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kont
 
 ## Devam noktası 14
 Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter.svg özgün çizimleri eklendi. Bob eline yaslanıyor, nefes alıyor, göz kırpıyor ve uyukluyor. Tezgâhta buharlı fincan, kayıp ilanı ve paralar var. Yedi ürün, dolu yuva ve çıkış alanı güncellendi. Dokunma ile iksir, mükerrer ödeme engeli ve çıkış dahil ilk sahne koşusu 35/35. İlk anda göz kırpması karşılamadan 620 ms sonrasına alındı. Yeni sürümün kapsamlı test ve paketleri bekleniyor.
+
+## Devam noktası 15
+- Oyun kodu bf9281a. Godot kaynak ve Linux dağıtımında ayrı ayrı 104/104, yeniden başlatma 3/3. Sahne ve etkileşim koşusu 35/35, hareket ve ekran koşusu 40/40. Son gard görüntüsünde 99 piksel, cephe 392 piksel. Hedef genişliği 98×4, pozun dış sınırı hareketle değişiyor.
+- Win64, Linux x64 ve Android test çıktıları üretildi. APK v2/v3 imzası doğrulandı. Windows ve Android cihazda çalıştırılmadı. Oyun motorundan 290 karelik sessiz örnek kaydı alındı. TESTLER.md ve OYNA.md eklendi. Ek A raporu ve teslim arşivleri sırada.
