@@ -118,6 +118,7 @@ func syllable(h,ms,reaction=false):
 		data.encode_s16(i*2,int(data.decode_s16(i*2)*(limit-i)/130.))
 	sample.data=data
 	voice.stream=sample
+	voice.pitch_scale=1.
 	voice.volume_db=-7
 	voice.play()
 	speech_end=stamp+ms-5
@@ -127,3 +128,14 @@ func finish():
 	quiet()
 	song("")
 	loops.wind.stop()
+
+const SPEAKERS={"Bob":"csKingTalk","Satıcı":"csBoganHatTalkLP","Değirmenci":"csSuitStandTalkLP","Muhafız":"csGuardHappyTalkLP","Varron":"csNinjaTalkInterrogateLP","Bilinmeyen Adam":"csNinjaTalkInterrogateLP","Elena":"csVillagerTalk00LP"}
+func talk(who,ms):
+	if who in ["Jack","Track","Mena","Rossa"]:
+		syllable(["Jack","Track","Mena","Rossa"].find(who),ms)
+		return
+	voice.stream=bank[SPEAKERS.get(who,"csBoganBaldTalkLP")]
+	voice.pitch_scale=.69 if who in ["Varron","Bilinmeyen Adam"] else (.84 if who=="Bob" else 1.)
+	voice.volume_db=-7
+	voice.play()
+	speech_end=stamp+ms

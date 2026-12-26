@@ -129,7 +129,7 @@ func on_screen(x):
 	return x>=camera+14 and x<=camera+(568 if green else 626)
 
 func danger(pos):
-	if pos.x>=920 and pos.x<=990 and pos.y>=229:return "electric"
+	if pos.x>=(910 if green else 920) and pos.x<=(1010 if green else 990) and pos.y>=(258 if green else 229):return "electric"
 	return ""
 
 func nearest(direction):
@@ -335,11 +335,12 @@ func cleared():
 
 func _draw():
 	if not hero:return
-	for j in range(7):
+	for j in range(0 if green else 7):
 		rect(922+j*10,286+(j+n/80)%4,8,2,"56bbf7")
 		if n%1300>700:stroke(924+j*10,287,929+j*10,277+(j+n/70)%7,MINT,2)
-	plate(943,250,24,21,DARK,RED)
-	mid("!",943,250,24,15,GOLD)
+	if not green:
+		plate(943,250,24,21,DARK,RED)
+		mid("!",943,250,24,15,GOLD)
 
 	draw_shop()
 	timber(500,panel.position.y-4,55)

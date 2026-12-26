@@ -81,7 +81,8 @@ func update_actors():
 				a.modulate=Color.WHITE if j in p.d.heroes else Color("9692ac")
 		"map":
 			if g.theme<0:actor(p.d.hero,57,328,1.18)
-			else:actor(p.d.hero,96,313,1.2)
+			elif g.card_open:actor(p.d.hero,96,313,1.2)
+			else:actor(p.d.hero,320+(g.stage-(R.LEVELS[g.theme].size()-1)*.5)*114,91+g.stage%2*25,.77)
 		"skill":
 			var id=[6,9,13,15][g.selected]
 			var step=g.age%2100
@@ -150,7 +151,7 @@ func hit(x,y,w,h,id):
 	hits.append([Rect2(x,y,w,h),id])
 
 func btn(x,y,w,h,txt,id,style=0,sz=12,sym=-1):
-	var bg=["1e3255","ffbb36","1c4e61","442d48","1a233d"][style]
+	var bg=["31537e","ffbb36","1a6761","442d48","1a233d"][style]
 	var edge=["526a95","ffeb90","4dddcf","e6666d","354261"][style]
 	var ink=[TEXT,"341e33",MINT,"ffb696","8291a8"][style]
 	plate(x,y+3,w,h,DEEP,DEEP)
@@ -208,7 +209,7 @@ func title():
 	btn(338,y+53,230,40,"Ayarlar","settings",0,14)
 	if g.has_cheat:btn(14,310,152,30,"Hileli kayda dön","cheated",3,11)
 	btn(496,316,130,30,"Geliştirici","developer",0,11)
-	label("v0.2.0",348,326,10,DIM)
+	label("v0.2.1",348,326,10,DIM)
 	for j in 8:
 		var x=42+(j*109)%232
 		var v=posmod(t/18+j*61,156)
@@ -239,19 +240,28 @@ func world():
 		btn(221,58,200,32,"Yeşil Krallık","theme/0",1,13,13)
 		if g.scroll>0:btn(6,122,28,42,"<","scroll/-293",0,18)
 		if g.scroll<480:btn(606,122,28,42,">","scroll/293",0,18)
-		plate(14,249,350,98,"20364e",GOLD)
-		label("Test odası",92,257,15,GOLD)
-		icon(10 if R.LAB in p.d.done else 13,224,268,MINT)
-		var s=p.d.stats.get(R.LAB,p.d.run)
-		label("Süre  %s    Düşman  %d"%[R.time_text(s[0]),s[1]],92,281,10,TEXT)
-		label("Kutu  %d / 2       Sır  %d / 1"%[s[4],s[5]],92,298,10,TEXT)
-		label(R.NAMES[p.d.hero],92,316,12,MINT)
-		btn(249,269,104,53,"Oyna","room",1,15,13)
+		plate(14,249,350,98,"246568",GOLD)
+		if p.slot=="test":
+			label("Antrenman",92,257,15,GOLD)
+			btn(249,269,104,53,"Oyna","room",1,15,13)
+		else:
+			label("Yeşil Krallık",92,257,16,GOLD)
+			btn(241,269,112,53,"Etaplar","theme/0",1,15,13)
+		label(R.NAMES[p.d.hero],92,282,13,TEXT)
+		label("%d / 3 tamamlandı"%p.d.done.filter(func(x):return str(x).begins_with("1-")).size(),92,308,11,MINT)
 		btn(379,249,243,42,"Karakterler ve yükseltmeler","characters",2,12,17)
 		btn(379,300,243,42,"Başarımlar","badges",0,13,18)
 	else:
 		var i=g.theme
-		rect(0,53,640,307,"06142980")
+		rect(0,53,640,307,"06142932")
+		if i==0:
+			cut(3,48,113,95,86)
+			cut(4,488,83,75,102)
+			cut(3,356,186,63,60)
+			for u in range(130,490,12):
+				var y=185+sin(u*.023)*21
+				rect(u,y,19,9,"c48646")
+				rect(u,y,14,3,"f3c67e")
 		head(R.THEMES[i])
 		var total=R.LEVELS[i].size()
 		for j in total:
@@ -263,19 +273,19 @@ func world():
 		for j in total:
 			var x=320+(j-(total-1)*.5)*114
 			var y=106+j%2*25
-			if g.stage==j:
-				plate(x-35,y-34,70,68,GOLD,DEEP)
-				stroke(x,y+31,x,192,GOLD,3)
-			plate(x-31,y-30,62,60,DARK,GOLD if g.stage==j else DIM)
+			disc(x,y,24,"372533")
+			disc(x,y,21,GOLD if g.stage==j else DIM)
+			disc(x,y,18,"278879" if g.stage==j else "324052")
 			var unlocked=i==0 and p.unlocked(j+1)
 			if unlocked and j>0 and g.age<900:
 				var start=Vector2(x-114,106+(j-1)%2*25)
 				var pt=start.lerp(Vector2(x,y),minf(1,g.age/850.))
 				disc(pt.x,pt.y,5,MINT)
-			icon(10 if i==0 and "1-"+str(j+1) in p.d.done else (9 if j==total-1 else (13 if unlocked else 8)),x,y-10,MINT if unlocked else R.HUES[i])
-			mid("%d-%d"%[i+1,j+1],x-25,y+6,50,13)
+			icon(10 if i==0 and "1-"+str(j+1) in p.d.done else (9 if j==total-1 else (13 if unlocked else 8)),x,y-6,MINT if unlocked else R.HUES[i])
+			mid("%d-%d"%[i+1,j+1],x-25,y+2,50,11)
 			hit(x-35,y-34,70,68,"stage/"+str(j))
-		plate(28,185,584,162,DARK,GOLD)
+		if not g.card_open:return
+		plate(28,185,584,162,"215966",GOLD)
 		plate(42,200,107,132,"243d56","53728a")
 		mid(R.NAMES[p.d.hero],42,206,107,13,MINT)
 		label("%d-%d   %s"%[i+1,g.stage+1,R.LEVELS[i][g.stage]],166,200,18,GOLD)
@@ -330,7 +340,7 @@ func island(i,x,y):
 
 
 func characters():
-	rect(0,0,640,360,"323b77")
+	rect(0,0,640,360,"394996")
 	for i in 10:
 		for j in 4:icon(15,i*84+int(j%2)*41,j*82+78,"ffffff0c")
 	head("Karakterler")
@@ -340,23 +350,22 @@ func characters():
 		var x=37+i*144
 		var chosen=h==i
 		plate(x-2,60,137,114,DEEP,DEEP)
-		plate(x,62,133,108,"327abc" if chosen else ("344361" if i in p.d.heroes else "3b3b50"),GOLD if chosen else "6c79a6")
+		plate(x,62,133,108,"1798cc" if chosen else ("344361" if i in p.d.heroes else "3b3b50"),GOLD if chosen else "6c79a6")
 		rect(x+3,65,127,13,"ffffff13")
 		rect(x+4,140,125,27,"151b32ce")
 		mid(R.NAMES[i].to_upper(),x+4,144,125,13)
 		if i not in p.d.heroes:
 			icon(8,x+17,82,DIM)
-			label("Sahne %02d"%R.UNLOCK[i],x+61,67,9,DIM)
+			label(R.THEMES[[0,1,4,5][i]],x+32,67,9,DIM)
 		elif i==p.d.hero:
 			disc(x+17,81,12,DARK)
 			icon(10,x+17,81,MINT)
 		hit(x,62,133,110,"hero/"+str(i))
 	for i in 5:
 		var x=37+i*115
-		plate(x,181,108,55,"203e58" if i==g.category else "22263e",GOLD if i==g.category else "737eaa")
+		plate(x,181,108,55,"16777b" if i==g.category else "394973",GOLD if i==g.category else "737eaa")
 		hit(x,181,108,55,"cat/"+str(i))
-		var ico=5 if not i else (8 if i==4 and h!=0 else (7 if h==1 and i in [1,2] else 15))
-		icon(ico,x+17,200,GOLD)
+		perk([[0,1,2,3,4],[0,5,6,1,7],[0,1,3,9,7],[0,1,2,8,7]][h][i],x+17,200)
 		mid(R.TYPES[h][i],x+31,192,72,10,TEXT)
 		for j in 4:rect(x+8+j*24,218,20,10,"93ee50" if j<p.d.up[h][i] else "111327")
 	var idx=g.category
@@ -366,7 +375,7 @@ func characters():
 	if not locked:
 		label("Kostüm  %d / 2"%(p.d.skins[h]+1),31,255,10,DIM)
 		btn(28,277,164,30,"‹  "+(R.SKINS[h] if p.d.skins[h] else "Klasik")+"  ›","skin",0,11)
-	else:label("Sahne %02d ile açılır"%R.UNLOCK[h],28,272,12,DIM)
+	else:label(["","Kanalizasyonda açılır","Buz Dağları’nda açılır","Gökyüzü Filosu’nda açılır"][h],28,272,12,DIM)
 	var unit="%" if idx==4 and h else ""
 	label("Kademe  %d / 4"%n,221,255,11,DIM)
 	label("%s%d  →  %s%d"%[unit,vals[n],unit,vals[mini(4,n+1)]],219,275,18,GOLD)
@@ -472,7 +481,7 @@ func hud():
 		var passive=i==4 and (w<0 or w==5 and hero.reload_at>=0)
 		var pressed=g.keys.down[i] and not passive
 		var color="ecf6ff70" if passive else (GOLD if pressed else "fffdf2ec")
-		var radius=20 if i==4 else 26
+		var radius=22 if i==4 else 29
 		disc(q.x,q.y,radius,"10173263" if passive else ("11243de3" if pressed else "121b3299"))
 		if pressed:draw_arc(q,radius,0,TAU,36,Color(GOLD),2)
 		if i<2:
@@ -518,6 +527,10 @@ func shop():
 	for j in 7:
 		var x=271+89*(j%4)
 		var y=122+84*(j/4)
+		if not p.stocked(j):
+			icon(8,x+39,y+26,DIM)
+			mid("Kilitli",x,y+52,79,12,DIM)
+			continue
 		var full=(j==5 and p.d.heart) or (j==6 and p.d.potion)
 		mid(R.ITEMS[j],x,y,79,10,TEXT)
 		item_art(j,x+39,y+31,1.12)
@@ -616,3 +629,23 @@ func refresh():
 	if state!=hud_state or h.reload_at>=0:
 		hud_state=state
 		queue_redraw()
+
+func perk(k,x,y):
+	var patterns=[
+	[".rr.rr.","rwrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."],
+	["..wwww.",".wswsww",".wwwwww","wwsssss","wwwwww.",".sss..."],
+	["....ww.","....ww.","...wsw.","ggwwwww",".wwwwww","..sssss"],
+	["...g...","..ggg..",".ggggg.","..www..",".wwsww.",".wwwww.","..ssw.."],
+	[".b...b.","..www..","bwwswwb",".wwwww.","b.sws.b","..bbb.."],
+	["....bb.","sssssss","sbbbbbw","..ss...","..s...."],
+	[".g.g.g.","gwgwgwg","ggggggg","sssssss","ggggggg"],
+	["s.....s","swsssws","swwwwss",".sswss.",".swwws.","..sss.."],
+	["..sss..",".swwss.",".swbss.",".sssss.",".ggggg.","..rgr..","...r..."],
+	["..bb.ss",".b..gws","...g.ww","..g...s",".g...b.","g..bb.."]]
+	var colors={"r":RED,"g":GOLD,"b":MINT,"s":"8396b1","w":"fff9e2"}
+	var rows=patterns[k]
+	for pass_no in 2:
+		for j in rows.size():
+			for i in rows[j].length():
+				var c=rows[j][i]
+				if c!=".":rect(x+i*3-11+pass_no,y+j*3-11+pass_no,5-2*pass_no,5-2*pass_no,DEEP if pass_no==0 else colors[c])

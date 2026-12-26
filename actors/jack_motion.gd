@@ -24,7 +24,10 @@ static func sample(r,p):
 	if r.title_pose:return p
 	if m==0 and r.air==0 and run<0:
 		if r.gun<0:
-			p[3].y+=sin(r.clock*.0052)*.78
+			var breath=sin(r.clock*.0052)
+			p[0].y+=breath*.66
+			p[2].y+=breath*.56
+			p[3].y+=breath*.78
 			p[4].x+=sin(r.clock*.0052)*.5
 		return p
 	if run>=0 and r.air==0:
@@ -40,6 +43,10 @@ static func sample(r,p):
 		else:
 			p=[Vector2(0,-21),Vector2(0,-11),Vector2(2,-35),Vector2(-16,-31),Vector2(18,-23),Vector2(-11,-14),Vector2(12,-4)]
 	if m==0:
+		if run>=0 and r.turn>0:
+			p[0]+=Vector2(-6,3)*r.turn
+			p[2]+=Vector2(-7,3)*r.turn
+			p[5].x-=4*r.turn
 		if r.gun in [0,1]:
 			var k=clampf(1.-r.shot_age/210.,0.,1.)
 			p[3]=Vector2(-4,-20).lerp(Vector2(24,-26),k)
@@ -91,6 +98,9 @@ static func sample(r,p):
 		if age<t1:
 			var impact=sin((age-t0)/(t1-t0)*PI)
 			target[2].x+=impact*1.2
+			target[0].x+=impact*2.1
+			target[1].x+=impact*1.35
+			target[5].y-=impact*2
 			if m==4:target[3].y-=impact*3
 			return target
 		var recovery=clampf((age-t1)/float(data[4]),0.,1.)

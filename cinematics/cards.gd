@@ -19,7 +19,7 @@ signal finished
 
 func start(h,mixer):
 	mix=mixer
-	cards=[[h,["Sargılar sıkı. Bakalım hedefler hazır mı?","Hücreler hazır. Sırada şarjör deneyi var.","Baltam hazır. Hedefleri biraz açalım!","Gözlük tamam, jet tamam... Uçuyoruz!"][h],3000],[6,"Bir şey mi dedin?",1500],[h,"Bob?!",600]]
+	cards=[[h,["Sargılar sıkı. Bakalım hedefler hazır mı?","Hücreler hazır. Sırada şarjör deneyi var.","Baltam hazır. Hedefleri biraz açalım!","Gözlük tamam, jet tamam... Uçuyoruz!"][h],700],[6,"Bir şey mi dedin?",400],[h,"Bob?!",200]]
 	done=false
 	index=0
 	advance()
@@ -75,7 +75,7 @@ func tick(dt):
 	elapsed+=dt
 	wait+=dt
 	visible_skip=wait<3000
-	var ms=maxi(0,elapsed-120)
+	var ms=maxi(0,elapsed)
 	var n=mini(line.length(),int(ceil(ms*line.length()/duration)))
 	if ms>=duration:
 		shown=line.length()
@@ -95,6 +95,7 @@ func tick(dt):
 			next=until+randi_range(gaps[0],gaps[1])
 			check=i+randi_range(2,4)
 			mouth=2
-			mix.syllable(h,voice_len,line.ends_with("?!"))
+			if speaker==6:mix.talk("Bob",voice_len)
+			else:mix.syllable(h,voice_len,line.ends_with("?!"))
 	shown=n
 

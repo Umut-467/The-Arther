@@ -31,6 +31,7 @@ var mag=0
 var reload_at=-1
 var reload_step=0
 var dir=1
+var turned=-500
 var hurt=-5000
 var heavy=false
 var protect=0
@@ -327,7 +328,9 @@ func tick(now,dt,input):
 	shoot_tick()
 	var x=int(input.down[1])-int(input.down[0])
 	if not mobile():x=0
-	if x and move_id==0:dir=x
+	if x and move_id==0:
+		if x!=dir:turned=n
+		dir=x
 	var floor_before=is_on_floor()
 	if heavy and not floor_before and n-hurt>=280 and n-hurt<480:hurt=n-279
 	var blocker=room.nearest(x)
@@ -392,6 +395,7 @@ func sync():
 	var m=0
 	var age=0
 	rig.walk=n-run_start if run_start>=0 else -1
+	rig.turn=clampf(1.-(n-turned)/145.,0,1)
 	rig.air=0 if is_on_floor() else (1 if velocity.y<-40 else (3 if h==0 and velocity.y<=30 else 2))
 	rig.mood=3 if n-hurt<280 else (2 if hp<=p.stat(0)*.2 else int(hp<=p.stat(0)*.5))
 	rig.gun=display

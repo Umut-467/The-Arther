@@ -2,7 +2,48 @@ extends "res://actors/target.gd"
 var dash_hits={}
 var strike_id
 var walked=-1
-var height_lock=0
+var last_jump=-1200
+var last_dodge=-5000
+var cooldown=3000
+var observed=-5000
+var start_pos=Vector2.ZERO
+var goal_pos=Vector2.ZERO
+func travel(mode,destination):
+	stop_joke()
+	set_state(mode)
+	start_pos=position
+	goal_pos=destination
+	if mode=="roll":
+		last_dodge=n
+		cooldown=randi_range(3000,5000)
+		room.mix.cue("air",3)
+	else:last_jump=n
+
+func evade():
+	if type=="C" or n-last_dodge<cooldown or state!="idle":return false
+	var x=position.x+dir*78
+	if x<room.green.left_edge+19 or x>room.green.limit-1 or (x>915 and x<993):return false
+	if ground<259 and not room.green.has_floor(x,ground):return false
+	travel("roll",Vector2(x,ground))
+	return true
+
+func pursue(h):
+	if n-last_jump<760 or not h.is_on_floor():return false
+	var dy=h.position.y-ground
+	if abs(dy)<31:return false
+	var x=h.position.x-dir*26
+	if not room.green.has_floor(x,h.position.y):x=h.position.x
+	if abs(x-position.x)>147 or not room.green.has_floor(x,h.position.y):return false
+	if dy< -83:
+		for box in room.grounds:
+			if box[1]>=ground or ground-box[1]>81:continue
+			var step=clampf(x,box[0]+6,box[0]+box[2]-6)
+			if abs(step-position.x)<145:
+				travel("hop",Vector2(step,box[1]))
+				return true
+		return false
+	travel("hop",Vector2(x,round(h.position.y)))
+	return true
 func arrive(y):
 	n=room.n
 	ground=y
@@ -16,13 +57,15 @@ func arrive(y):
 	sync()
 
 func hit(value,source,attack):
-	if state=="drop":return false
+	if state in ["drop","roll"]:return false
 	if type=="C" and state!="rest" and (source-position.x)*dir>=0 and attack!=84:
 		room.mix.cue("block")
 		room.spark(position+Vector2(dir*19,-21),"f2b65a",175)
 		value*=.15
 	var accepted=super.hit(value,source,attack)
 	if accepted and available and type!="C":
+		position.x+=sign(position.x-source)*5
+		position.y=ground
 		pause_end=n+225
 		set_state("flinch")
 	elif accepted and not available:room.mix.cue("falling",3)
@@ -31,12 +74,27 @@ func hit(value,source,attack):
 func tick(now):
 	if state in ["fade","flight","held","flinch","down","rest"]:
 		super.tick(now)
-		if state=="idle" and ground!=260 and abs(position.x-613)>100 and abs(position.x-1340)>100:
+		if state=="idle" and ground!=260 and not room.green.has_floor(position.x,ground):
 			ground=260
 			position.y=260
 		return
 	n=now
 	state_age=n-start
+	if state in ["roll","hop"]:
+		var rolling=state=="roll"
+		var t=clampf(state_age/(380. if rolling else 520.),0,1)
+		position=start_pos.lerp(goal_pos,t)
+		position.y-=sin(t*PI)*(1 if rolling else 50)
+		if rolling:
+			rig.rotation=dir*TAU*t
+			rig.position.y=20*(cos(TAU*t)-1)
+		if t>=1:
+			rig.rotation=0
+			rig.position.y=0
+			ground=goal_pos.y
+			set_state("idle")
+		sync()
+		return
 	if state=="drop":
 		var f=clampf(state_age/500.,0,1)
 		position.y=lerpf(-35.,float(ground),f*f)
@@ -56,21 +114,24 @@ func tick(now):
 	walked=-1
 	if state=="idle":
 		if dx!=0:dir=1 if dx>0 else -1
-		if dist<285 and h.alive() and (dist<178 or type=="B" or room.n-due>0):
+		if dist<420 and h.alive() and (dist<178 or type=="B" or room.n-due>0):
 			if comedy:stop_joke()
-			if type=="B" and ground<260 and not line:
-				height_lock+=1
-				if height_lock>=175 or dist<30:
-					ground=260
-					position.y=260
+			if pursue(h):return
+			if type!="C" and dist<45 and h.move_id in [1,2,7,8,10,11,14,15] and h.start!=observed and h.n-h.start>=50:
+				observed=h.start
+				if randf()<[.10,.2,.25][room.stage_no-1] and evade():return
 			if visible_now and dist<{"A":41,"B":255,"C":119}[type] and line:
 				set_state("wind")
 				damage_done=false
 				dash_hits.clear()
 				room.mix.cue("alert",2,1.,-8)
-			elif dist>30 and ground==260:
+			elif dist>30:
 				var goal=position.x+dir*(.72 if type=="C" else .96)
-				if goal<918 or goal>991:
+				if ground<260 and not room.green.has_floor(goal,ground):
+					if n-last_jump>760:travel("hop",Vector2(goal+dir*24,260))
+				elif ground>=259 and goal>909 and goal<1011:
+					if n-last_jump>760:travel("hop",Vector2(1021 if dir>0 else 899,260))
+				else:
 					position.x=goal
 					walked=n
 		elif comedy:joke_tick()

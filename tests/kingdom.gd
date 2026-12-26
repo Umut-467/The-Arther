@@ -24,6 +24,9 @@ func scene(num):
 	var safety=0
 	while g.screen=="film" and g.movie.id==num and safety<400:
 		if safety==8:await snap("film"+str(num))
+		if num==1 and g.movie.frame in [64,65,108,109]:await snap("lab"+str(g.movie.frame))
+		if num==2 and g.movie.frame in [94,95]:await snap("bed"+str(g.movie.frame))
+		if num==5 and g.movie.frame in [114,115]:await snap("wave"+str(g.movie.frame))
 		g.movie.tick(130)
 		if g.movie.line!="":g.movie.tap(false)
 		safety+=1
@@ -43,6 +46,8 @@ func run():
 		g.act("theme/0")
 		expect(g.stage==stage,"current route "+str(stage))
 		await snap("map"+str(stage))
+		g.act("stage/"+str(stage))
+		if stage==0:await snap("routeCard")
 		g.act("green")
 		var room=g.room
 		var world=room.green

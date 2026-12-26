@@ -4,10 +4,27 @@ var tiles=R.GROUNDS
 var stage_no=0
 func _draw():
 	# Backdrop is rendered by the stage canvas in screen coordinates.
+	if stage_no:
+		if stage_no!=2:cut(3,299,101,198,160)
+		cut(4,1400,83,199,179)
+		if stage_no==3:cut(4,2702,81,145,180)
+		for x in [1819,1950]:
+			rect(x,166,8,95,"41232a")
+			rect(x+2,166,4,94,"ae6132")
+			stroke(x,209,x+(39 if x<1900 else -39),171,"6b3828",5)
+			stroke(x,137,x,166,"693020",6)
+		stroke(1819,140,1950,140,"562b24",4)
+		for x in range(1824,1949,18):stroke(x,141,x,166,"926145",2)
 	for g in tiles:
 		if g[3]>12:
 			deck(g[0],g[1],g[2],g[3])
 			rect(g[0],g[1]+g[3],g[2],32,"3f261e")
+		elif stage_no and g[0] in [225,1070,1700,2320,2580]:
+			rect(g[0],g[1],g[2],12,"2e2b39")
+			for x in range(g[0]+1,g[0]+g[2]-1,17):
+				var w=mini(16,g[0]+g[2]-x-1)
+				rect(x,g[1]+1,w,9,"887373")
+				rect(x,g[1]+1,w,3,"ecd5a6")
 		else:timber(g[0],g[1],g[2])
 	for x in [20,838,1540]:
 		rect(x,184,6,76,"45252a")

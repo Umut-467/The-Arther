@@ -172,7 +172,13 @@ func grant(w:int):
 	elif w==5: d.heart=true
 	else: d.potion=true
 
+func stocked(i):
+	if i>=5 or slot=="test" or d.stage==R.LAB:return true
+	var rank=int(d.stage.left(1))
+	return rank>=[1,1,2,4,6][i] and (i!=1 or d.stage!="1-1")
+
 func buy(i:int,now:int)->String:
+	if not stocked(i):return "Henüz açılmadı"
 	if now<busy_until: return ""
 	if (i==5 and d.heart) or (i==6 and d.potion): return "Yuva dolu"
 	if d.gold<R.COST[i]: return "Altın yetersiz"

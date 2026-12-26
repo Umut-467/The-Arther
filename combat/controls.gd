@@ -38,7 +38,7 @@ func pointer(id,pos,pressed,play,drag=false):
 		return
 	if play:
 		for i in 5:
-			if pos.distance_to(CENTERS[i])<=32:
+			if pos.distance_to(CENTERS[i])<=(32 if i==4 else 35):
 				if drag and fingers.get(id,-1)!=i:
 					if i>1 or fingers.get(id,5)>1:return
 					set_key(id,0,false)

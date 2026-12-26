@@ -236,3 +236,8 @@ func board(x,y,w,h,angle):
 			rect(px-1,py-1,1,1,"eac088")
 	draw_set_transform(Vector2.ZERO)
 
+
+const CAST=preload("res://art/castle.png")
+const CUTS=[Rect2(14,0,505,484),Rect2(548,26,445,431),Rect2(1016,0,520,485),Rect2(8,508,525,497),Rect2(580,487,386,531),Rect2(1100,487,341,537)]
+func cut(i,x,y,w,h):
+	draw_texture_rect_region(CAST,Rect2(x,y,w,h),CUTS[i])

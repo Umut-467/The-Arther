@@ -28,6 +28,8 @@ var gun=-1
 var shot_age=1000
 var flash=0
 var mouth=0
+var acting=""
+var turn=0.
 var mood=0
 var bubble=0
 var role=0
@@ -55,7 +57,7 @@ func pose(k,c,m,elapsed,now,dir=1):
 	# Retain idle/portrait commands until a visible pose changes.
 	var frame_key=clock/100 if m==0 and walk<0 and air==0 and shot_age>=220 else clock
 	if portrait:frame_key=int((clock+variant*620)%3300<95)
-	var key=[frame_key,k,c,m,dir,phase,flash,gun,mouth,mood,portrait,title_pose,variant,village,lower]
+	var key=[frame_key,k,c,m,dir,phase,flash,gun,mouth,acting,mood,portrait,title_pose,variant,village,lower]
 	if previous_pose==key:return
 	previous_pose=key
 	queue_redraw()
@@ -139,6 +141,8 @@ func arm(i,root,p):
 func head(p):
 	if kind==0:
 		var lag=sin((clock-65)*.012)*.19
+		if mode in [1,2,3,4,5,6]:lag-=.48*sin(PI*clampf(t/float(R.ms(mode)),0,1))
+		lag+=turn*.66
 		if mode==44 and t>750:lag=-.42
 		if not portrait:piece(2,p+Vector2(-10,-2),lag-(.23 if walk<0 else 0),1.,Color("b9739c") if alt else Color.WHITE)
 	piece(0,p,0,1.,Color("f4c093") if kind==1 else Color.WHITE)
@@ -249,9 +253,14 @@ func thought(x,y):
 			tile(-6,-6,13,13,skin);r(-6,-5,14,3,cloth);r(-4,2,10,2,INK)
 	draw_set_transform(Vector2.ZERO)
 
+const JACK_STEPS=preload("res://art/jackSteps.png")
 const MARCH=preload("res://art/march.png")
 func _draw():
-	if village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
+	if kind==0 and not alt and not portrait and not title_pose and acting=="" and not mood and not mouth and not flash and not mode and not air and gun<0 and not turn and clock%3300>=95:
+		var col=(walk/80)%5 if walk>=0 else (clock/100)%12
+		draw_texture_rect_region(JACK_STEPS,Rect2(-32,-58,72,62),Rect2(col*288,248 if walk>=0 else 0,288,248))
+		return
+	if mouth==0 and village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
 		var col=4+(walk/80)%8 if walk>=0 else (clock/136)%4
 		draw_texture_rect_region(MARCH,Rect2(-32,-58,72,62),Rect2(col*288,"ABC".find(village)*248,288,248))
 		return
@@ -503,6 +512,14 @@ func _draw():
 		left=joints[5]
 		right=joints[6]
 		Motion.streak(self)
+	if acting!="":
+		a=Vector2(-8,-11+wave*2)
+		b=Vector2(12,-13)
+		if acting=="pocket":
+			top+=Vector2(3,4)
+			a=Vector2(-3+wave*4,-10+wave*2)
+			b=Vector2(8,-11-wave*2)
+		elif mouth:b=Vector2(17,-20+wave*3)
 	var recoil=clampf(1.-shot_age/(180. if gun==4 else 124.),0.,1.)
 	if gun==2 and kind==0 and shot_age>=124 and shot_age<220:
 		# The wrists settle just below the aiming line, then lift back to it.

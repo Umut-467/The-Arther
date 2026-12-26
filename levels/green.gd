@@ -11,6 +11,9 @@ var room
 var level
 var waves
 var next=0
+var runner
+var roof_loot=[[334,146,20],[374,146,20],[414,146,20],[464,144,65],[1512,144,70],[1888,150,40]]
+var secret=false
 var stones=[]
 var last_draw=-1
 var boss
@@ -29,13 +32,23 @@ func setup(r):
 	r.grounds[1][2]=r.end_x+130-990
 	r.grounds[3]=[1220,212,176,12]
 	r.crates[1510]=200
-	r.pickups.append_array([[1370,3],[1570,7],[1810,2],[2000,4],[2150,7]])
+	r.pickups=[[350,5],[855,6],[1570,7]]
+	if level>1:r.pickups.append_array([[2130,6],[2380,7]])
+	if level==3:r.pickups.append_array([[2840,7],[3170,7],[3550,6]])
+	# A low step, an awning and two distinct landing heights per route.
+	r.grounds.append_array([[225,218,85,12],[311,159,174,12],[755,170,92,12],
+		[1070,221,74,12],[1424,162,160,12],[1700,222,80,12],[1820,166,134,12]])
 	if level>=2:
-		r.grounds.append([1940,197,210,12])
-		r.pickups.append_array([[2230,3],[2390,6],[2510,4]])
-	if level==3:
-		r.grounds.append([2590,204,153,12])
-		r.pickups.append_array([[2820,3],[2940,7],[3080,4],[3130,3],[3180,4],[3550,6]])
+		r.grounds.append_array([[1980,128,105,12],[2085,184,130,12],[2320,211,86,12]])
+	if level==3:r.grounds.append_array([[2580,203,125,12],[2710,149,128,12]])
+	# Ground-level stream and short mandatory crossing.
+	r.grounds[0][2]=910
+	r.grounds[1][0]=1010
+	r.grounds[1][2]-=20
+	r.grounds.append([952,236,28,12])
+	runner=AnimatableBody2D.new()
+	r.create_body(runner,[858,184,67,10])
+	runner.get_child(0).one_way_collision=true
 	for j in waves.size():
 		if cleared_wave(j):next=j+1
 		else:break
@@ -46,6 +59,27 @@ func setup(r):
 	decor.finish=r.end_x
 	decor.z_index=-2
 	r.add_child(decor)
+
+func has_floor(x,y):
+	for box in room.grounds:
+		if x>=box[0] and x<=box[0]+box[2] and abs(y-box[1])<4:return true
+	return false
+
+func separate(h):
+	for i in room.targets.size():
+		var e=room.targets[i]
+		if e.boss or e.state not in ["rest","flinch","idle","wind"] or not e.available:continue
+		if e.type=="C" and e.state=="wind":continue
+		for j in range(-1,i):
+			var b=h if j<0 else room.targets[j]
+			if j>=0 and b.state in ["flight","drop","roll","hop","held","fade"]:continue
+			if abs(e.position.y-b.position.y)>25:continue
+			var gap=e.position.x-b.position.x
+			var min_gap=(23 if j<0 else 25)*e.size_factor
+			if abs(gap)<min_gap:
+				var side=sign(gap) if gap else -e.dir
+				e.position.x+=side*minf(4.,min_gap-abs(gap))
+				if j>=0 and b.state=="idle":b.position.x-=side*1.5
 
 func cleared_wave(i):
 	for j in waves[i].length():
@@ -67,6 +101,9 @@ func spawn(i):
 		if wave[j]=="B" and i==2:
 			x=1340
 			elevation=212
+		if i==4 and j==1:
+			x=1889
+			elevation=166
 		if level==2 and i==0 and j==1:
 			x=613
 			elevation=212
@@ -87,6 +124,21 @@ func advance():
 	var h=room.hero
 	var p=room.profile
 	var x=h.position.x
+	runner.position.x=932+sin(room.n*.00172)*65
+	for item in roof_loot:
+		if abs(x-item[0])<20 and abs(h.position.y-item[1]-15)<23 and not p.d.ledger.has("roof%d"%item[0]):
+			if item[0]==464:p.grant(0)
+			if level>=2 and item[0]==1512:p.grant(1)
+			p.claim("roof%d"%item[0],item[2])
+			room.mix.cue("ammo")
+			room.gold_flash(h.position)
+	if p.d.ledger.has("box1510") and not secret:
+		secret=true
+		room.create_body(StaticBody2D.new(),[1560,210,89,12])
+		room.get_child(-1).get_child(0).one_way_collision=true
+	if secret and abs(x-1604)<24 and abs(h.position.y-210)<6 and not p.d.ledger.has("secretPath"):
+		p.claim("secretPath",110)
+		room.mix.cue("buy")
 	if room.n>=last_bird+6700:
 		last_bird=room.n
 		room.mix.cue("chirp" if next%2 else "bird",5,1.,-12)
@@ -117,6 +169,7 @@ func advance():
 		if room.targets.size()>0:
 			# Keep both sides of the fight reachable, even after long throws.
 			h.position.x=clampf(x,left_edge+18,limit)
+			separate(h)
 			for enemy in room.targets:
 				if enemy.state in ["idle","rest","down","flinch"]:
 					enemy.position.x=clampf(enemy.position.x,left_edge+19,limit-1)
@@ -144,13 +197,23 @@ func advance():
 		room.god.go("won")
 		room.mix.cue("done",3)
 		return
-	var dirty=next*100+stones.size()+room.targets.filter(func(e):return e.state in ["drop","wind"]).size()*1000
-	if dirty!=last_draw or stones.size() or level==3 and room.n%100<18 or room.targets.any(func(e):return e.state in ["drop","wind"]):
+	var dirty=next*100+stones.size()
+	if room.n/66!=int((room.n-17)/66) or dirty!=last_draw or stones.size() or level==3 and room.n%100<18 or room.targets.any(func(e):return e.state in ["drop","wind"]):
 		last_draw=dirty
 		queue_redraw()
 
 func _draw():
 	if not room:return
+	var ms=room.n
+	var cam=room.camera
+	timber_draw()
+	for item in roof_loot:
+		if abs(item[0]-cam-290)>330 or room.profile.d.ledger.has("roof%d"%item[0]):continue
+		if item[2]==20:coin(item[0]-6,item[1]-7,ms)
+		else:
+			plate(item[0]-14,item[1]-8,28,21,"a34a24","3e2532")
+			rect(item[0]-12,item[1]-3,24,4,GOLD)
+			rect(item[0]-3,item[1]-1,6,7,TEXT)
 	for s in stones:
 		disc(s[0].x,s[0].y,5,DEEP)
 		disc(s[0].x,s[0].y,3.6,"a3a6ae")
@@ -167,3 +230,19 @@ func _draw():
 				draw_set_transform(Vector2.ZERO)
 			elif e.state=="wind" and e.type=="C":
 				rect(e.position.x-104 if e.dir<0 else e.position.x,256,104,3,"ff492eac")
+
+func timber_draw():
+	var x=runner.position.x-33
+	var t=room.n*.003
+	if abs(room.camera+290-952)<425:
+		plate(x,179,67,10,"915227","40262c")
+		rect(x+3,180,61,2,GOLD)
+		for j in 4:rect(x+6+j*16,182,3,5,"d29a47")
+		rect(910,276,100,113,"287094")
+		for i in 10:
+			var y=273+sin(i+t)*3
+			rect(910+i*10,y,10,8,"65d8e5")
+			rect(910+i*10,y,7,2,TEXT)
+	if secret:
+		rect(1560,210,89,10,"ac713e")
+		if not room.profile.d.ledger.has("secretPath"):coin(1597,188,room.n)

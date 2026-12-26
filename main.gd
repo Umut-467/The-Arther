@@ -27,6 +27,7 @@ var message_end=0
 var has_main=false
 var has_cheat=false
 var theme=-1
+var card_open=false
 var stage=-1
 var selected=0
 var category=0
@@ -205,6 +206,7 @@ func act(id):
 				enter_room()
 		"theme":
 			theme=j
+			card_open=false
 			opened=now
 			stage=0
 			if j==0:
@@ -213,6 +215,7 @@ func act(id):
 			mix.cue("tap",3)
 		"stage":
 			stage=j
+			card_open=true
 			mix.cue("tap",3)
 		"overview":
 			theme=-1
@@ -244,7 +247,7 @@ func act(id):
 			p.options[key]=clampi(p.options[key]+int(part[2]),0,100)
 			p.settings()
 			mix.levels(p.options)
-			if j==2:mix.syllable(0,167)
+			if j==2:mix.talk("Bob",167)
 			else:mix.cue("tap",3)
 		"range":
 			p.options.range=j
@@ -360,7 +363,7 @@ func _physics_process(_delta):
 	elif screen=="film":movie.tick(delta)
 	elif screen=="dialogue":cards.tick(delta)
 	elif screen=="shop":
-		if age<delta*2 and age>=delta:mix.syllable(0,167)
+		if age<delta*2 and age>=delta:mix.talk("Bob",167)
 		if shop_exit>=0 and now-shop_exit>=250:go("play")
 	mix.tick(now,screen in ["film","dialogue"],screen=="play" and room and room.hero.position.x>990 and not room.cleared())
 	ui.update_actors()
