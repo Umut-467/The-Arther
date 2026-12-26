@@ -21,6 +21,7 @@ var phase=0
 var walk=-1
 var air=0
 var gun=-1
+var shot_age=1000
 var flash=0
 var mouth=0
 var mood=0
@@ -121,8 +122,11 @@ func arm(i,root,p):
 	var elbow=root.lerp(p,.5)+Vector2(-3 if not i else 2,1 if raised else 3)
 	bend_limb(root,elbow,p,7 if kind in [0,5] else 5.2,"e68b4f" if not kind else cloth,"ffe097" if not kind else trim)
 	if kind in [2,5]:piece(13,root,0,.78 if kind==2 else .95)
+	if gun>=2:
+		bones[2+i].position=p
+		return
 	if not i and kind==5 and mode in [0,82,83]:
-		piece(14,p+Vector2(5,2),-.07)
+		piece(14,Vector2(18 if mode!=82 else 25,-13),-.07,.94)
 	else:
 		piece(9 if not kind else 10,p,0,1.1 if title_pose else 1.)
 	bones[2+i].position=p
@@ -135,14 +139,15 @@ func head(p):
 	piece(0,p,0,1.,Color("f4c093") if kind==1 else Color.WHITE)
 	var blink=(clock+variant*620)%3300<95 or mode in [26,52,53,64,74] or mood==3
 	for dx in [1,7]:
-		var pos=p+Vector2(dx,2 if kind==5 else 4)
-		if blink:
+		var pos=p+Vector2(dx,4)
+		if blink and kind<4:
 			band(pos-Vector2(1.6,.1),pos+Vector2(1.6,-.4),1.65,INK)
 		else:
-			band(pos-Vector2(0,2.1),pos+Vector2(0,2.1),5.55,"fffdf9")
-			band(pos+Vector2(.55,-2.7),pos+Vector2(.55,2.4),2.32,"18131a")
+			draw_rect(Rect2(pos-Vector2(2.7,4),Vector2(5.4,8)),Color("fffdf9"))
+			draw_rect(Rect2(pos-Vector2(1.8,4.6),Vector2(3.6,9.2)),Color("fffdf9"))
+			draw_rect(Rect2(pos-Vector2(.8,3.5),Vector2(2.4,7)),Color("18131a"))
 			if mood>0:band(pos+Vector2(-1,5),pos+Vector2(1,5),.85,shade)
-	if kind!=5:
+	if kind<=6:
 		var lip=p+Vector2(4,10.6)
 		if mouth or mode in [35,53,64,71,74]:
 			band(lip+Vector2(0,-.65),lip+Vector2(0,mouth*.55),3.7,INK)
@@ -181,15 +186,8 @@ func prop(id,x,y):
 			r(0,-1,16,3,WHITE)
 			r(0,1,12,2,"8faacf")
 			r(-2,-3,3,7,"de7c3c")
-		2,3,4,5:
-			var length=[0,0,15,23,28,24][id]
-			tile(-3,-5,length,9 if id==4 else 7,"475777")
-			r(-1,-4,length-4,2,"adbdda")
-			r(0,1,4,5,"392e46")
-			r(length-6,-5,5,6,accent)
-			r(length-3,-3,6,4,INK)
-			if id==4:tile(-9,-7,9,12,"838852")
-			if id==5:r(2,-3,15,2,BLUE)
+		2,3,4,5:piece(14+id,Vector2(x,y))
+
 		6:
 			limb(Vector2(-4,8),Vector2(5,-17),2,"874556","eaaa57")
 			tile(2,-21,13,11,"93addb")
@@ -428,6 +426,9 @@ func _draw():
 	var sh=Vector2(lean,-19+bob*.65+crouch*.65)
 	var center=Vector2(hip,-10+crouch*.36)
 	var top=sh+Vector2(1,-14.2)+h
+	if mode in [34,36,37,38]:
+		a=Vector2(24,-22)
+		b=Vector2(20,-20)
 	if kind==0:
 		top.x+=1
 		if walk>=0:top.x+=2
@@ -438,12 +439,14 @@ func _draw():
 		b=Vector2(16,-29)
 	if mode==35:
 		top.y-=2
-		a.x=-17
-		b.x=17
+		a=Vector2(-17,-19+wave*4)
+		b=Vector2(17,-16-wave*4)
 	if mode==82:
 		a=Vector2(29,-27)
 		b=Vector2(10,-24)
-	if mode==83:a=Vector2(-15,-25)
+	if mode==83:
+		a=Vector2(-17,-22)
+		b=Vector2(14,-22)
 	if mode==191:
 		lean=4
 		a=Vector2(-12,-15)
@@ -465,6 +468,16 @@ func _draw():
 		elif kind==5:
 			a=Vector2(9,-15+bob*.5)
 			b=Vector2(15,-18)
+	var recoil=clampf(1.-shot_age/124.,0.,1.)
+	var aim=sin(clock*.007)*.023
+	if walk>=0:aim+=sin(walk*.025)*.075
+	if air:aim=-.18 if air==1 else .15
+	aim=aim*clampf((shot_age-65.)/140.,0.,1.)-recoil*.115
+	var mount=Vector2(4.-recoil*2.8,-19.5+bob*.38-recoil*.65)
+	if gun>=2:
+		a=mount+Vector2(6 if gun==2 else -3,6).rotated(aim)
+		b=mount+Vector2(17 if gun!=2 else -4,5).rotated(aim)
+
 	if kind==3:
 		var pack=sh+Vector2(-16,-4)
 		tile(pack.x-3,pack.y,15,15,"4a465b")
@@ -498,8 +511,8 @@ func _draw():
 	if kind==5:
 		jacket="343750"
 		hi="77819f"
-	band(center,sh,15 if kind!=5 else 20,INK)
-	band(center,sh,13 if kind!=5 else 18,jacket)
+	draw_line(center,sh,Color(INK),15 if kind!=5 else 20)
+	draw_line(center,sh,Color(jacket),13 if kind!=5 else 18)
 	band(sh-Vector2(5,0),sh+Vector2(6,0),8,hi)
 	band(sh+Vector2(-6,1),sh+Vector2(5,1),2.2,accent if kind<4 else "dfaf60")
 	band(center-Vector2(7,0),center+Vector2(7,0),5,INK)
@@ -526,7 +539,15 @@ func _draw():
 			tile(15,-36,12,13,"7388a9")
 			r(24,-37,3,15,"cdfaff")
 			r(17,-33,4,4,WHITE)
-	if gun>=0:prop(gun,a.x,a.y)
+	if gun>=2:
+		if gun!=2:piece(21 if kind==0 else 10,b,aim,.94 if kind==0 else .82)
+		piece(14+gun,mount,aim)
+		piece(22 if kind==0 else 10,a,aim,.94 if kind==0 else .83)
+		if shot_age<65:
+			var nozzle=mount+Vector2([0,0,20,28,25,25][gun],0).rotated(aim)
+			piece(20,nozzle,aim,1.-shot_age*.005)
+
+	elif gun>=0:prop(gun,a.x,a.y)
 	if item>=0:prop(item,b.x,b.y)
 	if mode==55:thought(5,-70)
 	if mode==62 and t>=850 and t<965:

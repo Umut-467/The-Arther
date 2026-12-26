@@ -48,6 +48,7 @@ func actor(h,x,y,s,m=0,age=0,dir=1):
 	a.modulate=Color.WHITE
 	a.walk=-1
 	a.gun=-1
+	a.shot_age=1000
 	a.pose(h,p.d.skins[h] if h<4 and p.d.has("skins") and g.screen!="title" else 0,m,age,t,dir)
 	return a
 
@@ -450,7 +451,7 @@ func hud():
 	if hero.death>=0:mid("Yenildin",190,116,260,27,RED)
 
 func shop():
-	draw_texture(SHOP,Vector2.ZERO)
+	draw_texture_rect_region(SHOP,Rect2(0,0,640,360),Rect2(31,0,609,360))
 	plate(193,8,254,39,"ffdf9b","48292c")
 	mid("Bob’un dükkânı",193,13,254,19,"492639")
 	money()
@@ -462,19 +463,19 @@ func shop():
 	rect(139,74,36,9,RED)
 	mid("16",137,87,40,18,DARK)
 	var nap=int(g.age>850 and g.age%4000<3500)
-	draw_texture_rect_region(BOB,Rect2(30,138,160,114),Rect2(nap*160,0,160,114))
+	draw_texture_rect_region(BOB,Rect2(16,138,160,114),Rect2(nap*160,0,160,114))
 	if nap:label("z Z",172,141+sin(t*.004)*4,16,TEXT)
-	plate(11,259,200,32,"6f392f","382133")
-	mid("Hoş geldin!" if g.age<850 else "Bob",11,264,200,14,GOLD)
+	plate(7,259,189,32,"6f392f","382133")
+	mid("Hoş geldin!" if g.age<850 else "Bob",7,264,189,14,GOLD)
 	for j in 7:
-		var x=235+98*(j%4)
+		var x=212+103*(j%4)
 		var y=70+110*(j/4)
 		var full=(j==5 and p.d.heart) or (j==6 and p.d.potion)
-		mid(R.ITEMS[j],x+1,y,82,11)
-		item_art(j,x+42,y+33,1.16)
-		if j<5:mid("×%d"%R.STOCK[j],x,y+52,84,10,DIM)
-		btn(x+5,y+67,74,25,"Yuva dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
-		hit(x,y,84,92,"buy/"+str(j))
+		mid(R.ITEMS[j],x+2,y,90,12)
+		item_art(j,x+47,y+33,1.22)
+		if j<5:mid("×%d"%R.STOCK[j],x,y+52,94,10,DIM)
+		btn(x+5,y+66,85,27,"Yuva dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
+		hit(x,y,94,93,"buy/"+str(j))
 	btn(506,304,115,40,"Çıkış","exit",2,14,13)
 	if g.shop_exit>=0:rect(0,0,640,360,"10122d88")
 

@@ -23,7 +23,10 @@ func run(game):
 	p=g.p
 	seed(153)
 	await frames(4)
-	if "--capture" in OS.get_cmdline_user_args():await capture()
+	if "--capture" in OS.get_cmdline_user_args():
+		RenderingServer.render_loop_enabled=false
+		await capture()
+		RenderingServer.render_loop_enabled=true
 	else:await verify()
 	print("TOTAL %d FAILED %d"%[count,failures])
 	g.mix.finish()
@@ -36,7 +39,9 @@ func snap(file):
 	if OS.has_environment("ARTHER_EVIDENCE"):evidence=OS.get_environment("ARTHER_EVIDENCE")+"/"
 	DirAccess.make_dir_recursive_absolute(evidence)
 	await frames(3)
+	RenderingServer.render_loop_enabled=true
 	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled=false
 	var im=g.get_viewport().get_texture().get_image()
 	check(im.save_png(evidence+file+".png")==OK,"capture "+file)
 
@@ -52,6 +57,16 @@ func capture():
 		g.act("hero/2")
 		await snap("04_Kadro")
 		g.act("hero/0")
+		g.enter_room()
+		await frames(9)
+		await snap("05_Oda")
+		await dimensions()
+		g.room.hero.position.x=445
+		await snap("06_Kapi")
+		g.go("shop")
+		await snap("07_Bob")
+		await guns()
+		p.fresh("test")
 		g.enter_room()
 		await frames(9)
 		var player=g.room.hero
@@ -124,6 +139,29 @@ func capture():
 	await snap("13_Basarim")
 	await victory()
 	if g.screen=="won":await snap("14_Sonuc")
+	await guns()
+
+func guns():
+	for w in [3,2,4]:
+		p.fresh("test")
+		p.grant(w)
+		g.enter_room()
+		await frames(7)
+		var h=g.room.hero
+		h.position.x=233
+		key(4)
+		await frames(9 if w!=4 else 14)
+		key(4,false)
+		await snap(["","","29_Tabanca","28_Tufek","30_Bazuka"][w])
+		check(h.display==w,"shown weapon "+str(w))
+		if w==3:
+			key(0)
+			key(3)
+			await frames(11)
+			await snap("31_HavaSol")
+			check(h.dir==-1 and h.rig.gun==w and not h.is_on_floor(),"left jump with rifle")
+			key(3,false)
+			key(0,false)
 
 func key(i,pressed=true):
 	g.keys.set_key(i+100,i,pressed)
@@ -477,7 +515,9 @@ func flow():
 
 
 func pose_shot(label,mode):
+	RenderingServer.render_loop_enabled=true
 	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled=false
 	var h=g.room.hero
 	var pos=Vector2i(roundi((h.position.x-g.room.camera)*2),roundi(h.position.y*2))
 	var img=g.get_viewport().get_texture().get_image().get_region(Rect2i(pos-Vector2i(110,165),Vector2i(220,180)))
@@ -488,6 +528,7 @@ func poses():
 	g.enter_room()
 	await frames(12)
 	await snap("21_Gard")
+	await dimensions()
 	for side in [1,0]:
 		p.fresh("test")
 		g.enter_room()
@@ -555,3 +596,30 @@ func poses():
 		var transform=tree.root.get_final_transform()
 		var span=transform*Rect2(Vector2.ZERO,Vector2(1280,720))
 		check(absf(span.size.aspect()-16./9)<.01 and span.position.x>=-.1 and span.position.y>=-.1 and span.end.x<=size.x+.1 and span.end.y<=size.y+.1,"fit "+str(size)+" "+str(span))
+
+func dimensions():
+	var base=ColorRect.new()
+	base.color=Color.MAGENTA
+	base.position=Vector2(230,100)
+	base.size=Vector2(180,120)
+	g.ui.add_child(base)
+	var jack=g.room.hero.Rig.new()
+	base.add_child(jack)
+	jack.position=Vector2(90,90)
+	jack.pose(0,0,0,0,250)
+	await frames(3)
+	RenderingServer.render_loop_enabled=true
+	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled=false
+	var im=g.get_viewport().get_texture().get_image()
+	var lx=10000
+	var rx=0
+	for x in range(470,810):
+		for y in range(210,425):
+			if not im.get_pixel(x,y).is_equal_approx(Color.MAGENTA):
+				lx=mini(lx,x)
+				rx=maxi(rx,x)
+	var width=rx-lx+1
+	var building=roundi(g.room.storefront.scale.x*262*2)
+	check(abs(building-width*4)<=4,"Jack/BOB px "+str([width,building]))
+	base.queue_free()

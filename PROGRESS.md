@@ -51,3 +51,7 @@ Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 
 
 ## Devam noktası 11
 Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kontrol edildi. Önceki fotoğraf, kopya muhafız, eski gövde çizimi ve bunları kullanan kodlar dağıtımdan çıkarıldı. Son iki 8’li arşiv aynı SHA-256 değerinde. Tüfek tutuşu için 1000137341.jpg detayı da incelendi. Sırada tutuş çizimi, ışık ve oran testi var.
+
+## Devam noktası 12
+- Son yönlendirmeler uygulandı. Tüfek dipçiği omuza dayalı, iki el silahla birlikte dönüyor. Silahlar yerde kutusuz ve hareketli. Yüzler açık, ağır hedefte ağız ve göz görünür. İşaretler ahşap direkli, öğretici levhada karakterli dört adım var.
+- Bob’un vitrinli cephesi levels/storefront.gd içinde. 1280×720 incelemesinde gard genişliği 98 piksel, bina 392 piksel. Raflar genişletildi. Ön kontrol 18/18. Son test koşusu ve paketler sırada.

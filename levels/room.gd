@@ -1,6 +1,10 @@
 extends "res://ui/paint.gd"
 const Hero=preload("res://combat/hero.gd")
 const Target=preload("res://actors/target.gd")
+const JACK_WIDTH=49.0
+const SHOP_WIDTH=4*JACK_WIDTH
+var storefront=Node2D.new()
+var stall=preload("res://levels/storefront.gd").new()
 var hero
 var profile
 var mix
@@ -37,6 +41,20 @@ func setup(owner_node):
 	create_body(door_zone,[R.DOOR-47,175,94,90])
 	door_zone.collision_layer=0
 	door_zone.collision_mask=2
+	var backdrop=Node2D.new()
+	add_child(backdrop)
+	backdrop.z_index=-2
+	backdrop.draw.connect(func():
+		for x in [-90,205,552,1140,1513]:
+			backdrop.draw_texture(OAK,Vector2(x,0))
+		backdrop.draw_texture(FENCE,Vector2.ZERO))
+	storefront.z_index=-1
+	storefront.position=Vector2(R.DOOR,260)
+	storefront.scale=Vector2(SHOP_WIDTH/262.,.79)
+	stall.position.y=-260
+	storefront.add_child(stall)
+	add_child(storefront)
+	lesson_art()
 	hero=Hero.new()
 	add_child(hero)
 	hero.setup(self)
@@ -240,15 +258,9 @@ func cleared():
 func _draw():
 	if not hero:return
 	# Backdrop is rendered by the stage canvas in screen coordinates.
-	for x in [-90,205,552,1140,1513]:
-		draw_texture(OAK,Vector2(x,0))
-	draw_texture(FENCE,Vector2.ZERO)
 	for g in R.GROUNDS:
 		if g[3]>12:deck(g[0],g[1],g[2],g[3])
 		else:timber(g[0],g[1],g[2])
-	timber(500,panel.position.y-4,55)
-	for j in range(4):
-		rect(507+j*13,panel.position.y+5,4,5,GOLD)
 	for x in [20,838,1540]:
 		rect(x,184,6,76,"45252a")
 		rect(x+1,184,2,76,"a4592c")
@@ -260,8 +272,15 @@ func _draw():
 		if n%1300>700:stroke(924+j*10,287,929+j*10,277+(j+n/70)%7,MINT,2)
 	plate(943,250,24,21,DARK,RED)
 	mid("!",943,250,24,15,GOLD)
+	signpost(65,210,0,-.14)
+	signpost(316,179,1,.12)
+	signpost(855,213,2,-.15)
+	signpost(1598,219,0,-.13)
 	lesson()
 	draw_shop()
+	timber(500,panel.position.y-4,55)
+	for j in range(4):
+		rect(507+j*13,panel.position.y+5,4,5,GOLD)
 
 	flag(R.FLAG,260,n-flag_time if profile.d.flag else -1,n)
 	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",R.FLAG-34,161,84,11,MINT)
@@ -282,8 +301,7 @@ func _draw():
 		var y=(187 if a[0] in [590,1240] else 236)+roundi(sin(n*.005+a[0])*3)
 		var x=a[0]
 		if a[1]<5:
-			plate(x-15,y-12,31,24,"13233d","7ababc")
-			icon(a[1],x,y)
+			pickup_art(a[1],Vector2(x,y+7),n)
 		else:
 			plate(x-7,y-6,15,14,["79de5f",RED,GOLD][a[1]-5],"452033",2)
 			rect(x,y-10,2,5,"553444");rect(x+2,y-11,5,3,"5cd76c");rect(x-4,y-3,3,3,TEXT)
@@ -318,6 +336,35 @@ func _draw():
 		icon(13,R.END,211+sin(n*.006)*4,MINT)
 		mid("ÇIKIŞ",R.END-25,178,50,12,MINT)
 
+func pickup_art(id,at,ms):
+	var spin=ms*.0029+id*1.13
+	var width=cos(spin)
+	var s=signf(width)*maxf(.15,absf(width))
+	if id==0:
+		draw_set_transform(at,spin*1.8,Vector2.ONE*.64)
+	elif id==1:
+		draw_set_transform(at,-.38,Vector2(s*.8,.8))
+	else:
+		draw_set_transform(at,-.15*s,Vector2(s,.96))
+	if id>=2:
+		var idx=14+id
+		draw_texture_rect_region(Hero.Rig.CAST,Rect2(-40,-32,64,64),Rect2(idx%6*256,idx/6*256,256,256))
+	elif id==1:
+		rect(-16,-3,14,6,DEEP)
+		rect(-15,-2,11,4,"ba5c35")
+		rect(-5,-6,3,12,GOLD)
+		rect(-2,-2,16,5,"778aa4")
+		rect(-2,-2,18,2,TEXT)
+	else:
+		for j in 4:
+			draw_set_transform(at,spin*1.8+PI*j*.5,Vector2.ONE*.68)
+			draw_colored_polygon(PackedVector2Array([Vector2(-8,-3),Vector2(2,-18),Vector2(6,-16),Vector2(4,-5),Vector2(8,0)]),Color(DEEP))
+			draw_colored_polygon(PackedVector2Array([Vector2(-5,-3),Vector2(3,-16),Vector2(1,-6),Vector2(5,0)]),Color("bddae9"))
+			stroke(-5,-5,3,-16,TEXT,1)
+		disc(0,0,5,DEEP)
+		disc(0,0,2,GOLD)
+	draw_set_transform(Vector2.ZERO)
+
 func timber(x,y,w):
 	rect(x,y,w,11,"30192a")
 	rect(x+1,y+1,w-2,7,"8e4731")
@@ -327,58 +374,73 @@ func timber(x,y,w):
 		rect(x+j+4,y+4,2,2,"58312c")
 		rect(x+j+5,y+7,7,1,"cf7941")
 
+# Signs are part of the scenery, shared by every training ground.
+func post(x,y,base,tilt):
+	var top=Vector2(x,y)
+	var root=Vector2(x+tilt,base)
+	for layer in [[0,9,"28191a"],[0,6,"77402b"],[-1,3,"af6d37"],[-2,1,"da9450"]]:
+		var d=Vector2(layer[0],0)
+		draw_line(top+d,root+d,Color(layer[2]),layer[1])
+	var joint=top.lerp(root,.36)
+	for j in 3:stroke(joint.x-4,joint.y+j*2,joint.x+4,joint.y+j*2-1,"583122" if j!=1 else "d7954e",1)
+
+func signpost(x,y,symbol,angle):
+	post(x,y-21,260,-5 if angle>0 else 6)
+	board(x,y-19,49,35,angle)
+	draw_set_transform(Vector2(x,y-19),angle)
+	if symbol==1:
+		disc(0,0,12,"713622")
+		disc(0,0,10,"fdda59")
+		disc(0,0,8,"c78129")
+		rect(-2,-7,4,14,"ffea82")
+		rect(-5,-4,10,2,"ffea82")
+		rect(-5,3,10,2,"ffea82")
+	else:
+		if symbol==2:draw_set_transform(Vector2(x,y-19),angle-PI/2)
+		var path=PackedVector2Array([Vector2(-15,-5),Vector2(1,-5),Vector2(1,-12),Vector2(16,0),Vector2(1,12),Vector2(1,5),Vector2(-15,5)])
+		draw_colored_polygon(path,Color("ad2925"))
+		rect(-14,-4,17,1,"e15429")
+		for j in [0,3,9]:rect(j-14,5,1,2+j%3,"a93523")
+	draw_set_transform(Vector2.ZERO)
+
+func lesson_art():
+	# Static miniatures use the actual skeleton. They do not run an AI or collision step.
+	for i in 4:
+		var x=1060-102+i*68
+		for j in 2:
+			var figure=Hero.Rig.new()
+			add_child(figure)
+			var held=i in [1,2]
+			figure.position=Vector2(x+(1 if j else -1)*(11 if not held else 9),131-(6 if j and held else 0))
+			figure.scale=Vector2(-.54 if j else .54,.54)
+			if i==3 and j:
+				figure.rotation=.76
+				figure.position+=Vector2(1,-5)
+			figure.pose(4 if j else profile.d.hero,0,([0,35,35,42] if j else [0,34,36,38])[i],70,630)
+
 func lesson():
 	var x=1060
-	for j in [x-89,x+92]:
-		rect(j,117,8,142,"492529")
-		rect(j+1,117,4,142,"96552d")
-	plate(x-128,93,256,63,"a15e2b","3b2022")
-	rect(x-125,96,250,3,"e79743")
-	rect(x-125,151,250,2,"643522")
-	for i in range(34):
-		rect(x-120+(i*67)%218,102+i*7%45,8+i%11,1,"7a392943")
+	post(x-58,105,260,2)
+	post(x+106,105,260,-1)
+	board(x,124,280,64,-.018)
 	var stage=3 if hero.grip and hero.released else (2 if hero.grip else (1 if hero.contact>=0 else 0))
 	for i in 4:
-		var u=x-95+i*63
-		var ink=GOLD if stage==i else TEXT
-		disc(u,117,16,"5c3523")
-		if i==3:
-			icon(12,u-7,117,ink)
-			icon(13,u+7,117,ink)
-		elif i==2:
-			icon(14,u,117,ink)
-		else:icon(13 if i==0 else 15,u,117,ink)
-		if i<3:label("›",u+26,104,16,TEXT)
-		mid(["Basılı tut","Kavra","Bırak","Yön seç"][i],u-30,135,60,10,ink)
+		var u=x-102+i*68
+		if stage==i:
+			rect(u-24,149,48,2,"ffe483")
+			rect(u-19,151,34,1,"f8c842")
+		if i<3:
+			var dx=u+34
+			disc(dx,117,10,"714023")
+			rect(dx-6,115,8,4,TEXT)
+			for j in 6:rect(dx+j,111+j,1,12-2*j,TEXT)
+		var word=["Basılı tut","Kavra","Bırak","Yön seç"][i]
+		mid(word,u-30,134,60,10,"361e1a")
+		if stage==i:mid(word,u-30,133,60,10,"fff3ae")
 
 func draw_shop():
 	var x=R.DOOR
-	rect(x-63,158,126,102,"502831")
-	rect(x-58,161,116,98,"ffca81")
-	for j in [-58,-39,36,54]:
-		rect(x+j,163,6,94,"79382c")
-		rect(x+j,165,2,90,"bf6a3b")
-	for j in [-51,43]:
-		plate(x+j,196,11,31,"ffc456","422031")
-		rect(x+j+2,198,3,27,TEXT)
-	for j in 6:
-		rect(x-68+j*7,158-j*7,136-j*14,8,"402036")
-		for k in range(-66+j*7,56-j*7,12):
-			rect(x+k,158-j*7,11,6,"9a3131")
-			rect(x+k,158-j*7,10,2,"f77845")
-	rect(x-72,164,144,5,"4f2228")
-	rect(x-49,164,98,96,"ab5741")
-	plate(x-28,184,57,76,"402744",GOLD if near else "2b2038")
-	rect(x-22,190,45,69,"120f27" if knock>=0 and phase==3 else "74353b")
-	rect(x-13,198,26,22,"ffc467")
-	rect(x-1,198,3,22,"58303a");rect(x-13,207,26,3,"58303a")
-	rect(x+13,230,6,6,GOLD)
-	plate(x-44,139,88,30,DARK,GOLD)
-	mid("BOB",x-44,142,88,17,GOLD)
-	for j in 10:
-		rect(x-55+j*11,167,11,15,TEXT if j%2 else RED)
-		rect(x-54+j*11,182,9,3,"ed9d79" if j%2 else "a3344b")
+	stall.queue_redraw()
 	if near and knock<0:
-		plate(x-59,95,118,24,DARK,MINT)
-		mid("Kapıya dokun",x-59,99,118,11,MINT)
-
+		plate(x-59,97,118,24,DARK,MINT)
+		mid("Kapıya dokun",x-59,101,118,11,MINT)

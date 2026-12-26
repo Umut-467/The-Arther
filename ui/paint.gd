@@ -206,3 +206,32 @@ func item_art(i,x,y,sz=1.):
 			rect(-5,0,11,2,"ff91b1");rect(-7,2,3,5,"ffffff")
 	draw_set_transform(Vector2.ZERO)
 
+
+func board(x,y,w,h,angle):
+	draw_set_transform(Vector2(x,y),angle)
+	var a=w*.5
+	var b=h*.5
+	for layer in [[3,"261516"],[1.5,"6d3720"],[0,"bf803b"]]:
+		var v=layer[0]
+		var points=PackedVector2Array([Vector2(-a-v,-b),Vector2(-a+4,-b-1-v),Vector2(-a+13,-b-v),Vector2(a-7,-b-v),
+		Vector2(a,-b+1-v),Vector2(a+v,-b+5),Vector2(a+v,-2),Vector2(a-4+v,0),Vector2(a+v,1),Vector2(a+v,b-1+v),
+		Vector2(a-12,b+v),Vector2(-a+2,b+v),Vector2(-a-v,b-2),Vector2(-a-v,4),Vector2(-a+5-v,2),Vector2(-a-v,1)])
+		draw_colored_polygon(points,Color(layer[1]))
+	rect(-a+1,-b+1,w-4,1,"f6c268")
+	rect(-a+2,b-3,w-4,2,"91502a")
+	for j in range(1,int(h/15.)+1):
+		var yy=-b+j*14
+		if yy>b-5:break
+		stroke(-a+1,yy,a-2,yy-1,"955627")
+		stroke(-a+4,yy+1,a-3,yy,"e9a34d")
+	for j in range(int(w*.21)):
+		var xx=-a+3+(j*37)%int(w-16)
+		var yy=-b+3+(j*11)%int(h-8)
+		rect(xx,yy,4+(j*7)%9,1,"a26231" if j%2 else "d99446")
+	for sx in [-1,1]:
+		var px=(a-5)*sx
+		for py in [-b+5,b-6]:
+			disc(px,py,1.65,"593123")
+			rect(px-1,py-1,1,1,"eac088")
+	draw_set_transform(Vector2.ZERO)
+

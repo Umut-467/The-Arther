@@ -216,7 +216,7 @@ func shoot_tick():
 			reload_step=0
 			mix.cue("clack",1)
 	elif not p.consume(w):return
-	room.projectile(w,position+Vector2(18*dir,-31),dir)
+	room.projectile(w,position+Vector2(18*dir,-21 if w>=2 else -27),dir)
 	mix.cue(["air","air","gun","gun","boom","cell"][w],1,[1.3,1.8,1.,1.32,.85,1.2][w])
 	last_shot=n
 	display=w
@@ -386,7 +386,7 @@ func sync():
 	grip_hand.visible=grip!=null
 	if grip:
 		grip_hand.scale.x=dir
-		grip_hand.position=grip.position-position+Vector2(-5*dir,-18)
+		grip_hand.position=grip.position-position+Vector2(-8*dir,-15)
 		grip_hand.queue_redraw()
 	if n<hit_pause and alive() and n-hurt>=480:return
 	var m=0
@@ -395,6 +395,7 @@ func sync():
 	rig.air=0 if is_on_floor() else (1 if velocity.y<-40 else 2)
 	rig.mood=3 if n-hurt<280 else (2 if hp<=p.stat(0)*.2 else int(hp<=p.stat(0)*.5))
 	rig.gun=display
+	rig.shot_age=n-last_shot
 	if death>=0:m=185
 	elif revive>=0 and n-revive<750:m=185 if n-revive<300 else 183
 	elif n-hurt<(480 if heavy else 180):
