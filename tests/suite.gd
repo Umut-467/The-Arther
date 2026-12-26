@@ -140,6 +140,12 @@ func capture():
 	await victory()
 	if g.screen=="won":await snap("14_Sonuc")
 	await guns()
+	g.go("title")
+	g.go("developer")
+	g.act("jack")
+	g.act("pose/7")
+	await frames(6)
+	await snap("32_Jack")
 
 func guns():
 	for w in [3,2,4]:
@@ -410,6 +416,18 @@ func verify():
 	await victory()
 	await flow()
 	await wardrobe()
+	g.go("developer")
+	var saved=p.d.duplicate(true)
+	g.act("jack")
+	var all_ids={}
+	for j in g.ui.Rig.Motion.GALLERY.size():
+		await frames(4)
+		var id=g.ui.Rig.Motion.GALLERY[g.jack_index]
+		all_ids[id]=g.ui.pool[0].kind
+		g.act("pose/1")
+	check(g.jack_index==0 and all_ids.size()==28 and all_ids.values().all(func(v):return v==0),"Jack 28 previews")
+	g.back()
+	check(g.screen=="developer" and saved==p.d,"preview exit and profile")
 
 func victory():
 	p.fresh("test")
@@ -550,8 +568,10 @@ func poses():
 		for j in 4:
 			key(2)
 			key(2,false)
-			await frames([7,14,20,17][j])
+			await frames([7,13,17,17][j])
 			await pose_shot(tag+str(j+4).pad_zeros(2)+"_Kombo",j+1)
+			check(h.rig.phase==1,"active contact "+tag+str(j+1))
+			if j==2:await frames(4)
 		await frames(26)
 		key(2)
 		await frames(73)

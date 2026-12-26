@@ -392,28 +392,40 @@ func sync():
 	var m=0
 	var age=0
 	rig.walk=n-run_start if run_start>=0 else -1
-	rig.air=0 if is_on_floor() else (1 if velocity.y<-40 else 2)
+	rig.air=0 if is_on_floor() else (1 if velocity.y<-40 else (3 if h==0 and velocity.y<=30 else 2))
 	rig.mood=3 if n-hurt<280 else (2 if hp<=p.stat(0)*.2 else int(hp<=p.stat(0)*.5))
 	rig.gun=display
 	rig.shot_age=n-last_shot
-	if death>=0:m=185
-	elif revive>=0 and n-revive<750:m=185 if n-revive<300 else 183
+	if death>=0:
+		m=185
+		age=n-death
+	elif revive>=0 and n-revive<750:
+		m=185 if n-revive<300 else 183
+		age=n-revive if m==185 else n-revive-300
 	elif n-hurt<(480 if heavy else 180):
 		m=27 if heavy and n-hurt>=100 else 26
 		age=n-hurt
-	elif toss>=0:m=37 if n-toss<120 else 38
-	elif grip:m=34 if n-held<140 else 36
+	elif toss>=0:
+		m=37 if n-toss<120 else 38
+		age=n-toss if m==37 else n-toss-120
+	elif grip:
+		m=34 if n-held<140 else 36
+		age=n-held
 	elif move_id:
 		m=move_id
 		var row=R.moves[str(m)]
 		age=n-start
 		rig.phase=0 if age<row[2] else (1 if age<row[2]+row[3] else 2)
-	elif charge>=0 and h in [0,2] and n-charge>=250:m=188 if h==0 else 190
+	elif charge>=0 and h in [0,2] and n-charge>=250:
+		m=188 if h==0 else 190
+		age=n-charge
 	elif jet>=0:m=191
 	elif joke>=0:
 		m=44+h
 		age=n-joke
-	elif n-landing<100:m=25
+	elif n-landing<100:
+		m=25
+		age=n-landing
 	elif n-last_shot<1000:rig.phase=int(n-last_shot<75)
 	rig.scale.x=dir
 	rig.modulate.a=.65 if n<protect and n/80%2==0 else 1.

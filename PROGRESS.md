@@ -55,3 +55,6 @@ Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kont
 ## Devam noktası 12
 - Son yönlendirmeler uygulandı. Tüfek dipçiği omuza dayalı, iki el silahla birlikte dönüyor. Silahlar yerde kutusuz ve hareketli. Yüzler açık, ağır hedefte ağız ve göz görünür. İşaretler ahşap direkli, öğretici levhada karakterli dört adım var.
 - Bob’un vitrinli cephesi levels/storefront.gd içinde. 1280×720 incelemesinde gard genişliği 98 piksel, bina 392 piksel. Raflar genişletildi. Ön kontrol 18/18. Son test koşusu ve paketler sırada.
+
+## Devam noktası 13
+Önceki geçişte hem kaynak hem Linux paketi 102/102 ve 3/3, görsel koşular 32/32 ve 31/31 geçti. Yeni Paket 4 içinden 3 görsel incelendi. Hareket atlası referans olarak kullanıldı. Jack için 5 adımlı koşu, ayrı kalkış, tepe ve iniş, garddan hazırlığa ve darbeye geçen yumruklar, tekme izleri, fırlatma, irkilme, düşüş ve toparlanma eklendi. Geliştirici menüsünde 28 poz grubu var. Yeni koşular ayrıca doğrulanacak.

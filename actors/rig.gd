@@ -5,6 +5,7 @@ const INK="10152c"
 const WHITE="fff7df"
 const RED="ec3142"
 const BLUE="39f6ee"
+const Motion=preload("res://actors/jack_motion.gd")
 const CAST=preload("res://art/cast.svg")
 var variant=0
 var portrait=false
@@ -468,6 +469,16 @@ func _draw():
 		elif kind==5:
 			a=Vector2(9,-15+bob*.5)
 			b=Vector2(15,-18)
+	if kind==0:
+		var joints=Motion.sample(self,[sh,center,top,a,b,left,right])
+		sh=joints[0]
+		center=joints[1]
+		top=joints[2]
+		a=joints[3]
+		b=joints[4]
+		left=joints[5]
+		right=joints[6]
+		Motion.streak(self)
 	var recoil=clampf(1.-shot_age/124.,0.,1.)
 	var aim=sin(clock*.007)*.023
 	if walk>=0:aim+=sin(walk*.025)*.075

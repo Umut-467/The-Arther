@@ -32,6 +32,7 @@ var scroll=0
 var drag_start=null
 var drag_offset=0
 var sketch=52
+var jack_index=0
 var suspended=false
 var shop_exit=-1
 var return_screen="map"
@@ -115,7 +116,7 @@ func go(to):
 		"won":mix.song("win")
 		"lost":mix.song("lose")
 		"dialogue":cards.start(p.d.get("hero",0),mix)
-		"gallery":gallery=now
+		"gallery","jack":gallery=now
 	mix.cue("tap",3)
 	ui.queue_redraw()
 
@@ -162,7 +163,7 @@ func back():
 		"lost":go("title")
 		"won":go("map")
 		"dialogue":cards.close()
-		"gallery":go(return_screen)
+		"gallery","jack":go(return_screen)
 
 func act(id):
 	var part=id.split("/")
@@ -240,9 +241,12 @@ func act(id):
 			if p.cheat(j):
 				if j==1:room.hero.hp=p.stat(0)
 				note("Hileli kopya kaydedildi")
-		"dialogue","gallery":
+		"dialogue","gallery","jack":
 			return_screen=screen
 			go(id)
+		"pose":
+			jack_index=posmod(jack_index+j,UI.Rig.Motion.GALLERY.size())
+			gallery=now
 		"sketch":
 			sketch=52+posmod(sketch-52+j,30)
 			gallery=now

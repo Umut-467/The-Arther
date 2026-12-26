@@ -46,6 +46,7 @@ func actor(h,x,y,s,m=0,age=0,dir=1):
 	a.title_pose=false
 	a.smile=false
 	a.modulate=Color.WHITE
+	a.air=0
 	a.walk=-1
 	a.gun=-1
 	a.shot_age=1000
@@ -88,7 +89,7 @@ func update_actors():
 			var frame=step-850
 			if step<850:render_id=[188,45,190,191][g.selected]
 			elif frame<R.ms(id):render_id=id
-			var preview=actor(g.selected,206,210,1.8,render_id,step)
+			var preview=actor(g.selected,206,210,1.8,render_id,step if step<850 else frame)
 			preview.phase=0 if frame<R.moves[str(id)][2] else (1 if frame<R.moves[str(id)][2]+R.moves[str(id)][3] else 2)
 			if g.selected==1 and step>850 and step<1600:preview.gun=5
 			var target=actor(4,353,210,1.7,26 if step>=950 and step<1130 else 0,maxi(0,step-950),-1)
@@ -101,6 +102,24 @@ func update_actors():
 			a.portrait=true
 			a.mouth=g.cards.mouth
 		"won":actor(p.d.hero,176,246,2.4,48+p.d.hero if g.age<R.ms(48+p.d.hero) else 0,g.age)
+		"jack":
+			var id=Rig.Motion.GALLERY[g.jack_index]
+			var row=R.moves[str(id)]
+			var dur=int(row[1])
+			var elapsed=(t-g.gallery)%(maxi(dur,350)+360)
+			var m=id if elapsed<dur else 0
+			if id in [21,22,23,24,16,17,18,19,20]:m=0
+			var figure=actor(0,317,237,2.7,m,elapsed)
+			if id==22:figure.walk=t-g.gallery
+			if id in [23,24]:
+				figure.air=1 if id==23 else 3
+				figure.position.y-=15
+			if id in [1,2,3,4,5,6]:
+				figure.phase=0 if elapsed<row[2] else (1 if elapsed<row[2]+row[3] else 2)
+			if id in [16,17,18,19,20] and elapsed>=row[2]:
+				figure.gun=id-16
+				figure.shot_age=elapsed-row[2]
+			if id==26:figure.mood=3 if m else 0
 		"gallery":
 			var id=g.sketch
 			var pair=id in [62,63,64,65,66,67,68,69]
@@ -169,7 +188,7 @@ func _draw():
 		"shop":shop()
 		"settings":settings()
 		"dialogue":dialogue()
-		"gallery":gallery()
+		"gallery","jack":gallery()
 		"won","lost":results()
 		"pause","confirm","cheat":modal()
 	if g.now<g.message_end or p.error:
@@ -203,7 +222,8 @@ func developer():
 	btn(162,140,316,48,"Test profilini aç","test",1,15,17)
 	btn(162,200,153,39,"Skeçler","gallery",0,13)
 	btn(325,200,153,39,"Diyalog","dialogue",0,13)
-	btn(235,258,170,32,"Geri","title",2,12)
+	btn(162,253,204,39,"Jack’in hareketleri","jack",2,13)
+	btn(375,253,103,39,"Geri","title",0,12)
 
 func world():
 	draw_texture(MAP,Vector2(-g.scroll,21))
@@ -515,6 +535,13 @@ func gallery():
 	head("Hareket arşivi",false)
 	deck(0,248,640,112)
 	plate(134,273,372,69,DARK,"47688c")
+	if g.screen=="jack":
+		var id=Rig.Motion.GALLERY[g.jack_index]
+		mid("%02d / %02d     •     %d ms"%[g.jack_index+1,Rig.Motion.GALLERY.size(),R.ms(id)],134,280,372,11,MINT)
+		mid(R.moves[str(id)][0],140,302,360,14,TEXT)
+		btn(50,278,66,54,"<","pose/-1",2,20)
+		btn(524,278,66,54,">","pose/1",2,20)
+		return
 	mid("%02d / 30"%(g.sketch-51),134,280,372,11,MINT)
 	mid(R.moves[str(g.sketch)][0],140,302,360,14,TEXT)
 	btn(50,278,66,54,"<","sketch/-1",2,20)
