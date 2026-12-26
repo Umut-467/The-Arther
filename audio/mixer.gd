@@ -22,6 +22,8 @@ func player(bus):
 	return a
 
 func _ready():
+	for name in ResourceLoader.list_directory("res://audio/field/"):
+		if name.ends_with(".ogg"):bank[name.get_basename()]=load("res://audio/field/"+name)
 	for label in ["music","effects","voice","ambience"]:
 		if AudioServer.get_bus_index(label)<0:
 			AudioServer.add_bus()

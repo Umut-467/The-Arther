@@ -198,7 +198,7 @@ func verify():
 		return
 	var total=0
 	for a in R.LEVELS:total+=a.size()
-	check(total==29 and R.SHOPS.size()==13 and R.moves.size()==120,"route & motion database")
+	check(total==29 and R.SHOPS.size()==13 and R.moves.size()==127,"route & motion database")
 	check(p.fresh("main"),"write clean slot")
 	g.go("map")
 	await frames(3)

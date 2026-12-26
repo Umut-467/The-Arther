@@ -1,8 +1,10 @@
 extends "res://ui/paint.gd"
 
+var tiles=R.GROUNDS
+var stage_no=0
 func _draw():
 	# Backdrop is rendered by the stage canvas in screen coordinates.
-	for g in R.GROUNDS:
+	for g in tiles:
 		if g[3]>12:deck(g[0],g[1],g[2],g[3])
 		else:timber(g[0],g[1],g[2])
 	for x in [20,838,1540]:
@@ -11,6 +13,13 @@ func _draw():
 		plate(x-5,169,16,20,"9d5532","362331")
 		rect(x-3,172,12,13,GOLD)
 		rect(x,173,6,10,TEXT)
+	if stage_no==1:
+		for j in 8:
+			var u=[131,496,700,1100,1300,1550,1840,2100][j]
+			post(u,185,260,2)
+			board(u,180,91,30,-.04)
+			mid(["İlerle  →","Zıpla","Saldır","Art arda vur","Basılı tut","Kır","Kayıt","Dükkân"][j],u-42,171,84,11,"3c1c18")
+		return
 	signpost(65,210,0,-.14)
 	signpost(316,179,1,.12)
 	signpost(855,213,2,-.15)

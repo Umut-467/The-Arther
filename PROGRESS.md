@@ -78,3 +78,10 @@ Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Clo
 
 ## Devam noktası 19 • Optimizasyon ve 2. aşama izni
 0.1.2 için sabit dekor, HUD ve ekran dışı çizim değişiklikleri yapıldı. Kaynak 104/104, yeniden açma 3/3, görüntülü 35/35. 240 karelik görüntüsüz oda ölçümlerinin ortancası 1675940 µs → 859239 µs. Ölçüm betiği çıkış sırasında nesne uyarısı verdi. Telefon FPS testi yok. Ara APK v2/v3 imzası öncekiyle aynı. Kullanıcı oynadığı 0.1.1'de kasma bildirdi. Yeni talimatla 2. aşamaya izin verildi. Sınırlı menzil, roket, bölgesel dalgalar, 26 ses arşivi ve Yeşil Krallık sırada. Aşama 3 kapalı.
+
+## Devam noktası 20
+32 efekt kullanıcı arşivlerinden birebir alındı. Kaynak listesi audio/field/ORIGIN.md. Harita dalgaları, 3 birim, iki saldırılı Wooden Guardian, sahne 01–07 zaman verileri, ayrı mermi sınırları ve Jack pozları eklendi. Harita bağlantısı, testler ve hata ayıklama devam ediyor. Ara sürümü teslim etme.
+
+## Devam noktası 21
+- Kontroller sırasında havadaki düşmanların erken temizlenmesi ve son dalga indeks taşması düzeltildi. Boss hasar testi giriş canını kaydederek 12 ve 15 hasarı ölçüyor. Oyuncu kontrol denemesinde bot platformdan inmeyip boşluğa vurdu. Bot hareketi düzeltildi. Ardından taze ana profilde yalnız tuşlarla üç etap sırayla geçildi. Ara sonuçlar kaynakta 104/104 ve 3/3, tema senaryosu 81/81, görüntülü tema koşusu 108/108.
+- Kayıt dosyası yazımı ve yedekleme hafifletildi. Duraklat ekranı Harita ve doğru etaba Tekrar oyna ile güncellendi. Vuruş, menzil, harita ve mizah düzenlemeleri eklendi. Son sürümün testleri sürüyor.

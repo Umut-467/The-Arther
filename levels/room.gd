@@ -29,11 +29,25 @@ var door_zone
 var god
 var electric=false
 
+var end_x=R.END
+var checkpoint=R.FLAG
+var crates=R.CRATES.duplicate()
+var pickups=R.PICKUPS.duplicate()
+var grounds=R.GROUNDS.duplicate(true)
+var green
+var shop_here=true
+
 func setup(owner_node):
 	god=owner_node
 	profile=god.p
 	mix=god.mix
-	for g in R.GROUNDS:
+	if profile.d.stage!=R.LAB:
+		stage_no=int(profile.d.stage.right(1))
+		shop_here=stage_no==2
+		green=preload("res://levels/green.gd").new()
+		add_child(green)
+		green.setup(self)
+	for g in grounds:
 		var body=StaticBody2D.new()
 		create_body(body,g)
 		if g[3]==12:body.get_child(0).one_way_collision=true
@@ -48,32 +62,37 @@ func setup(owner_node):
 	add_child(backdrop)
 	backdrop.z_index=-2
 	backdrop.draw.connect(func():
-		for x in [-90,205,552,1140,1513]:
+		for x in [-90,205,552,1140,1513,1890,2440,2910,3420]:
+			if x>end_x:continue
 			backdrop.draw_texture(OAK,Vector2(x,0))
-		backdrop.draw_texture(FENCE,Vector2.ZERO))
+		for x in range(0,end_x,1760):backdrop.draw_texture(FENCE,Vector2(x,0)))
 	storefront.z_index=-1
 	storefront.position=Vector2(R.DOOR,260)
 	storefront.scale=Vector2(SHOP_WIDTH/262.,.79)
 	stall.position.y=-260
 	storefront.add_child(stall)
 	add_child(storefront)
+	storefront.visible=shop_here
 	# Godot retains the drawing commands until explicitly invalidated.
 	var scenery=preload("res://levels/scenery.gd").new()
+	scenery.tiles=grounds
+	scenery.stage_no=stage_no
 	scenery.z_index=-1
 	add_child(scenery)
 	instruction.z_index=-1
 	add_child(instruction)
-	lesson_art()
+	if stage_no<=1:lesson_art()
+	else:instruction.hide()
 	hero=Hero.new()
 	add_child(hero)
 	hero.setup(self)
-	for i in R.DUMMIES.size():
+	for i in (0 if green else R.DUMMIES.size()):
 		var enemy=Target.new()
 		targets.append(enemy)
 		add_child(enemy)
 		enemy.setup(self,i,R.DUMMIES[i])
 	if profile.d.flag:flag_time=-1000
-	for x in R.CRATES:
+	for x in crates:
 		if profile.d.ledger.has("box%d"%x):spawn_coins(x,true)
 	snap_camera()
 
@@ -86,7 +105,7 @@ func create_body(body,box):
 	add_child(body)
 
 func snap_camera():
-	camera=clampi(roundi(hero.position.x-205),0,1130)
+	camera=clampi(roundi(hero.position.x-205),0,end_x-510)
 	god.world_layer.offset.x=-camera*2
 
 func on_screen(x):
@@ -119,7 +138,7 @@ func spawn_coins(x,old=false):
 	for j in 5:
 		var key="coin%d.%d"%[x,j]
 		if key not in profile.d.ledger:
-			coins.append([Vector2(x,211 if x==670 else 259),j,key,n-(500 if old else 0),R.CRATES[x]/5])
+			coins.append([Vector2(x,211 if x==670 else 259),j,key,n-(500 if old else 0),crates[x]/5])
 
 func coin_pos(c):
 	var f=clampf((n-c[3])/350.,0.,1.)
@@ -130,13 +149,13 @@ func smash(x):
 	if profile.claim("box%d"%x,0,2):
 		cracked[x]=n
 		spawn_coins(x)
-		mix.cue("wood",1)
+		mix.cue("vase" if green and x>1200 else "wood",1)
 		spark(Vector2(x,190 if x==670 else 240),"ffad53",220)
 
 func strike(dmg,seen,move):
 	var count=0
 	var loc=hero.position
-	for x in R.CRATES:
+	for x in crates:
 		var a=x-loc.x
 		if abs(a)<48 and a*hero.dir>=-10 and abs((212 if x==670 else 260)-loc.y)<37 and not profile.d.ledger.has("box%d"%x):
 			smash(x)
@@ -153,32 +172,49 @@ func strike(dmg,seen,move):
 	return count
 
 func projectile(w,pos,direction):
-	shots.append([w,pos,direction,n])
+	var start=pos+Vector2(([0,0,17,11,10,10][w])*direction,-2 if w==2 else 0)
+	shots.append([w,start,direction,n,0])
+	if w==4:spark(start-Vector2(direction*29,0),"ff9955",210)
 	spark(pos+Vector2(8*direction,0),GOLD,90)
 
+const REACH=[246,212,286,410,344,384]
+const SPEED=[6,7,10,12,6,11]
+var blasts=[]
 func projectiles():
+	for i in range(blasts.size()-1,-1,-1):
+		if n-blasts[i][1]>380:blasts.remove_at(i)
+
 	for s in shots.duplicate():
 		var w=s[0]
-		s[1].x+=s[2]*(5 if w in [0,1,4] else 9)
+		var step=mini(SPEED[w],REACH[w]-s[4])
+		s[1].x+=s[2]*step
+		s[4]+=step
 		var q=s[1]
 		var spent=false
 		var dmg=profile.stat(1) if w==5 else R.POWER[w]
-		for x in R.CRATES:
+		for x in crates:
 			if not profile.d.ledger.has("box%d"%x) and abs(x-q.x)<17 and abs((191 if x==670 else 239)-q.y)<23:
 				smash(x)
 				spent=true
 		for e in targets:
+			if spent:break
 			if not e.available:continue
-			if abs(e.position.x-q.x)<15 and q.y<e.position.y and q.y>e.position.y-50*e.size_factor:
+			if abs(e.position.x-q.x)<15*e.size_factor and q.y<e.position.y and q.y>e.position.y-50*e.size_factor:
 				if w!=4:e.hit(dmg,q.x-s[2]*16,16+w)
 				spent=true
 				break
-		if w==4 and spent:
-			mix.cue("boom",1)
+		var expired=s[4]>=REACH[w]
+		if w==4 and (spent or expired):
+			blasts.append([q,n])
+			mix.cue("blast",1)
 			spark(q,"ff8439",300)
 			for e in targets:
-				if (e.position-Vector2(0,30)).distance_to(q)<72:e.hit(dmg,q.x,20)
-		if spent or not on_screen(q.x):shots.erase(s)
+				var point=Vector2(e.position.x,clampf(q.y,e.position.y-48*e.size_factor,e.position.y))
+				if point.distance_to(q)<72:e.hit(dmg,q.x,20)
+			for x in crates:
+				if abs(q.x-x)<72 and abs(q.y-(190 if x==670 else 240))<58 and not profile.d.ledger.has("box%d"%x):smash(x)
+		if spent and w!=4:mix.cue("impact",3,1.,-6)
+		if expired or spent or not on_screen(q.x):shots.erase(s)
 
 func pickup():
 	var pos=hero.position
@@ -189,7 +225,7 @@ func pickup():
 				coins.erase(c)
 				spark(pos-Vector2(0,44),GOLD,150)
 				mix.cue("coin",1)
-	for a in R.PICKUPS:
+	for a in pickups:
 		var key="pickup%d"%a[0]
 		if key in profile.d.ledger:continue
 		var y=212 if a[0] in [590,1240] else 260
@@ -200,11 +236,11 @@ func pickup():
 			mix.cue("knock",2,1.7)
 		else:
 			profile.grant(a[1])
-			mix.cue("clack",2)
+			mix.cue("ammo",2)
 		profile.claim(key)
 		spark(pos-Vector2(0,20),MINT,350)
-	if abs(pos.x-R.FLAG)<18 and not profile.d.flag:
-		profile.d.flag=R.FLAG
+	if abs(pos.x-checkpoint)<18 and not profile.d.flag:
+		profile.d.flag=checkpoint
 		profile.save()
 		flag_time=n
 		mix.cue("coin",1,1.2)
@@ -237,11 +273,12 @@ func tick(dt,keys):
 			mix.cue("knock",1)
 		if m>=550 and phase==2:
 			phase=3
-			mix.cue("wood",3)
+			mix.cue("door",3)
 		hero.rig.pose(hero.h,profile.d.skins[hero.h],172,m,n)
 		if m>=800:
 			knock=-1
 			god.go("shop")
+			mix.cue("bell")
 		queue_redraw()
 		return
 	profile.d.run[0]+=dt
@@ -252,7 +289,7 @@ func tick(dt,keys):
 		var f=clampf((t%1700)/1300.,0,1)
 		panel.position.y=264.5-47*(f if t<1700 else 1-f)
 	hero.tick(n,dt,keys)
-	near=door_zone.overlaps_body(hero) or (abs(hero.position.x-R.DOOR)<48 and hero.is_on_floor())
+	near=shop_here and (door_zone.overlaps_body(hero) or (abs(hero.position.x-R.DOOR)<48 and hero.is_on_floor()))
 	if hero.death>=0:
 		if n-hero.death>=850:god.go("lost")
 	else:
@@ -260,17 +297,19 @@ func tick(dt,keys):
 		if hero.alive():pickup()
 		projectiles()
 		for e in targets:e.tick(n)
+		if green:green.advance()
 		if hero.position.y>=280 and danger(hero.position)!="" and not electric:
 			electric=true
 			mix.cue("alert",0)
 		if hero.is_on_floor():electric=false
-		if hero.position.x>=R.END and cleared():
+		if not green and hero.position.x>=end_x and cleared():
 			profile.finish()
 			god.go("won")
 	fx=fx.filter(func(a):return n-a[2]<a[3])
 	queue_redraw()
 
 func cleared():
+	if green:return green.finished()
 	return targets.all(func(e):return not e.available)
 
 func _draw():
@@ -286,12 +325,20 @@ func _draw():
 	for j in range(4):
 		rect(507+j*13,panel.position.y+5,4,5,GOLD)
 
-	flag(R.FLAG,260,n-flag_time if profile.d.flag else -1,n)
-	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",R.FLAG-34,161,84,11,MINT)
-	for x in R.CRATES:
+	flag(checkpoint,260,n-flag_time if profile.d.flag else -1,n)
+	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",checkpoint-34,161,84,11,MINT)
+	for x in crates:
 		if abs(x-camera-320)>355:continue
 		if "box%d"%x in profile.d.ledger:continue
 		var y=173 if x==670 else 221
+		if green and x>1200:
+			for j in 18:
+				var w=roundi(10+sin(j*.19)*7)
+				rect(x-w,y+4+j*2,w*2,2,"a43821")
+				rect(x-w+2,y+4+j*2,w,2,"ee7a34")
+			rect(x-13,y,26,5,GOLD)
+			rect(x-16,y+19,32,4,GOLD)
+			continue
 		plate(x-20,y,40,39,"b35d38","4b2534",3)
 		for i in 4:rect(x-16+i*9,y+4,6,31,"89412f")
 		for j in [-1,1]:stroke(x-15*j,y+4,x+15*j,y+34,"f79c49",5)
@@ -302,7 +349,7 @@ func _draw():
 		if abs(c[0].x-camera-320)>400:continue
 		var z=coin_pos(c)
 		coin(z.x-6,z.y-7,n)
-	for a in R.PICKUPS:
+	for a in pickups:
 		if abs(a[0]-camera-320)>360:continue
 		if "pickup%d"%a[0] in profile.d.ledger:continue
 		var y=(187 if a[0] in [590,1240] else 236)+roundi(sin(n*.005+a[0])*3)
@@ -314,17 +361,53 @@ func _draw():
 			rect(x,y-10,2,5,"553444");rect(x+2,y-11,5,3,"5cd76c");rect(x-4,y-3,3,3,TEXT)
 		if n%1200<250:sparkle(x+8,y-9)
 	for s in shots:
-		if s[0]<2:icon(s[0],s[1].x,s[1].y)
-		else:
-			rect(s[1].x-6,s[1].y-2,12,4,MINT if s[0]==5 else GOLD)
-			rect(s[1].x-3,s[1].y-1,7,2,TEXT)
+		var w=s[0]
+		var t=n-s[3]
+		draw_set_transform(s[1],0,Vector2(s[2],1))
+		match w:
+			0:
+				for j in 4:
+					draw_set_transform(s[1],t*.024+j*PI/2)
+					draw_colored_polygon(PackedVector2Array([Vector2(-3,0),Vector2(0,-10),Vector2(3,-2)]),Color("f1fcff"))
+					rect(0,-6,2,5,"637aa5")
+				disc(0,0,3,DEEP)
+			1:
+				rect(-12,-2,11,4,"5a281b")
+				rect(-5,-5,2,10,GOLD)
+				draw_colored_polygon(PackedVector2Array([Vector2(-3,-3),Vector2(13,0),Vector2(-3,3)]),Color("f6ffff"))
+				rect(-3,1,8,2,"7296bd")
+			4:
+				for j in 5:
+					disc(-17-j*7,sin(t*.05+j)*2,3+j,Color(1,.87,.67,.36-.06*j))
+				rect(-28-t%7,-3,24,6,"ff6215")
+				rect(-22,-2,15,4,"fffdb1")
+				plate(-13,-5,24,10,"496042",DEEP,2)
+				rect(-8,-3,14,2,"bad068")
+				for side in [-1,1]:
+					rect(-13,side*6-2,7,4,"c33728")
+				for j in 5:rect(7+j*2,j-5,3,10-2*j,"ff5131")
+				rect(4,-5,3,10,"ffdb72")
+			_:
+				rect(-21,-1,18,2,"87eeff88" if w==5 else "ffa33498")
+				plate(-6,-3,12,6,MINT if w==5 else GOLD,"37233a",2)
+				rect(-4,-1,8,2,TEXT)
+		draw_set_transform(Vector2.ZERO)
+	for blast in blasts:
+		var f=(n-blast[1])/380.
+		var pt=blast[0]
+		draw_arc(pt,8+64*f,0,TAU,32,Color(1,.88,.5,1-f),3)
+		for j in 9:
+			var q=pt+Vector2.from_angle(j*TAU/9)*(12+45*f)
+			disc(q.x,q.y,24*(1-f),"a63828" if f<.65 else "584655")
+			disc(q.x,q.y,19*(1-f),"ff8625")
+			disc(q.x,q.y,13*(1-f),"fff6a0")
 	for a in fx:
 		var f=(n-a[2])/float(a[3])
 		for j in 10:
 			var q=a[0]+Vector2.from_angle(j*TAU/10)*f*(24+j%3*9)
 			rect(q.x,q.y,4-2*f,4-2*f,a[1])
 	for e in targets:
-		if e.state=="wind" and not e.damage_done:
+		if e.state=="wind" and not e.damage_done and not e.boss:
 			var wx=clampf(e.position.x,camera+16,camera+624)
 			var wy=e.ground-68*e.size_factor
 			plate(wx-14,wy-17,28,20,DARK,RED)
@@ -340,8 +423,8 @@ func _draw():
 		rect(pos.x-20,pos.y-62,40,4,DARK)
 		rect(pos.x-20,pos.y-62,f*40,4,MINT if f>=1 else GOLD)
 	if cleared():
-		icon(13,R.END,211+sin(n*.006)*4,MINT)
-		mid("ÇIKIŞ",R.END-25,178,50,12,MINT)
+		icon(13,end_x,211+sin(n*.006)*4,MINT)
+		mid("ÇIKIŞ",end_x-25,178,50,12,MINT)
 
 func pickup_art(id,at,ms):
 	var spin=ms*.0029+id*1.13

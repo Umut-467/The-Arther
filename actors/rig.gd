@@ -7,6 +7,9 @@ const RED="ec3142"
 const BLUE="39f6ee"
 const Motion=preload("res://actors/jack_motion.gd")
 const CAST=preload("res://art/cast.svg")
+var village=""
+var lower=false
+var draw_back=0.
 var variant=0
 var portrait=false
 var title_pose=false
@@ -115,19 +118,24 @@ func leg(i,root,foot):
 	if kind==0:
 		for x in [-3,0,2]:
 			band(foot+Vector2(x,-1),foot+Vector2(x-1,1),1.6,dark)
-	piece(12 if not kind else 11,foot,0,.94 if kind!=5 else 1.12)
+	piece(12 if not kind else 11,foot,-1.45 if not kind and mode in [3,5] and foot.x>20 else 0,.94 if kind!=5 else 1.12)
 	bones[4+i].position=foot
 
 func arm(i,root,p):
 	var raised=mode in [1,2,4,6,7,8,10,11,12,14,15,82] and phase==1
-	var elbow=root.lerp(p,.5)+Vector2(-3 if not i else 2,1 if raised else 3)
+	var elbow=root.lerp(p,.5)+Vector2(-3 if not i else 2,1 if raised or gun==2 else 3)
 	bend_limb(root,elbow,p,7 if kind in [0,5] else 5.2,"e68b4f" if not kind else cloth,"ffe097" if not kind else trim)
 	if kind in [2,5]:piece(13,root,0,.78 if kind==2 else .95)
 	if gun>=2:
 		bones[2+i].position=p
 		return
 	if not i and kind==5 and mode in [0,82,83]:
-		piece(14,Vector2(18 if mode!=82 else 25,-13),-.07,.94)
+		if village=="C":
+			var c=Vector2(21 if not lower else 9,-14 if not lower else -6)
+			for layer in [[12,INK],[11,"edbb6c"],[9.5,"7a3921"],[8,"b0592e"]]:draw_circle(c,layer[0],Color(layer[1]))
+			for j in [-5,0,5]:band(c+Vector2(j,-6),c+Vector2(j,6),1,"733825")
+			draw_circle(c,3.4,Color("e8d896"))
+		else:piece(14,Vector2(18 if mode!=82 else 25,-13),-.07,.94)
 	else:
 		piece(9 if not kind else 10,p,0,1.1 if title_pose else 1.)
 	bones[2+i].position=p
@@ -150,7 +158,10 @@ func head(p):
 			if mood>0:band(pos+Vector2(-1,5),pos+Vector2(1,5),.85,shade)
 	if kind<=6:
 		var lip=p+Vector2(4,10.6)
-		if mouth or mode in [35,53,64,71,74]:
+		if not kind and mode in [3,5] and phase==1:
+			draw_circle(lip,3.6,Color(INK))
+			draw_circle(lip+Vector2(-1,1),1.5,Color("ff697a"))
+		elif mouth or mode in [35,53,64,71,74]:
 			band(lip+Vector2(0,-.65),lip+Vector2(0,mouth*.55),3.7,INK)
 			band(lip+Vector2(-.7,.8),lip+Vector2(.8,.8),1.1,"f77169")
 		elif mood==3:
@@ -161,7 +172,20 @@ func head(p):
 			band(lip+Vector2(-.4,.3),lip+Vector2(2,-.3),1.24,INK)
 		else:band(lip-Vector2(1.3,0),lip+Vector2(1.3,0),1.15,INK)
 	if mood==2:band(p+Vector2(-2,6),p+Vector2(-2,9),1.8,BLUE)
-	piece([1,3,4,5,6+variant,8,15][kind],p)
+	if village!="":
+		var dye={"A":"8f4c27","B":"628638","C":"a86a33"}[village]
+		for offset in [-1,0]:
+			var pt=p+Vector2(0,-3)
+			draw_arc(pt,12-offset,PI,TAU,18,Color(INK if offset else dye),5,true)
+		band(p+Vector2(-12,-4),p+Vector2(13,-4),5,INK)
+		band(p+Vector2(-12,-4),p+Vector2(13,-4),3,dye)
+		for j in [-7,-2,3,8]:band(p+Vector2(j,-13+abs(j)*.4),p+Vector2(j,-7),2.5,dye)
+		band(p+Vector2(-8,-11),p+Vector2(5,-12),2.4,"e1a650" if village!="B" else "acc752")
+		if village=="B":
+			band(p+Vector2(-12,-4),p+Vector2(-10,8),6,dye)
+			band(p+Vector2(-10,11),p+Vector2(11,11),5,"b82729")
+		if village=="C":band(p+Vector2(-1,-15),p+Vector2(-1,-4),3,"ffe398")
+	else:piece([1,3,4,5,6+variant,8,15][kind],p)
 	if kind==1:
 		var lift=-6 if mode in [45,49] and t>350 and t<1200 else 0
 		for x in [-4,4]:
@@ -479,15 +503,28 @@ func _draw():
 		left=joints[5]
 		right=joints[6]
 		Motion.streak(self)
-	var recoil=clampf(1.-shot_age/124.,0.,1.)
+	var recoil=clampf(1.-shot_age/(180. if gun==4 else 124.),0.,1.)
+	if gun==2 and kind==0 and shot_age>=124 and shot_age<220:
+		# The wrists settle just below the aiming line, then lift back to it.
+		recoil=-.12*sin(PI*(shot_age-124)/96.)
 	var aim=sin(clock*.007)*.023
 	if walk>=0:aim+=sin(walk*.025)*.075
 	if air:aim=-.18 if air==1 else .15
 	aim=aim*clampf((shot_age-65.)/140.,0.,1.)-recoil*.115
 	var mount=Vector2(4.-recoil*2.8,-19.5+bob*.38-recoil*.65)
+	if gun==2:
+		aim-=recoil*.53
+		mount+=Vector2(12.-3.*recoil,-3.-4.*recoil)
+		if not air and walk<0:
+			left.x=-13
+			right.x=12
+			top.x-=recoil*3
+	elif gun==4:
+		aim-=recoil*.12
+		mount.x-=recoil*3
 	if gun>=2:
 		a=mount+Vector2(6 if gun==2 else -3,6).rotated(aim)
-		b=mount+Vector2(17 if gun!=2 else -4,5).rotated(aim)
+		b=mount+Vector2(17 if gun!=2 else 3,5).rotated(aim)
 
 	if kind==3:
 		var pack=sh+Vector2(-16,-4)
@@ -517,7 +554,7 @@ func _draw():
 	var jacket=cloth if kind!=0 else "d56520"
 	var hi=trim if kind!=0 else "ffb837"
 	if kind==4:
-		jacket="383653"
+		jacket={"A":"874022","B":"587c33"}.get(village,"383653")
 		hi="586281"
 	if kind==5:
 		jacket="343750"
@@ -535,8 +572,16 @@ func _draw():
 		band(center-Vector2(5,0),center-Vector2(11,-2),2.2,belt)
 		band(center-Vector2(5,.5),center-Vector2(4,.5),2.2,"ff6841")
 	else:tile(center.x,center.y-2,6,5,"ffcf74")
-	if kind==4 and mode in [0,82,83]:
-		var tip=b+Vector2(8,-17) if mode!=82 else a+Vector2(7,-6)
+	if village=="B" and mode in [0,82,83]:
+		var fork=Vector2(17,-23)
+		for d in [-1,1]:
+			var end=fork+Vector2(3,d*6)
+			band(fork,end,3.8,"683417")
+			band(end,Vector2(16-16*draw_back,-23),1.4,INK)
+		band(fork,fork+Vector2(0,9),3,"b06829")
+		a=Vector2(16-16*draw_back,-23)
+	elif kind==4 and mode in [0,82,83]:
+		var tip=b+Vector2(8,-17).rotated(-draw_back*1.6) if mode!=82 else a+Vector2(12,-3)
 		band(b,tip,4.6,INK)
 		band(b,tip,2.5,"9b583c")
 		band(tip,tip+Vector2(0,.5),2.7,"ffc876")
@@ -551,7 +596,7 @@ func _draw():
 			r(24,-37,3,15,"cdfaff")
 			r(17,-33,4,4,WHITE)
 	if gun>=2:
-		if gun!=2:piece(21 if kind==0 else 10,b,aim,.94 if kind==0 else .82)
+		piece(21 if kind==0 else 10,b,aim,.94 if kind==0 else .82)
 		piece(14+gun,mount,aim)
 		piece(22 if kind==0 else 10,a,aim,.94 if kind==0 else .83)
 		if shot_age<65:

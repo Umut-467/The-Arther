@@ -1,0 +1,34 @@
+# Kullanıcının sağladığı efektler
+
+- ammo.ogg — Mobile - Dan the Man - Miscellaneous - Common Sound Effects.zip / Sound Effects (Common)/pickupWeapon.ogg
+- bell.ogg — Mobile - Dan the Man - Miscellaneous - Shops.zip / shopDoorChime.ogg
+- bird.ogg — Mobile - Dan the Man - Miscellaneous - Ambience.zip / ambBird00.ogg
+- blast.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/rpgExplode.ogg
+- block.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyShieldBlock.ogg
+- bolt.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyRangedFire.ogg
+- buy.ogg — Mobile - Dan the Man - Miscellaneous - Shops.zip / shopGoldPurchase_ST.ogg
+- chirp.ogg — Mobile - Dan the Man - Miscellaneous - Ambience.zip / ambBird03.ogg
+- club.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyMeleeClubImpact00.ogg
+- coin.ogg — Mobile - Dan the Man - Miscellaneous - UI Sounds.zip / Mobile - Dan The Man - Miscellaneous - UI Sounds/UI Sounds/rewardChestTap01.ogg
+- collapse.ogg — Mobile - Dan the Man - Enemies _ Bosses - Forest Ranger_Gatekeeper.zip / gatekeeperDeathExplodeFinal_ST.ogg
+- dash.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyShieldCharge00.ogg
+- done.ogg — Mobile - Dan the Man - Miscellaneous - UI Sounds.zip / Mobile - Dan The Man - Miscellaneous - UI Sounds/UI Sounds/uiLevelUnlock_ST.ogg
+- door.ogg — Mobile - Dan the Man - Miscellaneous - Shops.zip / shopDoorOpen.ogg
+- drop.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/painSpawnWhoosh.ogg
+- falling.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyFallSml00.ogg
+- impact.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/rifleBulletImpact.ogg
+- knife.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/shurikenFire01.ogg
+- knock.ogg — Mobile - Dan the Man - Miscellaneous - Shops.zip / shopDoorKnock00.ogg
+- land.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/painSpawnLand.ogg
+- lock.ogg — Mobile - Dan the Man - Miscellaneous - UI Sounds.zip / Mobile - Dan The Man - Miscellaneous - UI Sounds/UI Sounds/uiLockPop_ST.ogg
+- pistol.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/rifleShot.ogg
+- readygate.ogg — Mobile - Dan the Man - Enemies _ Bosses - Forest Ranger_Gatekeeper.zip / gatekeeperVoxBuild.ogg
+- rifle.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/rifleFire00.ogg
+- rise.ogg — Mobile - Dan the Man - Enemies _ Bosses - Forest Ranger_Gatekeeper.zip / gatekeeperMoveLong00.ogg
+- rocket.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/rpgFire.ogg
+- slam.ogg — Mobile - Dan the Man - Enemies _ Bosses - Forest Ranger_Gatekeeper.zip / gatekeeperJumpImpact.ogg
+- star.ogg — Mobile - Dan the Man - Miscellaneous - Weapons.zip / Weapons/shurikenFire.ogg
+- stomp.ogg — Mobile - Dan the Man - Enemies _ Bosses - Forest Ranger_Gatekeeper.zip / gatekeeperStompImpact00.ogg
+- swing.ogg — Mobile - Dan the Man - Enemies _ Bosses - General Enemies.zip / Mobile - Dan The Man - Enemies & Bosses - General Enemies/Mobile - Dan The Man - General Enemies/enemyT3MeleeWhoosh00.ogg
+- tap.ogg — Mobile - Dan the Man - Miscellaneous - UI Sounds.zip / Mobile - Dan The Man - Miscellaneous - UI Sounds/UI Sounds/dojoUINav_ST.ogg
+- vase.ogg — Mobile - Dan the Man - Miscellaneous - Common Sound Effects.zip / Sound Effects (Common)/vaseSmash00.ogg

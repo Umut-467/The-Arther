@@ -10,6 +10,7 @@ var mix=MIX.new()
 var keys=CONTROLS.new()
 var ui=UI.new()
 var cards=CARDS.new()
+var movie=preload("res://cinematics/green.gd").new()
 var room
 var world_layer=CanvasLayer.new()
 var hud_layer=CanvasLayer.new()
@@ -52,6 +53,7 @@ func _ready():
 		add_child(layer)
 	hud_layer.add_child(ui)
 	ui.setup(self)
+	hud_layer.add_child(movie)
 	p.settings(true)
 	mix.levels(p.options)
 	cards.finished.connect(func():go(return_screen))
@@ -107,6 +109,7 @@ func go(to):
 			dispose_room()
 			theme=-1
 			stage=-1
+			scroll=0
 			selected=p.d.hero
 			mix.song("dusk")
 		"shop":
@@ -126,6 +129,11 @@ func dispose_room():
 		room.queue_free()
 		room=null
 
+func film(first,end):
+	if screen=="film":return
+	go("film")
+	movie.start(self,first,end)
+
 func enter_room():
 	dispose_room()
 	if not p.begin():
@@ -135,6 +143,8 @@ func enter_room():
 	world_layer.add_child(room)
 	room.setup(self)
 	go("play")
+	if p.d.stage=="1-1" and not p.d.ledger.has("scene3"):
+		film(3 if p.d.ledger.has("scene2") else (2 if p.d.ledger.has("scene1") else 1),3)
 
 func resume(key):
 	if p.open(key):
@@ -184,11 +194,22 @@ func act(id):
 		"title","map","characters","badges","pause","cheat","play","developer","skill":go(id)
 		"tools":
 			if p.slot=="test":go("developer")
-		"room":enter_room()
+		"room":
+			p.select_level(R.LAB)
+			enter_room()
+		"retry":enter_room()
+		"green":
+			if theme==0 and stage>=0 and p.unlocked(stage+1):
+				p.select_level("1-"+str(stage+1))
+				enter_room()
 		"theme":
 			theme=j
+			opened=now
 			stage=0
-			mix.cue("wood",3)
+			if j==0:
+				for k in [2,1]:
+					if p.unlocked(k+1):stage=k;break
+			mix.cue("tap",3)
 		"stage":
 			stage=j
 			mix.cue("tap",3)
@@ -209,14 +230,14 @@ func act(id):
 			if selected in p.d.heroes:
 				p.d.skins[selected]=1-p.d.skins[selected]
 				p.save()
-				mix.cue("wood",3)
+				mix.cue("tap",3)
 		"cat":
 			category=j
 			mix.cue("tap",3)
 		"upgrade":
 			var result=p.upgrade(selected,category,now)
 			note(result)
-			if result=="Yükseltildi":mix.cue("coin",1)
+			if result=="Yükseltildi":mix.cue("buy",1)
 		"volume":
 			var key=["music","effects","voice"][j]
 			p.options[key]=clampi(p.options[key]+int(part[2]),0,100)
@@ -232,11 +253,11 @@ func act(id):
 			if shop_exit<0:
 				var result=p.buy(j,now)
 				note(result)
-				if result=="Satın alındı":mix.cue("coin",1)
+				if result=="Satın alındı":mix.cue("buy",1)
 		"exit":
 			if shop_exit<0:
 				shop_exit=now
-				mix.cue("wood",3)
+				mix.cue("door",3)
 		"mod":
 			if p.cheat(j):
 				if j==1:room.hero.hp=p.stat(0)
@@ -257,6 +278,9 @@ func _input(event):
 	if event is InputEventKey:
 		if event.echo:return
 		var code=event.keycode
+		if screen=="film" and event.pressed:
+			movie.tap(code==KEY_ESCAPE)
+			return
 		if code==KEY_ESCAPE and event.pressed:
 			back()
 			return
@@ -291,6 +315,9 @@ func cycle():
 	mix.cue("clack",3)
 
 func point(idx,pos,pressed,drag=false):
+	if screen=="film":
+		if pressed and not drag:movie.tap(pos.x>=535 and pos.y<75)
+		return
 	if screen=="play":
 		if room.hero.death>=0 or room.knock>=0:return
 		if pressed and not drag:
@@ -329,17 +356,19 @@ func _physics_process(_delta):
 		room.tick(delta,keys)
 		keys.edges.clear()
 		keys.taps.clear()
+	elif screen=="film":movie.tick(delta)
 	elif screen=="dialogue":cards.tick(delta)
 	elif screen=="shop":
 		if age<delta*2 and age>=delta:mix.syllable(0,167)
 		if shop_exit>=0 and now-shop_exit>=250:go("play")
-	mix.tick(now,screen=="dialogue",screen=="play" and room and room.hero.position.x>990 and not room.cleared())
+	mix.tick(now,screen in ["film","dialogue"],screen=="play" and room and room.hero.position.x>990 and not room.cleared())
 	ui.update_actors()
 	ui.refresh()
 	queue_redraw()
 
 func _draw():
-	sky(room.n if room and room.visible else now,room.camera if room and room.visible else 0)
+	if screen in ["film","shop","characters"]:return
+	sky(room.n if room and room.visible else now,mini(room.camera,1130) if room and room.visible else 0)
 	if screen=="title" or screen=="confirm" or screen=="developer":
 		draw_texture(OAK,Vector2(-123,0))
 		draw_texture(OAK,Vector2(538,0))

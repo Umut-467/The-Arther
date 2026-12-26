@@ -182,9 +182,9 @@ func tick(now):
 	match state:
 		"flight":
 			var f=clampf(state_age/float(duration),0.,1.)
-			position.x=clampf(origin.x+distance*f,18,R.END+53)
+			position.x=clampf(origin.x+distance*f,18,room.end_x+53)
 			position.y=lerpf(origin.y,ground,f)-sin(PI*f)*32
-			if position.x<=18 or position.x>=R.END+53:f=1
+			if position.x<=18 or position.x>=room.end_x+53:f=1
 			var zone=room.danger(position)
 			if zone!="" and f>=.52:
 				die(zone)
@@ -248,5 +248,5 @@ func sync():
 	rig.mood=3 if m==26 else 0
 	rig.position.x=-dir*3 if n<hit_until else 0
 	rig.scale.x=dir*size_factor*(-1 if m in [72,73] else 1)
-	rig.pose(5 if type=="tank" else 4,0,m,e,n,dir)
+	rig.pose(5 if type in ["tank","C"] else 4,0,m,e,n,dir)
 

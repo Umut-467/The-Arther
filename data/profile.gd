@@ -37,18 +37,25 @@ func write_record(key:String,obj:Dictionary)->bool:
 	var temp = file+".tmp"
 	var body = var_to_str(obj)
 	# A verified temporary record is a committed transaction after a crash.
-	var previous = read_slot(key)
-	if not previous.is_empty() and verified(file)!=previous:
+	var current=verified(file)
+	var previous=current
+	if current.is_empty() or FileAccess.file_exists(temp):
+		previous=read_slot(key)
+	if not previous.is_empty() and current!=previous:
 		if verified(temp)==previous:
 			if DirAccess.rename_absolute(temp,file)!=OK: return false
+			current=previous
 	var f = FileAccess.open(temp,FileAccess.WRITE)
 	if not f: return false
 	f.store_string(JSON.stringify({"body":body,"hash":body.sha256_text()}))
 	f.flush()
 	f.close()
 	if verified(temp)!=obj: return false
-	if FileAccess.file_exists(file) and not verified(file).is_empty():
-		DirAccess.copy_absolute(file,backup)
+	if not current.is_empty():
+		# Renaming avoids a second full file write per bullet. The verified
+		# temporary record remains recoverable between the two renames.
+		if DirAccess.rename_absolute(file,backup)!=OK:
+			DirAccess.copy_absolute(file,backup)
 	# Recovery will finish the swap if the OS interrupts here.
 	if DirAccess.rename_absolute(temp,file)!=OK: return verified(temp)==obj
 	return true
@@ -101,6 +108,22 @@ func cheat(action:int):
 		2: d.immune=not d.immune
 		3: d.infinite=not d.infinite
 	return save()
+
+func unlocked(stage):
+	return stage==1 or "1-"+str(stage-1) in d.done
+
+func select_level(key):
+	if key==d.stage:return
+	if not d.has("sessions"):d.sessions={}
+	var fields=["run","ledger","flag","won","active","attempt","dead"]
+	var prior={}
+	for field in fields:prior[field]=d[field]
+	d.sessions[d.stage]=prior
+	var fresh_run={"run":[0,0,0,0,0,0],"ledger":{},"flag":0,"won":false,"active":false,"attempt":1,"dead":false}
+	d.stage=key
+	var next=d.sessions.get(key,fresh_run)
+	for field in fields:d[field]=next[field]
+	d.sessions.erase(key)
 
 func begin():
 	if d.won:

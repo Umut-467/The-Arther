@@ -208,7 +208,7 @@ func title():
 	btn(338,y+53,230,40,"Ayarlar","settings",0,14)
 	if g.has_cheat:btn(14,310,152,30,"Hileli kayda dön","cheated",3,11)
 	btn(496,316,130,30,"Geliştirici","developer",0,11)
-	label("v0.1.2",348,326,10,DIM)
+	label("v0.2.0",348,326,10,DIM)
 	for j in 8:
 		var x=42+(j*109)%232
 		var v=posmod(t/18+j*61,156)
@@ -236,6 +236,7 @@ func world():
 		rect(0,237,640,123,DARK)
 		rect(0,237,640,2,"6585af")
 		head("Dünya haritası")
+		btn(221,58,200,32,"Yeşil Krallık","theme/0",1,13,13)
 		if g.scroll>0:btn(6,122,28,42,"<","scroll/-293",0,18)
 		if g.scroll<480:btn(606,122,28,42,">","scroll/293",0,18)
 		plate(14,249,350,98,"20364e",GOLD)
@@ -266,18 +267,27 @@ func world():
 				plate(x-35,y-34,70,68,GOLD,DEEP)
 				stroke(x,y+31,x,192,GOLD,3)
 			plate(x-31,y-30,62,60,DARK,GOLD if g.stage==j else DIM)
-			icon(9 if j==total-1 else 8,x,y-10,R.HUES[i])
+			var unlocked=i==0 and p.unlocked(j+1)
+			if unlocked and j>0 and g.age<900:
+				var start=Vector2(x-114,106+(j-1)%2*25)
+				var pt=start.lerp(Vector2(x,y),minf(1,g.age/850.))
+				disc(pt.x,pt.y,5,MINT)
+			icon(10 if i==0 and "1-"+str(j+1) in p.d.done else (9 if j==total-1 else (13 if unlocked else 8)),x,y-10,MINT if unlocked else R.HUES[i])
 			mid("%d-%d"%[i+1,j+1],x-25,y+6,50,13)
 			hit(x-35,y-34,70,68,"stage/"+str(j))
 		plate(28,185,584,162,DARK,GOLD)
 		plate(42,200,107,132,"243d56","53728a")
 		mid(R.NAMES[p.d.hero],42,206,107,13,MINT)
 		label("%d-%d   %s"%[i+1,g.stage+1,R.LEVELS[i][g.stage]],166,200,18,GOLD)
-		label("Süre  ––:––     Düşman  –     Kutu  –     Sır  –",166,232,12,DIM)
+		var record=p.d.stats.get("%d-%d"%[i+1,g.stage+1])
+		var best="Süre  ––:––     Düşman  –     Kutu  –     Sır  –" if not record else "Süre  %s    Düşman  %d    Kutu  %d    Sır  %d"%[R.time_text(record[0]),record[1],record[4],record[5]]
+		label(best,166,232,12,DIM)
 		var cond="Hikâye açıldığında oynanabilir." if not i and not g.stage else "Önce %d-%d etabını tamamla."%([i+1,g.stage] if g.stage else [i,R.LEVELS[i-1].size()])
+		var open=i==0 and p.unlocked(g.stage+1)
+		if open:cond=["Festival yolu   •   12 düşman","Bob’un dükkânı   •   18 düşman","21 düşman   •   WOODEN GUARDIAN"][g.stage]
 		label(cond,166,257,12,TEXT)
 		btn(166,291,211,34,"Karakter ve kostüm","characters",2)
-		btn(389,291,198,34,"Kilitli","",4,13,8)
+		btn(389,291,198,34,"Oyna" if open else "Kilitli","green" if open else "",1 if open else 4,13,13 if open else 8)
 
 func island(i,x,y):
 	var color=R.HUES[i]
@@ -312,7 +322,7 @@ func island(i,x,y):
 			rect(x-34,y-20,68,6,DIM)
 			plate(x-16,y-37,32,37,"566894",TEXT)
 			rect(x-8,y-31,16,22,MINT)
-	icon(8,x+36,y-10,TEXT)
+	icon(10 if "1-3" in p.d.done else 13,x+36,y-10,TEXT) if i==0 else icon(8,x+36,y-10,TEXT)
 	plate(x-67,y+24,134,29,DARK,color)
 	mid(R.THEMES[i],x-64,y+31,128,11,color)
 	hit(x-68,y-47,136,101,"theme/"+str(i))
@@ -445,6 +455,15 @@ func hud():
 	if p.slot=="test":
 		plate(395,14,43,21,DARK,"53668b")
 		mid("TEST",395,18,43,9,MINT)
+	if room.green:
+		var b=room.green.boss
+		if b and b.available:
+			mid("WOODEN GUARDIAN",298,41,254,12,GOLD)
+			plate(301,59,248,15,DEEP,TEXT)
+			rect(305,63,240*b.hp/900.,7,RED)
+		elif not b:
+			plate(304,45,115,23,DARK,"57405c")
+			mid("%s   •   %d / %d"%[p.d.stage,p.d.run[1],[12,18,21][room.stage_no-1]],287,48,151,12,GOLD)
 	if hero.chain>1:
 		plate(278,16,85,24,DARK,GOLD)
 		mid("%d vuruş"%hero.chain,278,20,85,12,GOLD)
@@ -528,7 +547,7 @@ func modal():
 		btn(324,191,139,43,"Sil ve başla","fresh",3)
 	elif paused:
 		mid("Duraklatıldı",154,59,332,20)
-		for i in 4:btn(193,101+i*50,254,40,["Devam","Ayarlar","Tekrar oyna","Ana menü"][i],["play","settings","room","title"][i],1 if i==0 else 0,14)
+		for i in 5:btn(193,94+i*43,254,36,["Devam","Ayarlar","Tekrar oyna","Harita","Ana menü"][i],["play","settings","retry","map","title"][i],1 if i==0 else 0,14)
 	else:
 		mid("Hileler",154,52,332,19)
 		mid("Ayrı kayıt  •  Başarımlar kapalı",154,79,332,11,DIM)
@@ -568,15 +587,17 @@ func results():
 	var won=g.screen=="won"
 	rect(0,0,640,360,"101432aa")
 	plate(76,25,488,312,DARK,"ffcf63" if won else RED)
-	mid("Test tamamlandı" if won else "Yenildin",76,41,488,22,GOLD if won else RED)
+	mid(("Test tamamlandı" if p.d.stage==R.LAB else ("Yeşil Krallık tamamlandı" if p.d.stage=="1-3" else "Etap tamamlandı")) if won else "Yenildin",76,41,488,22,GOLD if won else RED)
 	if not won:icon(8,176,186,RED)
-	mid("Test odası",93,83,166,15,MINT)
+	mid("Test odası" if p.d.stage==R.LAB else p.d.stage+"  "+R.LEVELS[0][g.room.stage_no-1],93,83,166,15,MINT)
+	if won and p.d.stage=="1-3":
+		mid("51 düşman   •   1 boss",80,237,195,12,GOLD)
 	var stats=p.d.run
 	for i in 5:
 		var val=[R.time_text(stats[0]),stats[1],stats[2],stats[3],"Bayrak" if p.d.flag else "Giriş"][i]
 		label(["Süre","Yenilen düşman","Toplanan altın","En uzun kombo","Dönüş noktası"][i],279,92+32*i,12,DIM)
 		label(str(val),428,91+32*i,13,TEXT,2,94)
-	btn(107,269,198,44,"Tekrar oyna","room",1,14)
+	btn(107,269,198,44,"Tekrar oyna","retry",1,14)
 	btn(331,269,198,44,"Harita" if won else "Ana menü","map" if won else "title",2,14)
 
 
@@ -588,7 +609,8 @@ func refresh():
 		return
 	var room=g.room
 	var h=room.hero
-	var state=[room.get_instance_id(),h.hp,h.chain,h.mag,h.death,p.d.weapon,p.d.gold,
+	var boss=room.green.boss if room.green else null
+	var state=[p.d.run[1],boss.hp if boss else -1,room.get_instance_id(),h.hp,h.chain,h.mag,h.death,p.d.weapon,p.d.gold,
 		p.d.heart,p.d.potion,p.d.ammo.duplicate(),g.keys.down.duplicate(),p.slot,
 		room.knock>=0 and room.n-room.knock>=550,g.now<g.message_end,g.message,p.error,h.reload_at]
 	if state!=hud_state or h.reload_at>=0:

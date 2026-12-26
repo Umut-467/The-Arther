@@ -70,7 +70,7 @@ func setup(world):
 	h=p.d.hero
 	hp=p.stat(0)
 	mag=p.stat(2) if h==1 else 0
-	position=Vector2(118 if p.d.flag==0 else R.FLAG,259)
+	position=Vector2(118 if p.d.flag==0 else p.d.flag,259)
 	safe=position
 	collision_layer=2
 	collision_mask=1
@@ -217,7 +217,7 @@ func shoot_tick():
 			mix.cue("clack",1)
 	elif not p.consume(w):return
 	room.projectile(w,position+Vector2(18*dir,-21 if w>=2 else -27),dir)
-	mix.cue(["air","air","gun","gun","boom","cell"][w],1,[1.3,1.8,1.,1.32,.85,1.2][w])
+	mix.cue(["star","knife","pistol","rifle","rocket","cell"][w],1,[1.,1.45,1.,1.,1.,1.2][w])
 	last_shot=n
 	display=w
 
@@ -251,7 +251,7 @@ func grab_tick(xdir,touch):
 			toss=n
 			mix.cue("air",1)
 		grip.dir=-dir
-		grip.position=Vector2(clampf(position.x+dir*32,18,R.END+52),position.y-minf(8,(n-held)*.06))
+		grip.position=Vector2(clampf(position.x+dir*32,18,room.end_x+52),position.y-minf(8,(n-held)*.06))
 		return
 	if toss>=0:
 		if n-toss>=280:toss=-1
@@ -350,7 +350,7 @@ func tick(now,dt,input):
 	mix.sustain("jet",jet>=0)
 	if jet<0:velocity.y+=R.GRAVITY/60.
 	move_and_slide()
-	position.x=clampf(position.x,18,R.END+52)
+	position.x=clampf(position.x,18,room.end_x+52)
 	if is_on_floor():
 		if not floor_before:
 			landing=n

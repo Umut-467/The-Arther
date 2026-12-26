@@ -1,0 +1,289 @@
+[
+ [
+  1,
+  "Bilinmeyen Adam",
+  1,
+  12,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  13,
+  36,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  37,
+  60,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  61,
+  78,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  79,
+  96,
+  "Ekran — Enerji talebi güvenli sınırı aşıyor. / Ekran — Gezegen dengesi tehlikeye girebilir. / Ekran — Yönetici onayı gerekiyor."
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  97,
+  114,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  115,
+  132,
+  ""
+ ],
+ [
+  1,
+  "Bilinmeyen Adam",
+  133,
+  144,
+  ""
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  1,
+  24,
+  ""
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  25,
+  48,
+  ""
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  49,
+  72,
+  "Ekran — THE ARTHER / Ekran — Bir hayat uğruna bütün bir dünya."
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  73,
+  90,
+  ""
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  91,
+  108,
+  ""
+ ],
+ [
+  2,
+  "Festival Sabahı",
+  109,
+  120,
+  "Jack — Sonunda festival günü!"
+ ],
+ [
+  3,
+  "Aile Fotoğrafı",
+  1,
+  15,
+  ""
+ ],
+ [
+  3,
+  "Aile Fotoğrafı",
+  16,
+  27,
+  ""
+ ],
+ [
+  3,
+  "Aile Fotoğrafı",
+  28,
+  42,
+  ""
+ ],
+ [
+  3,
+  "Aile Fotoğrafı",
+  43,
+  51,
+  "Jack — Bugünkü en büyük sorunum ne yiyeceğime karar vermek olacak."
+ ],
+ [
+  3,
+  "Aile Fotoğrafı",
+  52,
+  60,
+  ""
+ ],
+ [
+  4,
+  "Festival İndirimi",
+  1,
+  12,
+  "Satıcı — Günaydın Jack! Her zamankinden mi?"
+ ],
+ [
+  4,
+  "Festival İndirimi",
+  13,
+  24,
+  "Jack — Bugün festival. Her zamankinin iki katı olsun."
+ ],
+ [
+  4,
+  "Festival İndirimi",
+  25,
+  36,
+  "Satıcı — Paran var mı?"
+ ],
+ [
+  4,
+  "Festival İndirimi",
+  37,
+  48,
+  "Jack — Festival indirimi var mı? / Satıcı — Senin için yok."
+ ],
+ [
+  4,
+  "Festival İndirimi",
+  49,
+  60,
+  "Jack — Dostluğumuzun geldiği noktaya bak."
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  1,
+  18,
+  ""
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  19,
+  36,
+  ""
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  37,
+  54,
+  "Jack — Bu normal mi?"
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  55,
+  78,
+  ""
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  79,
+  96,
+  "Jack — Daha öğlen bile olmadı..."
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  97,
+  120,
+  "Muhafız — Bölge ARTHER yönetiminin emriyle kontrol altına alınmıştır! / Muhafız — Herkes meydanı terk etsin!"
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  121,
+  132,
+  "Jack — Festival için biraz fazla ciddi bir güvenlik ekibi değil misiniz? / Muhafız — Geri çekil!"
+ ],
+ [
+  5,
+  "Felaketin Başlangıcı",
+  133,
+  144,
+  "Jack — Önce insanlara neler olduğunu açıklayın."
+ ],
+ [
+  6,
+  "Eski Muhafız",
+  1,
+  18,
+  ""
+ ],
+ [
+  6,
+  "Eski Muhafız",
+  19,
+  30,
+  ""
+ ],
+ [
+  6,
+  "Eski Muhafız",
+  31,
+  42,
+  "Jack — Yıllardır bizi koruyordun."
+ ],
+ [
+  6,
+  "Eski Muhafız",
+  43,
+  54,
+  "Jack — Konuşarak çözemeyeceğiz anlaşılan."
+ ],
+ [
+  6,
+  "Eski Muhafız",
+  55,
+  60,
+  ""
+ ],
+ [
+  7,
+  "Köyün Altında",
+  1,
+  18,
+  "Değirmenci — Değirmenlerin enerji bağlantıları eski su kanallarının altından geçiyor."
+ ],
+ [
+  7,
+  "Köyün Altında",
+  19,
+  36,
+  "Jack — Sorunun kaynağı köyün altında olabilir mi? / Değirmenci — Olabilir. Ama aşağıda neyle karşılaşacağını bilmiyoruz."
+ ],
+ [
+  7,
+  "Köyün Altında",
+  37,
+  54,
+  ""
+ ],
+ [
+  7,
+  "Köyün Altında",
+  55,
+  72,
+  "Jack — Döndüğümde festival devam edecek. Yemeğimi de saklayın!"
+ ]
+]

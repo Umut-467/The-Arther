@@ -69,11 +69,11 @@ static func sample(r,p):
 			3,5:
 				prep[6]=Vector2(7,-15)
 				target[0]=Vector2(-5,-18)
-				target[2]=Vector2(-6,-32)
-				target[3]=Vector2(-15,-15)
-				target[4]=Vector2(10,-22)
+				target[2]=Vector2(-9,-33)
+				target[3]=Vector2(-17,-12)
+				target[4]=Vector2(-6,-14)
 				target[5]=Vector2(-13,-12) if m==5 else Vector2(-6,-5)
-				target[6]=Vector2(29,-22 if m==3 else -14)
+				target[6]=Vector2(32,-25 if m==3 else -17)
 			4:
 				prep[3]=Vector2(1,-10)
 				prep[2].y+=4
