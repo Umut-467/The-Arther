@@ -361,8 +361,8 @@ func _draw():
 			lean=6
 	elif mode==25:crouch=4
 	elif mode in [34,36,37,38]:
-		a=Vector2(18,-34)
-		b=Vector2(21,-37)
+		a=Vector2(23,-26)
+		b=Vector2(21,-27)
 		if mode==34:a.x-=5
 		lean=-5 if mode==37 else 3
 	elif mode==35:

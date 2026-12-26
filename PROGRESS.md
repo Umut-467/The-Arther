@@ -37,3 +37,6 @@ HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve port
 
 ## Devam noktası 07
 Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 27 numaralı örneklere öncelik verildi. Kullanıcı anime hatları istemiyor ve paylaştığı askerlerin doğrudan uyarlanmasını istedi. Ara vektör sürümü Git geçmişinde. Sırada bu kaynakların oyun iskeletine bağlanması var. 06’dan sonra ayrı süreçte 3/3, ekran koşusunda 18 PNG + 3 kontrol geçti. İlk APK SDK eksiklerinden sonra yerel araçlarla dışa aktarıldı, bu bir ara sürüm. Son görsel değişikliklerden sonra yeniden derlenip doğrulanacak.
+
+## Devam noktası 08
+23/24/26/27 kaynak WebP dosyaları değiştirilmeden art/ içine alındı. Önceki vektör muhafızları yerine doğrudan bu dokular kullanılıyor. İlk 4 kare incelemesinde siperlik beyaz zemine karıştı ve tutuş eli yüzü örttü. Doku örneklemesinde siperliği koruyan alan tanımlandı, tutuş yaka hizasına indirildi. Sırada tekrar görsel kontrol ve son paketleme var.

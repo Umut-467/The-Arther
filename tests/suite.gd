@@ -41,6 +41,22 @@ func snap(file):
 	check(im.save_png(evidence+file+".png")==OK,"capture "+file)
 
 func capture():
+	if "--detail" in OS.get_cmdline_user_args():
+		p.fresh("test")
+		g.enter_room()
+		await frames(5)
+		var player=g.room.hero
+		player.position.x=1018
+		await snap("17_Muhafizlar")
+		player.position.x=1051
+		await snap("19_Uyari")
+		key(1)
+		await frames(31)
+		await snap("08_Tutus")
+		g.go("gallery")
+		g.sketch=62
+		await snap("20_Kamera")
+		return
 	g.has_main=false
 	g.has_cheat=false
 	await snap("01_Giris")

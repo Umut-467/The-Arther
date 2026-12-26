@@ -59,7 +59,7 @@ func create_body(body,box):
 	add_child(body)
 
 func snap_camera():
-	camera=clampi(roundi(hero.position.x-221),0,1130)
+	camera=clampi(roundi(hero.position.x-205),0,1130)
 	god.world_layer.offset.x=-camera*2
 
 func on_screen(x):

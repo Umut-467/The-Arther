@@ -386,7 +386,7 @@ func sync():
 	grip_hand.visible=grip!=null
 	if grip:
 		grip_hand.scale.x=dir
-		grip_hand.position=grip.position-position+Vector2(-4*dir,-27)
+		grip_hand.position=grip.position-position+Vector2(-5*dir,-18)
 		grip_hand.queue_redraw()
 	if n<hit_pause and alive() and n-hurt>=480:return
 	var m=0
