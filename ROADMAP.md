@@ -1,6 +1,6 @@
 # V16 yol haritası
-1. Ortak sistemler ve test odası. Ek A görsel incelemesi. Kullanıcı onayı bekleniyor.
-2. Yeşil Krallık
+1. Ortak sistemler ve test odası. Kullanıcı 2. aşamaya geçişi onayladı.
+2. Yeşil Krallık • 0.2.0 oynanabilir sürüm
 3. Kanalizasyon
 4. Kristal Madeni
 5. Volkanik Yanardağ
@@ -10,4 +10,4 @@
 9. Tam oynanabilir demo
 10. Cihaz doğrulaması ve yayın APK’sı
 
-Yalnız ilk aşama açık. Harita kayıtları gelecek etapları temsil eder.
+Yalnız ilk iki aşama açık. 3. aşama için açık kullanıcı onayı gerekiyor.

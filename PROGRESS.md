@@ -1,5 +1,5 @@
-# The Arther · V16 · 0.1.1
-**Aşama 1 oynanabilir prototipi teslim edildi.** Güncel durum en alttaki 16. kayıtta. Önceki kayıtlar geliştirme geçmişidir. 2. aşama için onay yok.
+# The Arther · V16 · 0.2.0
+Aşama 1 ve 2 için oynanabilir Android teslimi. Son durum 22. kayıtta. Aşama 3 kapalı.
 
 - Arşivin 72 sayfası, 209 hareket ve 214 sinematik satırı incelendi. Oyun kaynakları arşivde yoktu. Özgün belgeler değiştirilmedi.
 - Kullanıcı kararı gereği görsel örnekler bağlayıcı değil. Özgün piksel tasarımı, Türkçe yatay çevrimdışı arayüz ve Godot 4.7.2 kullanılacak.
@@ -85,3 +85,8 @@ Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Clo
 ## Devam noktası 21
 - Kontroller sırasında havadaki düşmanların erken temizlenmesi ve son dalga indeks taşması düzeltildi. Boss hasar testi giriş canını kaydederek 12 ve 15 hasarı ölçüyor. Oyuncu kontrol denemesinde bot platformdan inmeyip boşluğa vurdu. Bot hareketi düzeltildi. Ardından taze ana profilde yalnız tuşlarla üç etap sırayla geçildi. Ara sonuçlar kaynakta 104/104 ve 3/3, tema senaryosu 81/81, görüntülü tema koşusu 108/108.
 - Kayıt dosyası yazımı ve yedekleme hafifletildi. Duraklat ekranı Harita ve doğru etaba Tekrar oyna ile güncellendi. Vuruş, menzil, harita ve mizah düzenlemeleri eklendi. Son sürümün testleri sürüyor.
+
+## Devam noktası 22 • Android 0.2.0
+- Oyunun kodu 448e9af. Final koşuları ve sınırlamalar TESTLER.md içinde. Kaynak 104/104, tekrar açma 3/3, tema 81/81 ve görüntülü tekrar 108/108, ortak görsel 35/35, pozlar 40/40, tuşlarla 3/3 etap geçti. Android fiziksel cihaz testi bekliyor.
+- /workspace/output/TheArther-020.apk, kod 3. Önceki 0.1.1 /workspace/output/TheArther-011.apk olarak saklandı. Kişisel 3000 bağlantısı TheArther-debug.apk adındaki sembolik bağla güncel sürümü veriyor. Yeni ZIP ve APK sunucu üzerinde bayt bayt doğrulandı. İndirme sayfası /workspace/android/index.html.
+- Devam ederken mevcut testleri koru. Kalan görsel ayrıntılar ve telefon doğrulaması TESTLER.md içinde. Açık onay olmadan Kanalizasyon üretimine geçme.

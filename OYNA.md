@@ -1,13 +1,16 @@
-# The Arther • Aşama 1 • 0.1.1
+# The Arther 0.2.0 • Android
 
-Windows x64 için ZIP’i çıkar ve TheArther.exe dosyasını aç. Linux x64 için ZIP’i çıkarıp gerekirse `chmod +x TheArther.x86_64` çalıştır ve `./TheArther.x86_64` ile başlat. Android dosyası geliştirme amaçlı imzalanmış test paketidir. Kaynak projeyi Godot 4.7.2 ile açmak için project.godot dosyasını içe aktar ve F5’e bas.
+Önceki kayıt için Devam düğmesine dokun. Test odasındaysan duraklatma menüsünden Harita’yı aç. Yeni Oyun mevcut ana kaydı değiştirir. Haritada Yeşil Krallık → 1-1 Köy yolu → Oyna’yı seç.
 
-**İlk tur** — Ana menüden Yeni Oyun’u seç. Dünya haritasında Test odası kartındaki Oyna’ya bas. Mevcut ilerleme için Devam Et’i kullan. Hikâye rotaları kilitli.
+Sinematikte ilk dokunuş metni tamamlar, ikinci dokunuş sonraki konuşmaya geçer. Atla yalnız mevcut sahneyi bitirir. Üç saniye sonra gizlenirse ekrana dokunarak geri getir.
 
-**Bob’a ulaş** — Sağa yürü. İlk kasayı yumrukla kırıp altınları topla. BOB yazılı binanın önünde kapıya dokun veya E’ye bas. Karşılamadan sonra Bob uyuklar. Ürüne ya da fiyatına dokunarak satın al. Çıkış ile aynı odaya dön.
+1. Köy yolu • 12 düşman. Kutu kır, paraları topla. Elektrikli aralığı zıplayarak aş.
+2. Değirmen • 18 düşman. BOB tabelalı kapıya dokun. Balkona kütük üzerinden çık.
+3. Avlu • 21 düşman ve Wooden Guardian. Bruss koşarken üzerinden atla, kalkanı inince saldır. Bossun ayak darbesini ve yumruk sonrası dalgasını zıplayarak geç. Son bayraktan tekrar başlarsan bossun canı yenilenir.
 
-**Deneme profili** — Geliştirici menüsünde Test profilini aç ile dört karakter ve 12.000 altın kullanılabilir. Jack’in hareketleri, Skeçler ve Diyalog aynı menüde. Test ve hile kayıtları ana kayıttan ayrı.
+Sol oklarla yürü. Sağda yumruk, ateş ve zıplama var. Jack’in güçlü vuruşu için yumruğu 1,2 saniye basılı tutup bırak. Silah simgesine dokunarak silah değiştir. Tüfek ve Track’in silahı basılı tutularak kullanılabilir. Bazuka çarpınca veya menzil sonunda patlar. Atışlar ekranı terk edince silinir.
 
+Normal profil Jack ile başlar. Geliştirici → Test profilini aç ile dört karakteri ayrı kayıtta dene. Sıradaki temalar kilitli.
 | İşlem | Klavye |
 | --- | --- |
 | Yürü | A ve D veya yön okları |
@@ -18,4 +21,3 @@ Windows x64 için ZIP’i çıkar ve TheArther.exe dosyasını aç. Linux x64 i�
 | Kalp kullan | H |
 | Duraklat | P veya Esc |
 
-Test odasında bayrağa ulaşıp çukuru atla, tüfeği al, üç muhafızı yen ve sağdaki çıkışa ilerle. Dokunmatik ekranda yönler solda, saldırı, ateş ve zıplama sağda. Silahı değiştirmek için üstteki silah simgesine dokun.
