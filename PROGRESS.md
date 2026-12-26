@@ -40,3 +40,11 @@ Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 
 
 ## Devam noktası 08
 23/24/26/27 kaynak WebP dosyaları değiştirilmeden art/ içine alındı. Önceki vektör muhafızları yerine doğrudan bu dokular kullanılıyor. İlk 4 kare incelemesinde siperlik beyaz zemine karıştı ve tutuş eli yüzü örttü. Doku örneklemesinde siperliği koruyan alan tanımlandı, tutuş yaka hizasına indirildi. Sırada tekrar görsel kontrol ve son paketleme var.
+
+## Devam noktası 09
+- İlk muhafız düzeltmesi sonrası 4/4 görüntü üretildi ve siperlik içinde yüz doğrulandı. Kullanılmayan önceki vektör atlası çalışma paketinden çıkarıldı. Git geçmişinde duruyor. Görsel testler user://qa/visual altına taşındı.
+- Yeni denetimde Track yumruktan önce kontrol edilmeliydi. V16 yumruğun silahı anında saklamasını istiyor. Sonraki ölçüm 1033/1533 ms’ye sarktı. Testin örnekleme anını 3 fizik karesi geri aldım. Görsel koşuda aparkat girişinin iki yönde de tampon öncesine düştüğü görüldü. Yazılımın 120 ms girdi tamponunu değiştirmeden vuruşu doğru aralığa aldım. Yeniden çalıştırılacak.
+
+## Devam noktası 10 • Güncel sanat kararı
+- 8 yeni görüntü incelendi. Güncel kullanıcı talimatı önceki doğrudan görsel kullanımını değiştiriyor. Referans yalnız oran ve görünüm için. Askerlerin ve Jack’in kaynak fotoğraflarını oyunda kullanma. V16 kimliği ve ortak stil, daha büyük baş, kısa gövde, hareketli parçalar, sade bakış. Kaynak fotoğrafla piksel eşleme ölçütü artık geçerli değil.
+- Ara test 102/102 ve 3/3 geçti. Bu sürümün derlemelerini teslim etme. Nihai yeni çizim ve testler bekleniyor.

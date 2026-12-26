@@ -41,6 +41,9 @@ func snap(file):
 	check(im.save_png(evidence+file+".png")==OK,"capture "+file)
 
 func capture():
+	if "--poses" in OS.get_cmdline_user_args():
+		await poses()
+		return
 	if "--detail" in OS.get_cmdline_user_args():
 		p.fresh("test")
 		g.enter_room()
@@ -86,6 +89,8 @@ func capture():
 	g.go("play")
 	h.position.x=1018
 	await snap("17_Muhafizlar")
+	h.position.x=1051
+	await snap("19_Uyari")
 	h.position.x=1049
 	g.keys.set_key(0,1,true)
 	await frames(28)
@@ -104,7 +109,8 @@ func capture():
 	await snap("10_Diyalog")
 	g.go("gallery")
 	g.sketch=62
-	await frames(50)
+	await snap("20_Kamera")
+	await frames(49)
 	await snap("11_Fotograf")
 	g.go("settings")
 	await snap("12_Ayarlar")
@@ -193,6 +199,7 @@ func verify():
 		key(2)
 		key(2,false)
 		await frames([9,13,18,30][j])
+	check(R.ms(1)+R.ms(2)+R.ms(3)+R.ms(4)==1200 and R.ms(188)==1200,"1200 ms animation totals")
 	check(h.recent==[1,2,3,4] and old==p.d.ammo,"Jack combo + ammo "+str(h.recent))
 	await frames(30)
 	key(2)
@@ -250,6 +257,12 @@ func verify():
 	check(not big.available,"fifth frontal hit")
 	g.go("map")
 	g.act("dialogue")
+	await frames(165)
+	check(g.cards.shown<g.cards.line.length() and g.cards.shown>0,"dialogue in progress")
+	await frames(24)
+	check(g.cards.shown==g.cards.line.length() and g.cards.mouth==0 and not g.mix.voice.playing,"dialogue complete after 120 + 3000 ms")
+	g.cards.close()
+	g.act("dialogue")
 	await frames(18)
 	g.cards.tap()
 	check(g.cards.shown==g.cards.line.length() and g.cards.mouth==0 and not g.mix.voice.playing,"card finish & silence")
@@ -278,13 +291,17 @@ func verify():
 			await frames(107)
 			key(4,false)
 			check(h.reload_at>=0 and h.mag==0,"Track automatic fire and reload "+str(h.mag))
+			await frames(55)
+			check(h.display==5 and h.n-h.last_shot>=950 and h.n-h.last_shot<1000,"Track visible before 1000 ms "+str(h.n-h.last_shot))
+			await frames(2)
+			check(h.display<0 and h.mag==0,"Track hidden during reload")
 			key(2)
 			key(2,false)
 			await frames(3)
 			check(h.move_id==7 and h.reload_at>=0,"Track punch during refill")
-			await frames(61)
-			check(h.display<0 and h.mag==0,"Track hidden during reload")
 			await frames(25)
+			check(h.mag==0,"Track reload still pending "+str(h.n-h.last_shot))
+			await frames(3)
 			check(h.mag==10 and h.reload_at<0,"Track refill ends")
 		elif char_id==2:
 			key(2)
@@ -452,3 +469,83 @@ func flow():
 	await frames(6)
 	check(g.room.hero.position.x==775 and p.d.spent==700 and not p.d.potion,"continue restores durable state")
 
+
+func pose_shot(label,mode):
+	await RenderingServer.frame_post_draw
+	var h=g.room.hero
+	var pos=Vector2i(roundi((h.position.x-g.room.camera)*2),roundi(h.position.y*2))
+	var img=g.get_viewport().get_texture().get_image().get_region(Rect2i(pos-Vector2i(110,165),Vector2i(220,180)))
+	check(img.save_png(evidence+label+".png")==OK and h.rig.mode==mode,label+" mode "+str(h.rig.mode))
+
+func poses():
+	p.fresh("test")
+	g.enter_room()
+	await frames(12)
+	await snap("21_Gard")
+	for side in [1,0]:
+		p.fresh("test")
+		g.enter_room()
+		var h=g.room.hero
+		h.position.x=146
+		h.dir=side*2-1
+		var tag="sag_" if side else "sol_"
+		await frames(14)
+		await pose_shot(tag+"01_Gard",0)
+		key(side)
+		await frames(8)
+		await pose_shot(tag+"02_Kosu",0)
+		key(side,false)
+		key(3)
+		await frames(16)
+		await pose_shot(tag+"03_Sicrama",0)
+		key(3,false)
+		await frames(51)
+		for j in 4:
+			key(2)
+			key(2,false)
+			await frames([7,14,20,17][j])
+			await pose_shot(tag+str(j+4).pad_zeros(2)+"_Kombo",j+1)
+		await frames(26)
+		key(2)
+		await frames(73)
+		await pose_shot(tag+"08_Sarj",188)
+		key(2,false)
+		await frames(7)
+		await pose_shot(tag+"09_Enerji",6)
+		await frames(29)
+		h.damage(8)
+		await frames(5)
+		await pose_shot(tag+"10_Darbe",26)
+	# Artificially set up both ends of the camera for the silhouette check.
+	for side in [0,1]:
+		p.fresh("test")
+		g.enter_room()
+		await frames(8)
+		var h=g.room.hero
+		h.position.x=78 if not side else 1680
+		var target=g.room.targets[2]
+		target.position.x=38 if not side else 1720
+		target.dir=1 if not side else -1
+		await frames(6)
+		await snap("22_Sol" if not side else "23_Sag")
+		check(target.state=="wind" and abs(target.position.x-g.room.camera-320)<288,"edge alert "+str(side))
+	for who in [1,2,3]:
+		p.fresh("test")
+		p.d.hero=who
+		g.enter_room()
+		await frames(8)
+		if who==1:key(4)
+		if who==3:key(3)
+		await frames(14)
+		await snap(["","24_Track","25_Mena","26_Rossa"][who])
+		if who==3:
+			key(0)
+			await snap("27_RossaSol")
+	g.go("map")
+	await frames(4)
+	for size in [Vector2i(1600,720),Vector2i(1024,768)]:
+		tree.root.size=size
+		await frames(6)
+		var transform=tree.root.get_final_transform()
+		var span=transform*Rect2(Vector2.ZERO,Vector2(1280,720))
+		check(absf(span.size.aspect()-16./9)<.01 and span.position.x>=-.1 and span.position.y>=-.1 and span.end.x<=size.x+.1 and span.end.y<=size.y+.1,"fit "+str(size)+" "+str(span))

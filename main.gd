@@ -41,7 +41,7 @@ var back_time=-1000
 
 func _ready():
 	if "--verify" in OS.get_cmdline_user_args() or "--capture" in OS.get_cmdline_user_args():
-		p.folder="user://qa/"
+		p.folder="user://qa/visual/" if "--capture" in OS.get_cmdline_user_args() else "user://qa/"
 		DirAccess.make_dir_recursive_absolute(p.folder)
 	add_child(mix)
 	world_layer.layer=1

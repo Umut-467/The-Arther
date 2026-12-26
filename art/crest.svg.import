@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d366xcs7w1ali"
-path="res://.godot/imported/watch.svg-b4fa48d5db49cf1748444f7bb0556c4a.ctex"
+uid="uid://bqqptahdaiaow"
+path="res://.godot/imported/crest.svg-61009bbb6033b87895828b106b4bb2af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/watch.svg"
-dest_files=["res://.godot/imported/watch.svg-b4fa48d5db49cf1748444f7bb0556c4a.ctex"]
+source_file="res://art/crest.svg"
+dest_files=["res://.godot/imported/crest.svg-61009bbb6033b87895828b106b4bb2af.ctex"]
 
 [params]
 
