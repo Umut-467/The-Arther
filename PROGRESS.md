@@ -27,3 +27,10 @@ HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve port
 
 ## Devam noktası 04
 16 güncel ekran kaydı alındı. İlk incelemede kavrama eli hedefin arkasında kalıyordu. El artık hedef yakasının önünde ayrı çiziliyor. Yetenek önizlemesindeki parlama diğer ekranlara taşınmıyor. Etap kartından geliştirme aşaması bilgisi çıkarıldı. Başlıkta da Ek A son sayfasındaki klasik gard kaynağı kullanılıyor. Sırada gerçek çıkış ve hareket kanıtları var.
+
+## Devam noktası 05
+3. görsel paketindeki 4 kare incelendi. Kullanıcı düşmanlarda iri pikseller istemiyor. Sadece test hedeflerinin çizimi yenileniyor. Referanslarda görünen diğer temaların düşmanlarını ve bosslarını 1. aşamaya ekleme. Mevcut iskelet, temas ve hasar kurallarını koru. 04’teki test ve paketleme sırası geçerli.
+
+## Devam noktası 06
+- art/watch.svg ve actors/watch.gd hafif muhafız, miğferli muhafız ve ağır muhafızı çiziyor. Hedef tepkileri, skeçler ve yetenek gösterimi aynı iskeleti kullanıyor.
+- Godot kaynak koşusu ../scratch/v4.log içinde 97/97. Yeni akış yürüyüp çukurun üzerinden atladı, tüfeği aldı, üç hedefi temizledi ve x=1641,5 konumunda kazandı. Önizleme ve kostüm değişimi, yükseltmede çift dokunma ve ana kayıt ayrımı test edildi. Sırada yeni muhafızların render denetimi ve iki yönlü hareket kanıtı var.

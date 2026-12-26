@@ -38,6 +38,7 @@ func actor(h,x,y,s,m=0,age=0,dir=1):
 	a.scale=Vector2(s*dir,s)
 	a.mouth=0
 	a.role=0
+	a.variant=0
 	a.mood=0
 	a.flash=0
 	a.phase=0
@@ -117,6 +118,7 @@ func update_actors():
 				if id in [72,73]:dir=-1
 				var b=actor(5 if id in [78,81] else 4,x,248,2.2,m if e<dur else 0,a,dir)
 				b.role=i
+				b.variant=i%2
 				b.bubble=int((t-g.gallery)/(dur+450))%9
 			if e<last_gallery:last_gallery=-1
 			for event in {62:[[850,"shutter"]],63:[[850,"shutter"]],72:[[450,"knock"],[750,"knock"]],77:[[900,"wood"]],78:[[900,"shield"]],79:[[0,"clack"]],80:[[0,"metal"]],81:[[0,"jet"]]}.get(id,[]):

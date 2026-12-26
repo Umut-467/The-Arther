@@ -5,6 +5,8 @@ const INK="10152c"
 const WHITE="fff7df"
 const RED="ec3142"
 const BLUE="39f6ee"
+var watch=preload("res://actors/watch.gd").new()
+var variant=0
 var portrait=false
 var title_pose=false
 var smile=false
@@ -275,6 +277,7 @@ func thought(x,y):
 	draw_set_transform(Vector2.ZERO)
 
 func _draw():
+	if kind not in [4,5]:texture_filter=CanvasItem.TEXTURE_FILTER_PARENT_NODE
 	if kind==0:
 		boxer.render(self)
 		return
@@ -496,6 +499,9 @@ func _draw():
 	bones[1].position=sh
 	bones[6].position=sh+Vector2(-5,-2)
 	bones[7].position=sh+Vector2(2,-10)+h
+	if kind in [4,5]:
+		watch.draw_guard(self,center,sh,a,b,left,right,item)
+		return
 	leg(1,center+Vector2(3,0),right,right.lerp(center,.52)+Vector2(5,0))
 	leg(0,center-Vector2(3,0),left,left.lerp(center,.52)+Vector2(-4,0))
 	arm(1,sh+Vector2(5,2),b,Vector2(3,6))

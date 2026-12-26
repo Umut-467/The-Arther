@@ -5,6 +5,7 @@ var p
 var count=0
 var failures=0
 var tree
+var evidence="user://qa/screens/"
 
 func frames(num):
 	for i in num:await tree.physics_frame
@@ -32,10 +33,12 @@ func run(game):
 	tree.quit(1 if failures>0 else 0)
 
 func snap(file):
+	if OS.has_environment("ARTHER_EVIDENCE"):evidence=OS.get_environment("ARTHER_EVIDENCE")+"/"
+	DirAccess.make_dir_recursive_absolute(evidence)
 	await frames(3)
 	await RenderingServer.frame_post_draw
 	var im=g.get_viewport().get_texture().get_image()
-	check(im.save_png("/workspace/kanit/sonra/"+file+".png")==OK,"capture "+file)
+	check(im.save_png(evidence+file+".png")==OK,"capture "+file)
 
 func capture():
 	g.has_main=false
@@ -65,12 +68,20 @@ func capture():
 	g.opened=g.now-1200
 	await snap("16_Uyku")
 	g.go("play")
+	h.position.x=1018
+	await snap("17_Muhafizlar")
 	h.position.x=1049
 	g.keys.set_key(0,1,true)
 	await frames(28)
 	await snap("08_Tutus")
 	g.go("pause")
 	await snap("09_Duraklat")
+	g.go("play")
+	h.interrupt()
+	h.position.x=1170
+	g.keys.set_key(0,0,true)
+	await frames(34)
+	await snap("18_TutusSol")
 	g.go("map")
 	g.act("dialogue")
 	await frames(195)
@@ -83,9 +94,8 @@ func capture():
 	await snap("12_Ayarlar")
 	g.go("badges")
 	await snap("13_Basarim")
-	g.enter_room()
-	g.go("won")
-	await snap("14_Sonuc")
+	await victory()
+	if g.screen=="won":await snap("14_Sonuc")
 
 func key(i,pressed=true):
 	g.keys.set_key(i+100,i,pressed)
@@ -99,6 +109,8 @@ func touch(i,code,pressed):
 
 func verify():
 	if "--reopen" in OS.get_cmdline_user_args():
+		var loaded=p.read_slot("test")
+		check(loaded.hero==2 and loaded.skins[2]==1 and loaded.gold==11850 and loaded.up[2][0]==1,"restart test costume and upgrades")
 		g.resume("main")
 		await frames(6)
 		check(g.screen=="play" and abs(g.room.hero.position.x-775)<2,"restart flag")
@@ -318,7 +330,52 @@ func verify():
 	h.position=Vector2(950,259)
 	await frames(40)
 	check(h.hp==75 and h.position.x<920,"pit returns safely "+str([h.hp,h.position]))
+	await victory()
 	await flow()
+	await wardrobe()
+
+func victory():
+	p.fresh("test")
+	g.enter_room()
+	await frames(6)
+	var h=g.room.hero
+	key(1)
+	await frames(275)
+	key(3)
+	await frames(54)
+	key(3,false)
+	key(1,false)
+	await frames(4)
+	check(h.hp==100 and p.d.flag==775 and p.d.ammo[3]==35,"jump to rifle "+str([h.position,p.d.ammo]))
+	for i in 5:
+		if p.d.weapon==3:break
+		g.cycle()
+	key(4)
+	await frames(230)
+	key(4,false)
+	check(g.room.cleared() and p.d.run[1]==3,"clear all three "+str([p.d.run,p.d.ammo,h.position]))
+	key(1)
+	await frames(237)
+	key(1,false)
+	check(g.screen=="won" and p.read_slot("test").won and R.LAB in p.d.done,"walk to exit "+str([g.screen,h.position]))
+
+func wardrobe():
+	var main=p.read_slot("main")
+	p.fresh("test")
+	g.go("characters")
+	g.act("hero/2")
+	g.act("skin")
+	await frames(3)
+	check(p.stat(0)==110 and p.d.skins[2]==1,"costume does not modify health")
+	var before=p.d.duplicate(true)
+	g.act("skill")
+	await frames(62)
+	g.back()
+	check(g.selected==2 and g.screen=="characters" and p.d==before,"preview preserves choice and money")
+	g.act("upgrade")
+	g.act("upgrade")
+	check(p.stat(0)==125 and p.d.gold==11850 and p.d.spent==150,"upgrade double tap")
+	check(main==p.read_slot("main"),"test does not alter main")
 
 func flow():
 	p.fresh("main")

@@ -43,6 +43,7 @@ func setup(world,i,desc):
 	ground=position.y
 	add_child(rig)
 	rig.scale=Vector2.ONE*size_factor
+	rig.variant=i%2
 	collision_layer=4
 	collision_mask=1
 	var shape=CollisionShape2D.new()
