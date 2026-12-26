@@ -104,12 +104,29 @@ func create_body(body,box):
 	body.add_child(shape)
 	add_child(body)
 
+var focus_x=-1.
+var lift_y=0.
+var desired_y=0.
 func snap_camera():
+	if green:
+		var target=clampf(hero.position.x-204,0,end_x-452)
+		if green.left_edge>=0:target=green.left_edge
+		if focus_x<0 or abs(target-focus_x)>460:focus_x=target
+		focus_x=lerpf(focus_x,target,.20)
+		if hero.is_on_floor():desired_y=clampf(260-hero.position.y,0,100)
+		lift_y=lerpf(lift_y,desired_y,.14)
+		camera=roundi(focus_x)
+		god.world_layer.scale=Vector2(2.2,2.2)
+		god.world_layer.offset=Vector2(-camera*2.2,round(-96+lift_y*1.45))
+		return
+	god.world_layer.scale=Vector2(2,2)
+	god.world_layer.offset.y=0
+
 	camera=clampi(roundi(hero.position.x-205),0,end_x-510)
 	god.world_layer.offset.x=-camera*2
 
 func on_screen(x):
-	return x>=camera+14 and x<=camera+626
+	return x>=camera+14 and x<=camera+(568 if green else 626)
 
 func danger(pos):
 	if pos.x>=920 and pos.x<=990 and pos.y>=229:return "electric"
@@ -120,7 +137,7 @@ func nearest(direction):
 	var pick=null
 	var closest=100.
 	for e in targets:
-		if not e.available or e.state in ["flight","held","down"]:continue
+		if not e.available or e.state in ["flight","held","down","roll","hop"]:continue
 		var delta=e.position-hero.position
 		if delta.x*direction<0 or delta.y>=44*e.size_factor or delta.y< -14:continue
 		if abs(delta.x)<=13+e.size_factor*11 and abs(delta.x)<closest:
@@ -184,7 +201,8 @@ func projectiles():
 	for i in range(blasts.size()-1,-1,-1):
 		if n-blasts[i][1]>380:blasts.remove_at(i)
 
-	for s in shots.duplicate():
+	for i in range(shots.size()-1,-1,-1):
+		var s=shots[i]
 		var w=s[0]
 		var step=mini(SPEED[w],REACH[w]-s[4])
 		s[1].x+=s[2]*step
@@ -214,15 +232,16 @@ func projectiles():
 			for x in crates:
 				if abs(q.x-x)<72 and abs(q.y-(190 if x==670 else 240))<58 and not profile.d.ledger.has("box%d"%x):smash(x)
 		if spent and w!=4:mix.cue("impact",3,1.,-6)
-		if expired or spent or not on_screen(q.x):shots.erase(s)
+		if expired or spent or not on_screen(q.x):shots.remove_at(i)
 
 func pickup():
 	var pos=hero.position
-	for c in coins.duplicate():
+	for i in range(coins.size()-1,-1,-1):
+		var c=coins[i]
 		var d=coin_pos(c)-pos
 		if n-c[3]>=350 and abs(d.x)<21 and d.y>=-54 and d.y<=3:
 			if profile.claim(c[2],c[4]):
-				coins.erase(c)
+				coins.remove_at(i)
 				spark(pos-Vector2(0,44),GOLD,150)
 				mix.cue("coin",1)
 	for a in pickups:
@@ -247,7 +266,7 @@ func pickup():
 	if abs(pos.x-670)<19 and pos.y<219 and not profile.d.ledger.has("secret"):profile.claim("secret")
 
 func tap_door(pos):
-	if near and hero.alive() and knock<0 and Rect2(R.DOOR-39-camera,170,78,95).has_point(pos):
+	if near and hero.alive() and knock<0 and Rect2(R.DOOR-39,170,78,95).has_point((pos*2-god.world_layer.offset)/god.world_layer.scale):
 		knock=n
 		phase=0
 		hero.interrupt()
@@ -296,7 +315,8 @@ func tick(dt,keys):
 		snap_camera()
 		if hero.alive():pickup()
 		projectiles()
-		for e in targets:e.tick(n)
+		for e in targets:
+			if e.available or e.state!="fade" or e.visible:e.tick(n)
 		if green:green.advance()
 		if hero.position.y>=280 and danger(hero.position)!="" and not electric:
 			electric=true
@@ -305,7 +325,8 @@ func tick(dt,keys):
 		if not green and hero.position.x>=end_x and cleared():
 			profile.finish()
 			god.go("won")
-	fx=fx.filter(func(a):return n-a[2]<a[3])
+	for i in range(fx.size()-1,-1,-1):
+		if n-fx[i][2]>=fx[i][3]:fx.remove_at(i)
 	queue_redraw()
 
 func cleared():
@@ -408,7 +429,7 @@ func _draw():
 			rect(q.x,q.y,4-2*f,4-2*f,a[1])
 	for e in targets:
 		if e.state=="wind" and not e.damage_done and not e.boss:
-			var wx=clampf(e.position.x,camera+16,camera+624)
+			var wx=clampf(e.position.x,camera+16,camera+(566 if green else 624))
 			var wy=e.ground-68*e.size_factor
 			plate(wx-14,wy-17,28,20,DARK,RED)
 			mid("!",wx-10,wy-18,20,15,GOLD)
@@ -418,7 +439,9 @@ func _draw():
 		for j in 18:
 			var u=fmod((n-hero.revive)*.001+j*.08,1.)
 			sparkle(pos.x+sin(u*9+j)*21,pos.y-u*76,MINT,2)
-	if hero.charge>=0 and hero.h in [0,2]:
+	if green and green.arrow_until>n:
+		icon(13,camera+538,165+sin(n*.008)*6,GOLD)
+	if hero.charge>=0 and hero.h==2:
 		var f=clampf((n-hero.charge)/(1200. if hero.h==0 else 550.),0,1)
 		rect(pos.x-20,pos.y-62,40,4,DARK)
 		rect(pos.x-20,pos.y-62,f*40,4,MINT if f>=1 else GOLD)

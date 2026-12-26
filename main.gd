@@ -12,6 +12,7 @@ var ui=UI.new()
 var cards=CARDS.new()
 var movie=preload("res://cinematics/green.gd").new()
 var room
+var last_camera=-1
 var world_layer=CanvasLayer.new()
 var hud_layer=CanvasLayer.new()
 var screen="title"
@@ -290,7 +291,7 @@ func _input(event):
 		if screen=="play":
 			if event.pressed:
 				match code:
-					KEY_E:room.tap_door(Vector2(R.DOOR-room.camera,212))
+					KEY_E:room.tap_door((Vector2(R.DOOR,212)*world_layer.scale+world_layer.offset)/2)
 					KEY_H:room.hero.use_heart()
 					KEY_Q:cycle()
 					KEY_P:go("pause")
@@ -364,7 +365,9 @@ func _physics_process(_delta):
 	mix.tick(now,screen in ["film","dialogue"],screen=="play" and room and room.hero.position.x>990 and not room.cleared())
 	ui.update_actors()
 	ui.refresh()
-	queue_redraw()
+	if tick_count%3==0 or age<25 or (room and room.visible and room.camera!=last_camera):
+		if room:last_camera=room.camera
+		queue_redraw()
 
 func _draw():
 	if screen in ["film","shop","characters"]:return

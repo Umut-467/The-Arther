@@ -90,3 +90,6 @@ Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Clo
 - Oyunun kodu 448e9af. Final koşuları ve sınırlamalar TESTLER.md içinde. Kaynak 104/104, tekrar açma 3/3, tema 81/81 ve görüntülü tekrar 108/108, ortak görsel 35/35, pozlar 40/40, tuşlarla 3/3 etap geçti. Android fiziksel cihaz testi bekliyor.
 - /workspace/output/TheArther-020.apk, kod 3. Önceki 0.1.1 /workspace/output/TheArther-011.apk olarak saklandı. Kişisel 3000 bağlantısı TheArther-debug.apk adındaki sembolik bağla güncel sürümü veriyor. Yeni ZIP ve APK sunucu üzerinde bayt bayt doğrulandı. İndirme sayfası /workspace/android/index.html.
 - Devam ederken mevcut testleri koru. Kalan görsel ayrıntılar ve telefon doğrulaması TESTLER.md içinde. Açık onay olmadan Kanalizasyon üretimine geçme.
+
+## Devam noktası 23 • 0.2.1
+0.2.0 ölçümü tests/bench.gd ile 4 düşman, llvmpipe üzerinde 1173 çizim/kare. Sabit köy ve 36 yürüyüş/bekleme pozu Godot ile önceden çizildi. Kullanılmayan kemik düğümleri kaldırıldı. Ara ölçüm 627 çizim/kare. Godot sayaçları kullanıldı, gerçek GPU yok. 900 saniyelik görüntüsüz ara sürüm testi başlatıldı. Kamera ve savaş kapıları dünya sınırlarına bağlandı. Yeni tema yok.

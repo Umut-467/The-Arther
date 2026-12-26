@@ -12,9 +12,12 @@ var level
 var waves
 var next=0
 var stones=[]
+var last_draw=-1
 var boss
 var last_bird=0
 var limit=0
+var left_edge=-1
+var arrow_until=0
 
 
 func setup(r):
@@ -70,7 +73,8 @@ func spawn(i):
 		unit.setup(room,j,[x,wave[j]])
 		unit.id=key
 		unit.arrive(elevation)
-	limit=MARKS[i]+320
+	left_edge=MARKS[i]-204 if i!=1 else 315
+	limit=left_edge+564
 
 
 func finished():
@@ -106,14 +110,16 @@ func advance():
 			for e in room.targets:e.queue_free()
 			room.targets.clear()
 			next+=1
+			left_edge=-1
+			arrow_until=room.n+1200
 			limit=room.end_x
 			room.mix.cue("bell",4,1.35,-8)
 		if room.targets.size()>0:
 			# Keep both sides of the fight reachable, even after long throws.
-			h.position.x=clampf(x,MARKS[next]-90,limit)
+			h.position.x=clampf(x,left_edge+18,limit)
 			for enemy in room.targets:
 				if enemy.state in ["idle","rest","down","flinch"]:
-					enemy.position.x=clampf(enemy.position.x,MARKS[next]-95,limit+12)
+					enemy.position.x=clampf(enemy.position.x,left_edge+19,limit-1)
 		elif next<waves.size() and x>MARKS[next]+300:h.position.x=MARKS[next]+1
 	elif level==3:
 		if not boss and x>=GATE:
@@ -128,7 +134,8 @@ func advance():
 			if not p.d.ledger.has("scene6"):room.god.film(6,6)
 			else:boss.begin()
 		if boss:
-			h.position.x=maxf(GATE,x)
+			left_edge=GATE-17
+			h.position.x=clampf(x,GATE,left_edge+564)
 			if not boss.available and boss.state_age>=1250:
 				room.god.film(7,7)
 				return
@@ -137,7 +144,10 @@ func advance():
 		room.god.go("won")
 		room.mix.cue("done",3)
 		return
-	queue_redraw()
+	var dirty=next*100+stones.size()+room.targets.filter(func(e):return e.state in ["drop","wind"]).size()*1000
+	if dirty!=last_draw or stones.size() or level==3 and room.n%100<18 or room.targets.any(func(e):return e.state in ["drop","wind"]):
+		last_draw=dirty
+		queue_redraw()
 
 func _draw():
 	if not room:return
@@ -148,8 +158,8 @@ func _draw():
 	if level==3 and abs(room.camera+320-GATE)<360:
 		flag(GATE,260,room.n-room.flag_time if room.profile.d.flag==GATE else -1,room.n)
 	if next<waves.size() and not room.targets.is_empty():
-		for i in 4:
-			rect(limit,230+i*7,3,4,"ffcf59")
+		for x in [left_edge+6,limit+12]:
+			for i in 5:rect(x,218+i*8,3,5,"ffcf59")
 		for e in room.targets:
 			if e.state=="drop":
 				draw_set_transform(Vector2(e.position.x,e.ground),0,Vector2(1,.18))

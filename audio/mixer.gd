@@ -61,7 +61,9 @@ func song(label):
 	if label=="":return
 	for i in (2 if label=="dusk" else 1):
 		var a=songs[i]
-		a.stream=load("res://audio/"+(label if i==0 else "pulse")+".ogg")
+		var track=label if i==0 else "pulse"
+		if not bank.has("music_"+track):bank["music_"+track]=load("res://audio/"+track+".ogg")
+		a.stream=bank["music_"+track]
 		a.stream.loop=label in ["dusk","bob"]
 		a.volume_db=-8 if i==0 else -70
 		a.play()

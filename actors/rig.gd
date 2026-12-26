@@ -1,4 +1,4 @@
-extends Skeleton2D
+extends Node2D
 # Local pixels. The body origin stays on the floor, independent of the costume.
 const R=preload("res://data/rules.gd")
 const INK="10152c"
@@ -31,7 +31,7 @@ var mouth=0
 var mood=0
 var bubble=0
 var role=0
-var bones=[]
+var previous_pose=[]
 var lean=0
 var hip=0
 var skin="f69a56"
@@ -43,14 +43,7 @@ var accent=RED
 var joint=Vector2.ZERO
 
 func _ready():
-	for label in ["Hip","Shoulder","Hand","FarHand","Boot","FarBoot","Collar","Face"]:
-		var b=Bone2D.new()
-		b.name=label
-		b.set_autocalculate_length_and_angle(false)
-		b.length=5
-		b.rest=Transform2D.IDENTITY
-		add_child(b)
-		bones.append(b)
+	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 
 func pose(k,c,m,elapsed,now,dir=1):
 	kind=k
@@ -59,6 +52,12 @@ func pose(k,c,m,elapsed,now,dir=1):
 	t=int(elapsed)
 	clock=int(now)
 	face=dir
+	# Retain idle/portrait commands until a visible pose changes.
+	var frame_key=clock/100 if m==0 and walk<0 and air==0 and shot_age>=220 else clock
+	if portrait:frame_key=int((clock+variant*620)%3300<95)
+	var key=[frame_key,k,c,m,dir,phase,flash,gun,mouth,mood,portrait,title_pose,variant,village,lower]
+	if previous_pose==key:return
+	previous_pose=key
 	queue_redraw()
 
 func r(x,y,w,h,c):
@@ -119,7 +118,6 @@ func leg(i,root,foot):
 		for x in [-3,0,2]:
 			band(foot+Vector2(x,-1),foot+Vector2(x-1,1),1.6,dark)
 	piece(12 if not kind else 11,foot,-1.45 if not kind and mode in [3,5] and foot.x>20 else 0,.94 if kind!=5 else 1.12)
-	bones[4+i].position=foot
 
 func arm(i,root,p):
 	var raised=mode in [1,2,4,6,7,8,10,11,12,14,15,82] and phase==1
@@ -127,7 +125,6 @@ func arm(i,root,p):
 	bend_limb(root,elbow,p,7 if kind in [0,5] else 5.2,"e68b4f" if not kind else cloth,"ffe097" if not kind else trim)
 	if kind in [2,5]:piece(13,root,0,.78 if kind==2 else .95)
 	if gun>=2:
-		bones[2+i].position=p
 		return
 	if not i and kind==5 and mode in [0,82,83]:
 		if village=="C":
@@ -138,7 +135,6 @@ func arm(i,root,p):
 		else:piece(14,Vector2(18 if mode!=82 else 25,-13),-.07,.94)
 	else:
 		piece(9 if not kind else 10,p,0,1.1 if title_pose else 1.)
-	bones[2+i].position=p
 
 func head(p):
 	if kind==0:
@@ -253,8 +249,12 @@ func thought(x,y):
 			tile(-6,-6,13,13,skin);r(-6,-5,14,3,cloth);r(-4,2,10,2,INK)
 	draw_set_transform(Vector2.ZERO)
 
+const MARCH=preload("res://art/march.png")
 func _draw():
-	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	if village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
+		var col=4+(walk/80)%8 if walk>=0 else (clock/136)%4
+		draw_texture_rect_region(MARCH,Rect2(-32,-58,72,62),Rect2(col*288,"ABC".find(village)*248,288,248))
+		return
 	palette()
 	if portrait:
 		head(Vector2.ZERO)
@@ -544,10 +544,6 @@ func _draw():
 		tile(sh.x-16,sh.y-5,9,15,"29467b")
 		r(sh.x-14,sh.y-3,5,10,BLUE)
 		for j in [0,4]:r(sh.x-14,sh.y+j,5,1,INK)
-	bones[0].position=center
-	bones[1].position=sh
-	bones[6].position=sh+Vector2(-4,1)
-	bones[7].position=top
 	leg(1,center+Vector2(3,0),right)
 	leg(0,center-Vector2(3,0),left)
 	arm(1,sh+Vector2(6,1),b)
