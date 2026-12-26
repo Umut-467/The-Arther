@@ -69,3 +69,6 @@ Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter
 ## Devam noktası 16 • 0.1.1 prototip teslimi
 - Oynanabilir ilk sürüm, kaynak ve test kanıtları /workspace/output altında. Başlangıç yolu Yeni Oyun → Test odası → Oyna. Çalıştırma OYNA.md, son sonuçlar TESTLER.md, madde incelemesi EK_A.md içinde. Linux, Windows ve APK arşiv bütünlüğü geçti. Yazılım sürümü bf9281a, test belgesi 4ec5624.
 - Kaldığın yerden devam etmek için /workspace/The-Arther içinde git status ve git log -3 komutlarını kontrol et. Mevcut çizimleri, sesleri ve kayıtları koru. Önceki ara sürümlere dönme. Windows çalışma testi, gerçek Android ekranı, ses ve dokunma deneyimi henüz doğrulanmadı. Kullanıcı geri bildirimini bekle. Açık izin olmadan 2. aşamayı başlatma.
+
+## Devam noktası 17 • Android indirme
+Kullanıcı telefonda bağlantıya dokununca indirmenin başlamadığını bildirdi. Uygulama henüz kurulmadı. /workspace/android/TheArther.zip içindeki APK, teslim edilen imzalı dosya ile bayt bayt aynı. Kişisel bulut sayfasının ilk başlatma denemesi otomatik onay denetiminde durdu. Kullanıcının açık izni gelmeden hizmeti başlatma.
