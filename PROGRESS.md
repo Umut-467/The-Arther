@@ -72,3 +72,6 @@ Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter
 
 ## Devam noktası 17 • Android indirme
 Kullanıcı telefonda bağlantıya dokununca indirmenin başlamadığını bildirdi. Uygulama henüz kurulmadı. /workspace/android/TheArther.zip içindeki APK, teslim edilen imzalı dosya ile bayt bayt aynı. Kişisel bulut sayfasının ilk başlatma denemesi otomatik onay denetiminde durdu. Kullanıcının açık izni gelmeden hizmeti başlatma.
+
+## Devam noktası 18 • Kişisel indirme
+Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Cloud bağlantısı onaylandı. /workspace/android/download.py, 3000 numaralı bağlantı noktasında ortam uyanınca tekrar başlar. Yerel ağ adresinden ana sayfa, 59.453.546 bayt APK ve ZIP indirildi. Her iki dosya kaynakla birebir aynı. Telefonda indirme ve açılış henüz doğrulanmadı.
