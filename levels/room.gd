@@ -1,4 +1,7 @@
-extends "res://ui/paint.gd"
+extends "res://levels/scenery.gd"
+var shop_state=-1
+var lesson_state=-1
+var instruction=preload("res://levels/instruction.gd").new()
 const Hero=preload("res://combat/hero.gd")
 const Target=preload("res://actors/target.gd")
 const JACK_WIDTH=49.0
@@ -54,6 +57,12 @@ func setup(owner_node):
 	stall.position.y=-260
 	storefront.add_child(stall)
 	add_child(storefront)
+	# Godot retains the drawing commands until explicitly invalidated.
+	var scenery=preload("res://levels/scenery.gd").new()
+	scenery.z_index=-1
+	add_child(scenery)
+	instruction.z_index=-1
+	add_child(instruction)
 	lesson_art()
 	hero=Hero.new()
 	add_child(hero)
@@ -211,6 +220,15 @@ func tap_door(pos):
 	return false
 
 func tick(dt,keys):
+	var state=int(near)+2*int(knock>=0 and phase==3)
+	if state!=shop_state:
+		shop_state=state
+		stall.queue_redraw()
+	var stage=3 if hero.grip and hero.released else (2 if hero.grip else (1 if hero.contact>=0 else 0))
+	if stage!=lesson_state:
+		lesson_state=stage
+		instruction.stage=stage
+		instruction.queue_redraw()
 	n+=dt
 	if knock>=0:
 		var m=n-knock
@@ -257,26 +275,12 @@ func cleared():
 
 func _draw():
 	if not hero:return
-	# Backdrop is rendered by the stage canvas in screen coordinates.
-	for g in R.GROUNDS:
-		if g[3]>12:deck(g[0],g[1],g[2],g[3])
-		else:timber(g[0],g[1],g[2])
-	for x in [20,838,1540]:
-		rect(x,184,6,76,"45252a")
-		rect(x+1,184,2,76,"a4592c")
-		plate(x-5,169,16,20,"9d5532","362331")
-		rect(x-3,172,12,13,GOLD)
-		rect(x,173,6,10,TEXT)
 	for j in range(7):
 		rect(922+j*10,286+(j+n/80)%4,8,2,"56bbf7")
 		if n%1300>700:stroke(924+j*10,287,929+j*10,277+(j+n/70)%7,MINT,2)
 	plate(943,250,24,21,DARK,RED)
 	mid("!",943,250,24,15,GOLD)
-	signpost(65,210,0,-.14)
-	signpost(316,179,1,.12)
-	signpost(855,213,2,-.15)
-	signpost(1598,219,0,-.13)
-	lesson()
+
 	draw_shop()
 	timber(500,panel.position.y-4,55)
 	for j in range(4):
@@ -285,6 +289,7 @@ func _draw():
 	flag(R.FLAG,260,n-flag_time if profile.d.flag else -1,n)
 	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",R.FLAG-34,161,84,11,MINT)
 	for x in R.CRATES:
+		if abs(x-camera-320)>355:continue
 		if "box%d"%x in profile.d.ledger:continue
 		var y=173 if x==670 else 221
 		plate(x-20,y,40,39,"b35d38","4b2534",3)
@@ -294,9 +299,11 @@ func _draw():
 			rect(x-19,y+2+i,38,4,"ffb856")
 			for q in [-16,14]:rect(x+q,y+3+i,2,2,"6f3f3a")
 	for c in coins:
+		if abs(c[0].x-camera-320)>400:continue
 		var z=coin_pos(c)
 		coin(z.x-6,z.y-7,n)
 	for a in R.PICKUPS:
+		if abs(a[0]-camera-320)>360:continue
 		if "pickup%d"%a[0] in profile.d.ledger:continue
 		var y=(187 if a[0] in [590,1240] else 236)+roundi(sin(n*.005+a[0])*3)
 		var x=a[0]
@@ -365,44 +372,6 @@ func pickup_art(id,at,ms):
 		disc(0,0,2,GOLD)
 	draw_set_transform(Vector2.ZERO)
 
-func timber(x,y,w):
-	rect(x,y,w,11,"30192a")
-	rect(x+1,y+1,w-2,7,"8e4731")
-	rect(x+2,y+1,w-4,2,"ffc177")
-	for j in range(1,w-6,17):
-		rect(x+j,y+1,1,8,"462635")
-		rect(x+j+4,y+4,2,2,"58312c")
-		rect(x+j+5,y+7,7,1,"cf7941")
-
-# Signs are part of the scenery, shared by every training ground.
-func post(x,y,base,tilt):
-	var top=Vector2(x,y)
-	var root=Vector2(x+tilt,base)
-	for layer in [[0,9,"28191a"],[0,6,"77402b"],[-1,3,"af6d37"],[-2,1,"da9450"]]:
-		var d=Vector2(layer[0],0)
-		draw_line(top+d,root+d,Color(layer[2]),layer[1])
-	var joint=top.lerp(root,.36)
-	for j in 3:stroke(joint.x-4,joint.y+j*2,joint.x+4,joint.y+j*2-1,"583122" if j!=1 else "d7954e",1)
-
-func signpost(x,y,symbol,angle):
-	post(x,y-21,260,-5 if angle>0 else 6)
-	board(x,y-19,49,35,angle)
-	draw_set_transform(Vector2(x,y-19),angle)
-	if symbol==1:
-		disc(0,0,12,"713622")
-		disc(0,0,10,"fdda59")
-		disc(0,0,8,"c78129")
-		rect(-2,-7,4,14,"ffea82")
-		rect(-5,-4,10,2,"ffea82")
-		rect(-5,3,10,2,"ffea82")
-	else:
-		if symbol==2:draw_set_transform(Vector2(x,y-19),angle-PI/2)
-		var path=PackedVector2Array([Vector2(-15,-5),Vector2(1,-5),Vector2(1,-12),Vector2(16,0),Vector2(1,12),Vector2(1,5),Vector2(-15,5)])
-		draw_colored_polygon(path,Color("ad2925"))
-		rect(-14,-4,17,1,"e15429")
-		for j in [0,3,9]:rect(j-14,5,1,2+j%3,"a93523")
-	draw_set_transform(Vector2.ZERO)
-
 func lesson_art():
 	# Static miniatures use the actual skeleton. They do not run an AI or collision step.
 	for i in 4:
@@ -418,29 +387,9 @@ func lesson_art():
 				figure.position+=Vector2(1,-5)
 			figure.pose(4 if j else profile.d.hero,0,([0,35,35,42] if j else [0,34,36,38])[i],70,630)
 
-func lesson():
-	var x=1060
-	post(x-58,105,260,2)
-	post(x+106,105,260,-1)
-	board(x,124,280,64,-.018)
-	var stage=3 if hero.grip and hero.released else (2 if hero.grip else (1 if hero.contact>=0 else 0))
-	for i in 4:
-		var u=x-102+i*68
-		if stage==i:
-			rect(u-24,149,48,2,"ffe483")
-			rect(u-19,151,34,1,"f8c842")
-		if i<3:
-			var dx=u+34
-			disc(dx,117,10,"714023")
-			rect(dx-6,115,8,4,TEXT)
-			for j in 6:rect(dx+j,111+j,1,12-2*j,TEXT)
-		var word=["Basılı tut","Kavra","Bırak","Yön seç"][i]
-		mid(word,u-30,134,60,10,"361e1a")
-		if stage==i:mid(word,u-30,133,60,10,"fff3ae")
-
 func draw_shop():
 	var x=R.DOOR
-	stall.queue_redraw()
+
 	if near and knock<0:
 		plate(x-59,97,118,24,DARK,MINT)
 		mid("Kapıya dokun",x-59,101,118,11,MINT)

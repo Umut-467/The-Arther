@@ -75,3 +75,6 @@ Kullanıcı telefonda bağlantıya dokununca indirmenin başlamadığını bildi
 
 ## Devam noktası 18 • Kişisel indirme
 Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Cloud bağlantısı onaylandı. /workspace/android/download.py, 3000 numaralı bağlantı noktasında ortam uyanınca tekrar başlar. Yerel ağ adresinden ana sayfa, 59.453.546 bayt APK ve ZIP indirildi. Her iki dosya kaynakla birebir aynı. Telefonda indirme ve açılış henüz doğrulanmadı.
+
+## Devam noktası 19 • Optimizasyon ve 2. aşama izni
+0.1.2 için sabit dekor, HUD ve ekran dışı çizim değişiklikleri yapıldı. Kaynak 104/104, yeniden açma 3/3, görüntülü 35/35. 240 karelik görüntüsüz oda ölçümlerinin ortancası 1675940 µs → 859239 µs. Ölçüm betiği çıkış sırasında nesne uyarısı verdi. Telefon FPS testi yok. Ara APK v2/v3 imzası öncekiyle aynı. Kullanıcı oynadığı 0.1.1'de kasma bildirdi. Yeni talimatla 2. aşamaya izin verildi. Sınırlı menzil, roket, bölgesel dalgalar, 26 ses arşivi ve Yeşil Krallık sırada. Aşama 3 kapalı.

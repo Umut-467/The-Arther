@@ -29,7 +29,8 @@ func label(s,x,y,size=11,c=TEXT,align=0,w=0,bold=true):
 		font.variation_embolden=.6
 	draw_set_transform(Vector2.ZERO,0,Vector2(.5,.5))
 	var f=font if bold else ThemeDB.fallback_font
-	var tw=f.get_string_size(str(s),HORIZONTAL_ALIGNMENT_LEFT,-1,size*2).x
+	var tw=0.0
+	if w:tw=f.get_string_size(str(s),HORIZONTAL_ALIGNMENT_LEFT,-1,size*2).x
 	if w and tw>w*2:size=floori(size*w*2/tw)
 	var l=w if w else 1
 	draw_string(f,Vector2(round(x*2),round(y*2+size*2)),str(s),align,l*2 if w else -1,size*2,Color(c))

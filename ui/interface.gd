@@ -208,7 +208,7 @@ func title():
 	btn(338,y+53,230,40,"Ayarlar","settings",0,14)
 	if g.has_cheat:btn(14,310,152,30,"Hileli kayda dön","cheated",3,11)
 	btn(496,316,130,30,"Geliştirici","developer",0,11)
-	label("v0.1.1",348,326,10,DIM)
+	label("v0.1.2",348,326,10,DIM)
 	for j in 8:
 		var x=42+(j*109)%232
 		var v=posmod(t/18+j*61,156)
@@ -579,3 +579,18 @@ func results():
 	btn(107,269,198,44,"Tekrar oyna","room",1,14)
 	btn(331,269,198,44,"Harita" if won else "Ana menü","map" if won else "title",2,14)
 
+
+var hud_state=[]
+func refresh():
+	if g.screen!="play":
+		hud_state.clear()
+		queue_redraw()
+		return
+	var room=g.room
+	var h=room.hero
+	var state=[room.get_instance_id(),h.hp,h.chain,h.mag,h.death,p.d.weapon,p.d.gold,
+		p.d.heart,p.d.potion,p.d.ammo.duplicate(),g.keys.down.duplicate(),p.slot,
+		room.knock>=0 and room.n-room.knock>=550,g.now<g.message_end,g.message,p.error,h.reload_at]
+	if state!=hud_state or h.reload_at>=0:
+		hud_state=state
+		queue_redraw()

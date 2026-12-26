@@ -335,7 +335,7 @@ func _physics_process(_delta):
 		if shop_exit>=0 and now-shop_exit>=250:go("play")
 	mix.tick(now,screen=="dialogue",screen=="play" and room and room.hero.position.x>990 and not room.cleared())
 	ui.update_actors()
-	ui.queue_redraw()
+	ui.refresh()
 	queue_redraw()
 
 func _draw():

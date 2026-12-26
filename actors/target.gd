@@ -240,6 +240,8 @@ func sync():
 				elif e>=1250:
 					m=69
 					e-=1250
+	rig.visible=abs(position.x-room.camera-320)<440
+	if not rig.visible:return
 	rig.phase=1
 	rig.role=role
 	rig.flash=int(n<hit_until)
