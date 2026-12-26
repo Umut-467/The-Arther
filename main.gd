@@ -114,7 +114,7 @@ func go(to):
 		"play":mix.song("dusk")
 		"won":mix.song("win")
 		"lost":mix.song("lose")
-		"dialogue":cards.start(p.d.hero,mix)
+		"dialogue":cards.start(p.d.get("hero",0),mix)
 		"gallery":gallery=now
 	mix.cue("tap",3)
 	ui.queue_redraw()
@@ -337,7 +337,7 @@ func _physics_process(_delta):
 func _draw():
 	sky(room.n if room and room.visible else now,room.camera if room and room.visible else 0)
 	if screen=="title" or screen=="confirm" or screen=="developer":
-		deck(0,298,316,62)
-		for i in range(8):
-			rect(i*48,294,34,2,"e99853")
+		draw_texture(OAK,Vector2(-123,0))
+		draw_texture(OAK,Vector2(538,0))
+		deck(0,297,640,63)
 

@@ -240,26 +240,29 @@ func cleared():
 func _draw():
 	if not hero:return
 	# Backdrop is rendered by the stage canvas in screen coordinates.
-	for x in range(0,1770,80):
-		rect(x,223,5,36,"222848")
-		rect(x,222,80,4,"273052")
-		rect(x,228,80,2,"633e63")
-		rect(x,238,80,2,"34305a")
-	for g in R.GROUNDS:deck(g[0],g[1],g[2],g[3])
-	deck(500,panel.position.y-4,55,10)
+	for x in [-90,205,552,1140,1513]:
+		draw_texture(OAK,Vector2(x,0))
+	draw_texture(FENCE,Vector2.ZERO)
+	for g in R.GROUNDS:
+		if g[3]>12:deck(g[0],g[1],g[2],g[3])
+		else:timber(g[0],g[1],g[2])
+	timber(500,panel.position.y-4,55)
 	for j in range(4):
 		rect(507+j*13,panel.position.y+5,4,5,GOLD)
 	for x in [20,838,1540]:
-		rect(x,134,6,125,"18223c")
-		rect(x-5,130,16,13,"283153")
-		rect(x-3,132,12,8,GOLD)
-		rect(x,133,6,6,TEXT)
-	for j in 7:
+		rect(x,184,6,76,"45252a")
+		rect(x+1,184,2,76,"a4592c")
+		plate(x-5,169,16,20,"9d5532","362331")
+		rect(x-3,172,12,13,GOLD)
+		rect(x,173,6,10,TEXT)
+	for j in range(7):
 		rect(922+j*10,286+(j+n/80)%4,8,2,"56bbf7")
 		if n%1300>700:stroke(924+j*10,287,929+j*10,277+(j+n/70)%7,MINT,2)
 	plate(933,305,43,22,DARK,RED)
 	mid("!",933,305,43,15,GOLD)
+	lesson()
 	draw_shop()
+
 	flag(R.FLAG,260,n-flag_time if profile.d.flag else -1,n)
 	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",R.FLAG-34,161,84,11,MINT)
 	for x in R.CRATES:
@@ -304,8 +307,6 @@ func _draw():
 		for j in 18:
 			var u=fmod((n-hero.revive)*.001+j*.08,1.)
 			sparkle(pos.x+sin(u*9+j)*21,pos.y-u*76,MINT,2)
-	if hero.grip:
-		mid("Bırak, yön seç",pos.x-60,pos.y-84,120,11,MINT)
 	if hero.charge>=0 and hero.h in [0,2]:
 		var f=clampf((n-hero.charge)/(1200. if hero.h==0 else 550.),0,1)
 		rect(pos.x-20,pos.y-62,40,4,DARK)
@@ -314,11 +315,56 @@ func _draw():
 		icon(13,R.END,211+sin(n*.006)*4,MINT)
 		mid("ÇIKIŞ",R.END-25,178,50,12,MINT)
 
+func timber(x,y,w):
+	rect(x,y,w,11,"30192a")
+	rect(x+1,y+1,w-2,7,"8e4731")
+	rect(x+2,y+1,w-4,2,"ffc177")
+	for j in range(1,w-6,17):
+		rect(x+j,y+1,1,8,"462635")
+		rect(x+j+4,y+4,2,2,"58312c")
+		rect(x+j+5,y+7,7,1,"cf7941")
+
+func lesson():
+	var x=1060
+	for j in [x-89,x+92]:
+		rect(j,117,8,142,"492529")
+		rect(j+1,117,4,142,"96552d")
+	plate(x-128,93,256,63,"a15e2b","3b2022")
+	rect(x-125,96,250,3,"e79743")
+	rect(x-125,151,250,2,"643522")
+	for i in range(34):
+		rect(x-120+(i*67)%218,102+i*7%45,8+i%11,1,"7a392943")
+	var stage=3 if hero.grip and hero.released else (2 if hero.grip else (1 if hero.contact>=0 else 0))
+	for i in 4:
+		var u=x-95+i*63
+		var ink=GOLD if stage==i else TEXT
+		disc(u,117,16,"5c3523")
+		if i==3:
+			icon(12,u-7,117,ink)
+			icon(13,u+7,117,ink)
+		elif i==2:
+			icon(14,u,117,ink)
+		else:icon(13 if i==0 else 15,u,117,ink)
+		if i<3:label("›",u+26,104,16,TEXT)
+		mid(["Basılı tut","Kavra","Bırak","Yön seç"][i],u-30,135,60,10,ink)
+
 func draw_shop():
 	var x=R.DOOR
-	rect(x-53,160,106,100,"553452")
+	rect(x-63,158,126,102,"502831")
+	rect(x-58,161,116,98,"ffca81")
+	for j in [-58,-39,36,54]:
+		rect(x+j,163,6,94,"79382c")
+		rect(x+j,165,2,90,"bf6a3b")
+	for j in [-51,43]:
+		plate(x+j,196,11,31,"ffc456","422031")
+		rect(x+j+2,198,3,27,TEXT)
+	for j in 6:
+		rect(x-68+j*7,158-j*7,136-j*14,8,"402036")
+		for k in range(-66+j*7,56-j*7,12):
+			rect(x+k,158-j*7,11,6,"9a3131")
+			rect(x+k,158-j*7,10,2,"f77845")
+	rect(x-72,164,144,5,"4f2228")
 	rect(x-49,164,98,96,"ab5741")
-	for j in range(171,258,11):rect(x-48,j,96,2,"783d3a")
 	plate(x-28,184,57,76,"402744",GOLD if near else "2b2038")
 	rect(x-22,190,45,69,"120f27" if knock>=0 and phase==3 else "74353b")
 	rect(x-13,198,26,22,"ffc467")
@@ -330,6 +376,6 @@ func draw_shop():
 		rect(x-55+j*11,167,11,15,TEXT if j%2 else RED)
 		rect(x-54+j*11,182,9,3,"ed9d79" if j%2 else "a3344b")
 	if near and knock<0:
-		plate(x-59,109,118,24,DARK,MINT)
-		mid("Kapıya dokun",x-59,113,118,11,MINT)
+		plate(x-59,95,118,24,DARK,MINT)
+		mid("Kapıya dokun",x-59,99,118,11,MINT)
 

@@ -18,3 +18,6 @@
 - Ek A için Jack, kartlar, harita, kadro ve erişilebilir tuş adları üzerinde çalışıldı. Önceki ekranlar /workspace/kanit/once altında. Geliştirici seçenekleri başlık altına alındı.
 - Sırada köy görünümü, güncel HUD, Bob, diyalog, tutuş, görsel kabul, yeniden test ve paketleme var. Ek A henüz kabul edilmedi.
 - Araçlar /workspace/scratch/g ve /workspace/scratch/xrun. Eşleşen Godot şablonları /workspace/scratch/templates içine indirildi ve arşiv CRC’leri geçti. Test girişleri tests/suite.gd. Eski kayıt sonuçlarını yeni sürüme taşıma.
+
+## Devam noktası 02
+Köy için katmanlı dağ ve orman, çit, meşe, çimenli taş zemin, ahşap platform ve dükkân cephesi eklendi. Eski gün batımının renkleri ve logo korunuyor. Testte dört adımlık tutuş tabelası var. Kalan işler arayüz, mağaza, görsel denetim, test ve paketleme.

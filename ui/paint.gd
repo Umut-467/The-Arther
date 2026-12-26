@@ -7,9 +7,11 @@ const DIM="a2bdd2"
 const GOLD="ffce53"
 const MINT="67f1da"
 const RED="ff5960"
-const SKY=preload("res://art/sky.png")
-const TOWN=preload("res://art/town.png")
-const FLOOR=preload("res://art/terrace.png")
+const SKY=preload("res://art/sunset.png")
+const TOWN=preload("res://art/grove.png")
+const FLOOR=preload("res://art/grass.png")
+const OAK=preload("res://art/oak.png")
+const FENCE=preload("res://art/fence.png")
 const TITLE=preload("res://art/title.png")
 const COIN=preload("res://art/coin.png")
 var font
@@ -52,10 +54,10 @@ func sparkle(x,y,c=TEXT,k=3):
 
 func sky(t,cam=0):
 	draw_texture(SKY,Vector2(-int(cam*.12),0))
-	draw_texture(TOWN,Vector2(-int(cam*.26),0),Color("ffffffcc"))
+	draw_texture(TOWN,Vector2(-int(cam*.4),0))
 	for i in 28:
 		var x=(i*137+int(t/(88+i)))%670-15
-		var y=15+(i*91)%223+int(sin(t*.001+i)*6)
+		var y=91+(i*91)%162+int(sin(t*.001+i)*6)
 		rect(x,y,2,1,"ffedaf")
 		if (t/100+i)%33==0:sparkle(x,y,"fff4cd",2)
 
