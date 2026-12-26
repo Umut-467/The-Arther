@@ -251,7 +251,7 @@ func grab_tick(xdir,touch):
 			toss=n
 			mix.cue("air",1)
 		grip.dir=-dir
-		grip.position=position+Vector2(dir*26,-minf(8,(n-held)*.06))
+		grip.position=Vector2(clampf(position.x+dir*32,18,R.END+52),position.y-minf(8,(n-held)*.06))
 		return
 	if toss>=0:
 		if n-toss>=280:toss=-1

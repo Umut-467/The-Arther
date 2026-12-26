@@ -258,8 +258,8 @@ func _draw():
 	for j in range(7):
 		rect(922+j*10,286+(j+n/80)%4,8,2,"56bbf7")
 		if n%1300>700:stroke(924+j*10,287,929+j*10,277+(j+n/70)%7,MINT,2)
-	plate(933,305,43,22,DARK,RED)
-	mid("!",933,305,43,15,GOLD)
+	plate(943,250,24,21,DARK,RED)
+	mid("!",943,250,24,15,GOLD)
 	lesson()
 	draw_shop()
 
@@ -300,8 +300,11 @@ func _draw():
 			rect(q.x,q.y,4-2*f,4-2*f,a[1])
 	for e in targets:
 		if e.state=="wind" and not e.damage_done:
-			mid("!",e.position.x-10,240-57*e.size_factor,20,17,GOLD)
-			rect(e.position.x-14,252-57*e.size_factor,28*e.state_age/R.TARGETS[e.type].wind,2,RED)
+			var wx=clampf(e.position.x,camera+16,camera+624)
+			var wy=e.ground-68*e.size_factor
+			plate(wx-14,wy-17,28,20,DARK,RED)
+			mid("!",wx-10,wy-18,20,15,GOLD)
+			rect(wx-14,wy+3,28*e.state_age/R.TARGETS[e.type].wind,2,RED)
 	var pos=hero.position
 	if hero.revive>=0:
 		for j in 18:

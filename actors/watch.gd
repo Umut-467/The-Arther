@@ -46,7 +46,7 @@ func draw_guard(actor,center,sh,a,b,left,right,item):
 		sh.y=-31.5+breath*.66
 		face=sh+Vector2(1.5,-11.3)
 		tilt=breath*.026
-		a=Vector2(-5 if tank else -1,-22+breath)
+		a=Vector2(-4 if tank else -1,-22+breath)
 		b=Vector2(17 if tank else 14,-26+breath*1.3)
 		if r.variant==1:
 			a=Vector2(-7,-19+breath)
@@ -76,6 +76,8 @@ func draw_guard(actor,center,sh,a,b,left,right,item):
 		folded(upper,knee,foot,8 if tank else 6,Color("2b2b44"),Color("525573"))
 		r.bones[4+i].position=foot
 		layer(9 if tank else 8,foot,0,1 if tank else .91)
+	if not tank and r.variant==0:
+		layer(17,center+Vector2(-7,-1),.52,.98)
 	arm(1,sh+Vector2(6,3),b)
 	if tank:layer(7,sh+Vector2(10,4),.1,.95)
 	layer(6 if tank else 5,(sh+center)/2,tilt)
@@ -91,6 +93,9 @@ func draw_guard(actor,center,sh,a,b,left,right,item):
 	if expression==4:
 		bar(face+Vector2(3,7),face+Vector2(7,6.5),1.05,EDGE)
 	layer(3 if tank else 1+r.variant,face,tilt)
+	if not tank and r.variant==1:
+		layer(15,face,tilt)
+		layer(16,face,tilt,.89)
 	arm(0,sh+Vector2(-6,4),a)
 	if tank:layer(7,sh+Vector2(-10,4),-.16,1.06)
 	if item>=0:r.prop(item,b.x,b.y)

@@ -139,7 +139,7 @@ func render(actor):
 	elif m in [34,36,37,38]:
 		sh.x=3 if m!=37 else -6
 		f=Vector2(20,-13)
-		a=Vector2(59,-9)
+		a=Vector2(71,-6)
 	elif m==44:
 		a=Vector2(18,-2+wave*2)
 		f=Vector2(-13,-3)

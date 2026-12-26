@@ -34,3 +34,6 @@ HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve port
 ## Devam noktası 06
 - art/watch.svg ve actors/watch.gd hafif muhafız, miğferli muhafız ve ağır muhafızı çiziyor. Hedef tepkileri, skeçler ve yetenek gösterimi aynı iskeleti kullanıyor.
 - Godot kaynak koşusu ../scratch/v4.log içinde 97/97. Yeni akış yürüyüp çukurun üzerinden atladı, tüfeği aldı, üç hedefi temizledi ve x=1641,5 konumunda kazandı. Önizleme ve kostüm değişimi, yükseltmede çift dokunma ve ana kayıt ayrımı test edildi. Sırada yeni muhafızların render denetimi ve iki yönlü hareket kanıtı var.
+
+## Devam noktası 07
+Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 27 numaralı örneklere öncelik verildi. Kullanıcı anime hatları istemiyor ve paylaştığı askerlerin doğrudan uyarlanmasını istedi. Ara vektör sürümü Git geçmişinde. Sırada bu kaynakların oyun iskeletine bağlanması var. 06’dan sonra ayrı süreçte 3/3, ekran koşusunda 18 PNG + 3 kontrol geçti. İlk APK SDK eksiklerinden sonra yerel araçlarla dışa aktarıldı, bu bir ara sürüm. Son görsel değişikliklerden sonra yeniden derlenip doğrulanacak.
