@@ -39,6 +39,8 @@ func actor(h,x,y,s,m=0,age=0,dir=1):
 	a.mouth=0
 	a.role=0
 	a.mood=0
+	a.flash=0
+	a.phase=0
 	a.portrait=false
 	a.title_pose=false
 	a.smile=false
@@ -247,11 +249,10 @@ func world():
 		plate(28,185,584,162,DARK,GOLD)
 		plate(42,200,107,132,"243d56","53728a")
 		mid(R.NAMES[p.d.hero],42,206,107,13,MINT)
-		var suffix="  •  %d. aşama"%(i+2) if p.slot=="test" else ""
 		label("%d-%d   %s"%[i+1,g.stage+1,R.LEVELS[i][g.stage]],166,200,18,GOLD)
 		label("Süre  ––:––     Düşman  –     Kutu  –     Sır  –",166,232,12,DIM)
 		var cond="Hikâye açıldığında oynanabilir." if not i and not g.stage else "Önce %d-%d etabını tamamla."%([i+1,g.stage] if g.stage else [i,R.LEVELS[i-1].size()])
-		label(cond+suffix,166,257,12,TEXT)
+		label(cond,166,257,12,TEXT)
 		btn(166,291,211,34,"Karakter ve kostüm","characters",2)
 		btn(389,291,198,34,"Kilitli","",4,13,8)
 

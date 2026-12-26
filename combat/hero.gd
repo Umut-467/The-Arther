@@ -50,6 +50,18 @@ var heal=-1000
 var recent=[]
 var candidate
 var guard=0
+var grip_hand=Node2D.new()
+const WRAPS=preload("res://art/guard.png")
+
+func draw_grip():
+	if not grip:return
+	if h==0:
+		grip_hand.draw_texture_rect_region(WRAPS,Rect2(-9,-4,14,9),Rect2(709,38,28,18))
+	else:
+		grip_hand.draw_rect(Rect2(-6,-4,11,9),Color("111429"))
+		grip_hand.draw_rect(Rect2(-5,-3,9,7),Color(rig.skin))
+		grip_hand.draw_rect(Rect2(-4,-3,7,2),Color(rig.light))
+		grip_hand.draw_rect(Rect2(-6,-3,3,7),Color(rig.trim))
 
 func setup(world):
 	room=world
@@ -69,6 +81,9 @@ func setup(world):
 	shape.position.y=-23.5
 	add_child(shape)
 	add_child(rig)
+	add_child(grip_hand)
+	grip_hand.z_index=5
+	grip_hand.draw.connect(draw_grip)
 	p.select_weapon()
 	sync()
 
@@ -235,6 +250,7 @@ func grab_tick(xdir,touch):
 			dir=requested
 			toss=n
 			mix.cue("air",1)
+		grip.dir=-dir
 		grip.position=position+Vector2(dir*26,-minf(8,(n-held)*.06))
 		return
 	if toss>=0:
@@ -367,6 +383,11 @@ func tick(now,dt,input):
 	sync()
 
 func sync():
+	grip_hand.visible=grip!=null
+	if grip:
+		grip_hand.scale.x=dir
+		grip_hand.position=grip.position-position+Vector2(-4*dir,-27)
+		grip_hand.queue_redraw()
 	if n<hit_pause and alive() and n-hurt>=480:return
 	var m=0
 	var age=0

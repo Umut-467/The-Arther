@@ -24,3 +24,6 @@ Köy için katmanlı dağ ve orman, çit, meşe, çimenli taş zemin, ahşap pla
 
 ## Devam noktası 03
 HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve portreli diyalog arayüzü tamamlandı. Sırada ekran denetimi ve regresyon var.
+
+## Devam noktası 04
+16 güncel ekran kaydı alındı. İlk incelemede kavrama eli hedefin arkasında kalıyordu. El artık hedef yakasının önünde ayrı çiziliyor. Yetenek önizlemesindeki parlama diğer ekranlara taşınmıyor. Etap kartından geliştirme aşaması bilgisi çıkarıldı. Başlıkta da Ek A son sayfasındaki klasik gard kaynağı kullanılıyor. Sırada gerçek çıkış ve hareket kanıtları var.

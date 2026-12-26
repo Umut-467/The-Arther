@@ -72,10 +72,11 @@ func render(actor):
 		face(Vector2.ZERO)
 		reset()
 		return
-	if m==0 and not r.portrait and not r.title_pose and not r.alt and r.gun<0 and r.walk<0 and r.air==0 and not r.mood:
+	if m==0 and not r.portrait and not r.alt and r.gun<0 and r.walk<0 and r.air==0 and not r.mood:
 		if not guard_material.shader:guard_material.shader=GUARD
 		r.material=guard_material
-		r.draw_texture_rect(SOURCE,Rect2(-20.5,-60+b*.5,1060./24.,64-b*.5),false)
+		var breath=b*(.25 if r.title_pose else .5)
+		r.draw_texture_rect(SOURCE,Rect2(-20.5,-60+breath,1060./24.,64-breath),false)
 		reset()
 		return
 	var a=Vector2(0,b)
