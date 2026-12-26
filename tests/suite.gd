@@ -49,6 +49,9 @@ func capture():
 	g.go("characters")
 	g.act("hero/2")
 	await snap("04_Kadro")
+	g.act("skill")
+	await snap("15_Yetenek")
+	g.go("characters")
 	g.act("hero/0")
 	g.enter_room()
 	await frames(10)
@@ -58,6 +61,9 @@ func capture():
 	await snap("06_Kapi")
 	g.go("shop")
 	await snap("07_Bob")
+	g.age=1200
+	g.opened=g.now-1200
+	await snap("16_Uyku")
 	g.go("play")
 	h.position.x=1049
 	g.keys.set_key(0,1,true)
@@ -67,7 +73,7 @@ func capture():
 	await snap("09_Duraklat")
 	g.go("map")
 	g.act("dialogue")
-	await frames(135)
+	await frames(195)
 	await snap("10_Diyalog")
 	g.go("gallery")
 	g.sketch=62

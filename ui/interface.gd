@@ -389,83 +389,90 @@ func hud():
 	var hero=room.hero
 	plate(9,9,33,33,DARK,"6d78a0")
 	icon(11,25,25)
-	plate(47,7,164,36,DARK,"547196")
-	rect(53,12,26,26,"394977")
-	label(R.NAMES[hero.h].to_upper(),86,10,10)
-	var health=hero.hp/p.stat(0)
-	label("%d / %d"%[ceil(hero.hp),p.stat(0)],147,10,10,TEXT,2,55)
-	rect(85,25,119,12,DEEP)
-	rect(87,27,115*health,8,MINT if health>.2 else RED)
-	rect(87,27,115*health,2,"ffffff75")
+	var health=clampf(hero.hp/p.stat(0),0.,1.)
+	plate(65,15,157,21,TEXT,DARK)
+	plate(69,17,151,17,"4b2739",DEEP)
+	for j in 13:
+		var c=Color("3cbb14").lerp(Color("ecff2c"),j/12.) if health>.2 else Color("ed312f").lerp(Color("ffb142"),j/12.)
+		rect(87,19+j,130*health,1,c)
+	disc(68,29,24,DEEP)
+	disc(68,29,22,"82cb23" if health>.2 else RED)
+	disc(68,29,19,"243652")
 	for j in 2:
-		plate(47+j*36,47,32,29,"101932ec","526892")
+		var x=110+j*34
+		plate(x-15,40,30,29,"14152ddc","463349")
 		var yes=p.d.heart if j==0 else p.d.potion
-		icon(5+j,63+j*36,61,TEXT if yes else "52607a")
+		if yes:item_art(5+j,x,54,.72)
+		else:icon(5+j,x,54,"737288")
 	var w=p.d.weapon
 	if w>=0:
-		plate(119,47,90,29,DARK,"53668b")
-		icon(7 if w==5 else w,142,61)
-		label(str(p.d.ammo[w] if w<5 else hero.mag),166,52,13,TEXT)
-		if p.weapons().size()>1:label("›",195,50,14,GOLD)
+		plate(163,40,86,29,"16152adf","59374b")
+		item_art(7 if w==5 else w,185,55,.73)
+		label(str(p.d.ammo[w] if w<5 else hero.mag),209,45,13,TEXT)
+		if p.weapons().size()>1:label("›",237,42,16,GOLD)
 	if hero.reload_at>=0:
-		rect(119,78,89,4,DEEP)
-		rect(119,78,89*(room.n-hero.reload_at)/1500.,4,GOLD)
-	plate(461,10,105,30,DARK,"53668b")
-	coin(472,17)
-	label(str(p.d.gold),495,16,13,GOLD)
-	plate(572,10,58,30,DARK,RED if p.slot=="cheat" else "53668b")
-	mid("HİLE",572,17,58,11,RED if p.slot=="cheat" else DIM)
-	if p.slot!="main":
-		plate(464,45,164,20,DARK,"53668b")
-		mid("Hileli kayıt" if p.slot=="cheat" else "Test profili",464,47,164,11,MINT)
-	if hero.chain>1:label("%d vuruş"%hero.chain,49,88,14,GOLD)
+		rect(163,71,86,4,DEEP)
+		rect(163,71,86*(room.n-hero.reload_at)/1500.,4,GOLD)
+	plate(460,13,106,25,"231a30ed",DEEP)
+	emblem(463,25,1.08)
+	label(str(p.d.gold).pad_zeros(6),489,17,12,GOLD)
+	plate(575,11,52,29,DARK,RED if p.slot=="cheat" else "53668b")
+	mid("HİLE",575,17,52,11,RED if p.slot=="cheat" else TEXT)
+	if p.slot=="test":
+		plate(395,14,43,21,DARK,"53668b")
+		mid("TEST",395,18,43,9,MINT)
+	if hero.chain>1:
+		plate(278,16,85,24,DARK,GOLD)
+		mid("%d vuruş"%hero.chain,278,20,85,12,GOLD)
 	for i in 5:
 		var q=g.keys.CENTERS[i]
 		var passive=i==4 and (w<0 or w==5 and hero.reload_at>=0)
 		var pressed=g.keys.down[i] and not passive
-		var color="9bb6ce77" if passive else (GOLD if pressed else "d4edffc9")
-		draw_circle(q,29,Color("10173275" if passive else ("183559ed" if pressed else "142343af")))
-		draw_arc(q,29,0,TAU,24,Color(color),2)
-		icon([12,13,15,14,16][i],q.x,q.y-5,color)
-		mid(["SOL","SAĞ","VUR","ZIPLA","ATEŞ"][i],q.x-25,q.y+8,50,9,color)
+		var color="ecf6ff70" if passive else (GOLD if pressed else "fffdf2ec")
+		var radius=20 if i==4 else 26
+		disc(q.x,q.y,radius,"10173263" if passive else ("11243de3" if pressed else "121b3299"))
+		if pressed:draw_arc(q,radius,0,TAU,36,Color(GOLD),2)
+		if i<2:
+			var direction=i*2-1
+			rect(q.x-11,q.y-5,22,10,color)
+			for j in 13:rect(q.x+direction*j,q.y-13+j,2,27-j*2,color)
+		elif i==2:
+			for j in 9:
+				var u=q+Vector2.from_angle(j*TAU/9)*15
+				stroke(u.x,u.y,q.x+(u.x-q.x)*.8,q.y+(u.y-q.y)*.8,color,2)
+			icon(15,q.x,q.y,color)
+		else:icon(14 if i==3 else 16,q.x,q.y,color)
+
 	if room.knock>=0 and room.n-room.knock>=550:rect(0,0,640,360,"151531a0")
 	if hero.death>=0:mid("Yenildin",190,116,260,27,RED)
 
 func shop():
-	rect(0,0,640,360,"2b2036")
-	for j in 12:
-		rect(0,j*21,640,18,"563346" if j%2 else "613847")
-		for k in 8:rect(k*90+j%2*40,j*21,3,18,"37233d")
-	for x in [10,203,613]:
-		rect(x,0,14,300,"8f4b42");rect(x,0,4,300,"c36c49")
-	rect(0,243,640,117,"351e32")
-	for i in range(5):rect(0,251+i*24,640,20,"633443")
-	rect(0,0,640,53,"24182a")
-	label("BOB",20,8,22,GOLD)
-	label("Malzemeler",101,16,14)
+	draw_texture(SHOP,Vector2.ZERO)
+	plate(193,8,254,39,"ffdf9b","48292c")
+	mid("Bob’un dükkânı",193,13,254,19,"492639")
 	money()
-	draw_circle(Vector2(62,98),24,Color(TEXT))
-	draw_arc(Vector2(62,98),24,0,TAU,20,Color(DEEP),4)
-	stroke(62,98,62,81,DARK,3)
-	stroke(62,98,76,101,DARK,2)
-	plate(133,72,45,49,TEXT,DEEP)
-	rect(135,74,41,10,RED)
-	mid("16",133,86,45,19,DARK)
-	plate(18,239,176,74,"833d38","39223a")
-	rect(14,238,183,9,"e48a52")
-	mid("Malzeme tezgâhı",21,262,169,12,GOLD)
-	if g.age>850:label("z Z",152,125+sin(t*.004)*5,16,TEXT)
+	disc(111,95,25,DEEP)
+	disc(111,95,23,"f6dda1")
+	stroke(111,95,111,79,DARK,3)
+	stroke(111,95,125,98,DARK,2)
+	plate(137,72,40,48,TEXT,DEEP)
+	rect(139,74,36,9,RED)
+	mid("16",137,87,40,18,DARK)
+	var nap=int(g.age>850 and g.age%4000<3500)
+	draw_texture_rect_region(BOB,Rect2(30,138,160,114),Rect2(nap*160,0,160,114))
+	if nap:label("z Z",172,141+sin(t*.004)*4,16,TEXT)
+	plate(11,259,200,32,"6f392f","382133")
+	mid("Hoş geldin!" if g.age<850 else "Bob",11,264,200,14,GOLD)
 	for j in 7:
-		var x=230+96*(j%4)
-		var y=68+117*(j/4)
+		var x=235+98*(j%4)
+		var y=70+110*(j/4)
 		var full=(j==5 and p.d.heart) or (j==6 and p.d.potion)
-		plate(x,y,87,105,"262138","feae61" if not full else "68556a")
-		mid(R.ITEMS[j],x+2,y+9,83,11)
-		icon(j,x+44,y+42)
-		if j<5:mid("×%d"%R.STOCK[j],x,y+53,87,9,DIM)
-		btn(x+6,y+70,75,27,"Dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
-		hit(x,y,87,105,"buy/"+str(j))
-	btn(522,243,91,44,"Çıkış","exit",2,13,13)
+		mid(R.ITEMS[j],x+1,y,82,11)
+		item_art(j,x+42,y+33,1.16)
+		if j<5:mid("×%d"%R.STOCK[j],x,y+52,84,10,DIM)
+		btn(x+5,y+67,74,25,"Yuva dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
+		hit(x,y,84,92,"buy/"+str(j))
+	btn(506,304,115,40,"Çıkış","exit",2,14,13)
 	if g.shop_exit>=0:rect(0,0,640,360,"10122d88")
 
 func modal():
@@ -493,10 +500,12 @@ func dialogue():
 	rect(0,0,640,27,DEEP);rect(0,334,640,26,DEEP)
 	if c.visible_skip:btn(548,15,76,35,"Atla","skip")
 	if c.elapsed<60 or c.closing>50:return
-	plate(53,249,534,80,DARK,DIM)
-	label("Bob" if c.speaker==6 else R.NAMES[c.speaker],73,254,13,GOLD)
-	label(c.line.substr(0,c.shown),73,279,14,TEXT)
-	if c.shown>=c.line.length() and t/350%2==0:icon(13,563,306,GOLD)
+	plate(34,207,572,111,DARK,"d99751")
+	disc(102,262,48,"4f6680")
+	disc(102,262,45,"283553")
+	label("Bob" if c.speaker==6 else R.NAMES[c.speaker],168,222,16,GOLD)
+	label(c.line.substr(0,c.shown),168,254,16,TEXT,0,400)
+	if c.shown>=c.line.length() and t/350%2==0:icon(13,579,293,GOLD)
 
 func gallery():
 	head("Hareket arşivi",false)

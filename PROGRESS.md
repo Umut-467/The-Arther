@@ -21,3 +21,6 @@
 
 ## Devam noktası 02
 Köy için katmanlı dağ ve orman, çit, meşe, çimenli taş zemin, ahşap platform ve dükkân cephesi eklendi. Eski gün batımının renkleri ve logo korunuyor. Testte dört adımlık tutuş tabelası var. Kalan işler arayüz, mağaza, görsel denetim, test ve paketleme.
+
+## Devam noktası 03
+HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve portreli diyalog arayüzü tamamlandı. Sırada ekran denetimi ve regresyon var.
