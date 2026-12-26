@@ -51,12 +51,12 @@ var recent=[]
 var candidate
 var guard=0
 var grip_hand=Node2D.new()
-const WRAPS=preload("res://art/guard.png")
+const WRAPS=preload("res://art/cast.svg")
 
 func draw_grip():
 	if not grip:return
 	if h==0:
-		grip_hand.draw_texture_rect_region(WRAPS,Rect2(-9,-4,14,9),Rect2(709,38,28,18))
+		grip_hand.draw_texture_rect_region(WRAPS,Rect2(-32,-32,64,64),Rect2(768,256,256,256))
 	else:
 		grip_hand.draw_rect(Rect2(-6,-4,11,9),Color("111429"))
 		grip_hand.draw_rect(Rect2(-5,-3,9,7),Color(rig.skin))

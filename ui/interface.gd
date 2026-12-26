@@ -65,7 +65,7 @@ func update_actors():
 		"title":
 			actor(0,155,298,4).title_pose=true
 		"play":
-			var a=actor(g.room.hero.h,68,29,.85 if g.room.hero.h==0 else 1.26)
+			var a=actor(g.room.hero.h,68,29,1.12)
 			a.portrait=true
 			a.mood=g.room.hero.rig.mood
 		"characters":
@@ -96,7 +96,7 @@ func update_actors():
 
 		"dialogue":
 			var h=g.cards.speaker
-			var a=actor(h,106,261,2.3 if h==0 else 3.2)
+			var a=actor(h,106,261,2.38)
 			a.portrait=true
 			a.mouth=g.cards.mouth
 		"won":actor(p.d.hero,176,246,2.4,48+p.d.hero if g.age<R.ms(48+p.d.hero) else 0,g.age)

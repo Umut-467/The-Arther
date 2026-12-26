@@ -48,3 +48,6 @@ Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 
 ## Devam noktası 10 • Güncel sanat kararı
 - 8 yeni görüntü incelendi. Güncel kullanıcı talimatı önceki doğrudan görsel kullanımını değiştiriyor. Referans yalnız oran ve görünüm için. Askerlerin ve Jack’in kaynak fotoğraflarını oyunda kullanma. V16 kimliği ve ortak stil, daha büyük baş, kısa gövde, hareketli parçalar, sade bakış. Kaynak fotoğrafla piksel eşleme ölçütü artık geçerli değil.
 - Ara test 102/102 ve 3/3 geçti. Bu sürümün derlemelerini teslim etme. Nihai yeni çizim ve testler bekleniyor.
+
+## Devam noktası 11
+Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kontrol edildi. Önceki fotoğraf, kopya muhafız, eski gövde çizimi ve bunları kullanan kodlar dağıtımdan çıkarıldı. Son iki 8’li arşiv aynı SHA-256 değerinde. Tüfek tutuşu için 1000137341.jpg detayı da incelendi. Sırada tutuş çizimi, ışık ve oran testi var.

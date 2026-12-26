@@ -5,12 +5,12 @@ const INK="10152c"
 const WHITE="fff7df"
 const RED="ec3142"
 const BLUE="39f6ee"
-var watch=preload("res://actors/watch.gd").new()
+const CAST=preload("res://art/cast.svg")
 var variant=0
 var portrait=false
 var title_pose=false
 var smile=false
-var boxer=preload("res://actors/boxer.gd").new()
+
 var kind=0
 var alt=0
 var mode=0
@@ -84,136 +84,90 @@ func palette():
 	trim=(["bd4861","7d9b56","b76ccc","fff7d6"] if alt else ["5463ad","59b9e7","6fa9b3","e98031","a182aa","7a80ae","64b6a5"])[kind]
 	accent=(["962440","ef9950","9a6ade","ff853c"] if alt else [RED,BLUE,"efeac7","ffbc40","f4524a","ff9339","fbcd73"])[kind]
 
-func leg(i,a,foot,knee):
-	var boot=kind!=0
-	limb(a,knee,8,cloth,trim)
-	limb(knee,foot,6,cloth,trim)
-	r(knee.x-3,knee.y,6,2,"272346")
-	r(foot.x-4,foot.y-2,8,2,accent if boot else "222345")
-	tile(foot.x-4,foot.y,11,5,"343154" if boot else skin)
-	r(foot.x-2,foot.y+1,6,1,trim if boot else light)
-	if boot:r(foot.x-3,foot.y+3,9,1,accent)
-	else:r(foot.x+4,foot.y+2,1,2,shade)
+# Local drawing units. 1 layer cell is 64 units with 4 texels per unit.
+func piece(id,at,angle=0.,s=1.,tint=Color.WHITE):
+	draw_set_transform(at.snapped(Vector2(.5,.5)),angle,Vector2.ONE*s)
+	draw_texture_rect_region(CAST,Rect2(-32,-32,64,64),Rect2(id%6*256,id/6*256,256,256),tint)
+	draw_set_transform(Vector2.ZERO)
+
+func band(a,b,w,c):
+	draw_line(a,b,Color(c),w,true)
+	draw_circle(a,w*.5,Color(c),true,-1,true)
+	draw_circle(b,w*.5,Color(c),true,-1,true)
+
+func bend_limb(a,b,c,w,base,hi):
+	for j in 2:
+		var width=w+(1.9 if not j else 0.)
+		band(a,b,width,INK if not j else base)
+		band(b,c,width-1,INK if not j else base)
+	band(a+Vector2(0,-1),b+Vector2(0,-1),w*.4,hi)
+
+func leg(i,root,foot):
+	var knee=root.lerp(foot,.52)+Vector2(3 if i else -2,-1)
+	var dark=cloth if kind<4 else "262436"
+	var hi=trim if kind<4 else "49546b"
+	if kind==0:
+		dark="562039" if alt else "1e2450"
+		hi="a73b55" if alt else "424682"
+	bend_limb(root,knee,foot,9 if kind in [0,5] else 7,dark,hi)
+	if kind==0:
+		for x in [-3,0,2]:
+			band(foot+Vector2(x,-1),foot+Vector2(x-1,1),1.6,dark)
+	piece(12 if not kind else 11,foot,0,.94 if kind!=5 else 1.12)
 	bones[4+i].position=foot
 
-func arm(i,a,b,bend):
-	var elbow=(a+b)*0.5+bend
-	var bare=kind in [0,4]
-	limb(a,elbow,6,skin if bare else cloth,light if bare else trim)
-	limb(elbow,b,5,shade if bare else cloth,skin if bare else trim)
-	var wrap=b.lerp(elbow,0.37)
-	tile(wrap.x-4,wrap.y-3,8,7,"c0d8e6" if kind==0 else "302947")
-	r(wrap.x-3,wrap.y-2,6,2,WHITE if kind==0 else accent)
-	var powered=(kind==0 and i==0)
-	tile(b.x-4,b.y-4,9,9,"197fa5" if powered else skin)
-	r(b.x-3,b.y-3,7,3,BLUE if powered else light)
-	r(b.x-3,b.y,2,3,"e0ffff" if powered else shade)
-	r(b.x+2,b.y-2,1,2,WHITE if powered else skin)
-	if powered:
-		r(b.x-1,b.y-2,3,5,WHITE)
-		r(b.x-2,b.y-1,5,3,BLUE)
-	bones[2+i].position=b
-
-func head(x,y):
-	# All heads share the same face anchor.
-	draw_set_transform(Vector2(x,y))
-	var hair=["ffba24","28233d","ca3839","652840","38355c","282441","44243b"][kind]
-	var hi=["fff481","6478a8","ff7940","be5832","aca8cf","8280a8","ca7652"][kind]
-	tile(-8,-8,17,17,skin)
-	r(-4,-6,12,10,light)
-	r(-6,-3,2,9,shade)
-	r(-6,5,5,2,skin)
-	r(0,7,7,1,skin)
-	r(7,1,3,3,INK)
-	r(7,1,2,2,light)
-	if kind==0:
-		var swing=int(sin((clock-65)*.011)*2)
-		if mode==26 and t>50:swing=-4
-		for i in (0 if portrait else 23):
-			var v=int(sin((clock-65)*.012+i*.33)*1.4)
-			var off=int(i*.32)+v+swing
-			if mode==44 and t>750:off=4+int(3*sin(i*.2))
-			r(-7-i,-5+off,2,4,"8f213a")
-			r(-7-i,-5+off,2,2,RED)
-			if i<16:r(-7-i,-5-off/2,1,2,"ff4442")
-		if mode==44 and t>750:line(Vector2(-8,-3),Vector2(8,3+swing),2,RED)
-	if kind==2 or kind==3:
-		tile(-14,-14 if kind==2 else -6,10,11,hair)
-		r(-12,-13 if kind==2 else -4,5,2,hi)
-		r(-10,-8,3,13,hair)
-		if kind==3:r(-12,-2,4,12,hair)
-	if kind<4:
-		tile(-9,-10,18,9,hair)
-		r(-8,-5,4,6,hair)
-		r(-7,-9,12,2,hi)
-		r(-4,-11,9,2,hair)
-		if kind in [0,1]:
-			for i in 13:
-				var yy=-11+i/2
-				r(-10+i,-9-i/4,5,5,hair)
-				r(i,yy,5,3,INK)
-				r(i,yy,4,2,hi)
-			r(-6,-12,11,2,hi)
-			r(-7,-9,7,2,hair)
-			r(4,-8,6,2,hair)
-		if kind==0:
-			r(-9,-6,18,3,RED)
-			r(-8,-6,13,1,"ff6940")
-			r(-9,-3,6,1,"a7223e")
-			r(5,-6,4,1,hi)
-		if kind==2:
-			r(-8,-6,4,8,hair)
-			r(-6,-5,6,3,hair)
-			r(-2,-7,5,3,hair)
+func arm(i,root,p):
+	var raised=mode in [1,2,4,6,7,8,10,11,12,14,15,82] and phase==1
+	var elbow=root.lerp(p,.5)+Vector2(-3 if not i else 2,1 if raised else 3)
+	bend_limb(root,elbow,p,7 if kind in [0,5] else 5.2,"e68b4f" if not kind else cloth,"ffe097" if not kind else trim)
+	if kind in [2,5]:piece(13,root,0,.78 if kind==2 else .95)
+	if not i and kind==5 and mode in [0,82,83]:
+		piece(14,p+Vector2(5,2),-.07)
 	else:
-		tile(-9,-10,18,9,cloth)
-		r(-8,-9,13,2,trim)
-		r(-7,-6,17,3,accent)
-		r(-8,-3,3,6,cloth)
-		if kind==5:
-			tile(-10,-2,6,8,"565779")
-			r(-9,-1,3,4,accent)
-	tile(-9,0,5,5,skin)
-	var blink=clock%3300<100 or mode in [52,53,64,74] or mood==3
-	for j in [-2,5]:
+		piece(9 if not kind else 10,p,0,1.1 if title_pose else 1.)
+	bones[2+i].position=p
+
+func head(p):
+	if kind==0:
+		var lag=sin((clock-65)*.012)*.19
+		if mode==44 and t>750:lag=-.42
+		if not portrait:piece(2,p+Vector2(-10,-2),lag-(.23 if walk<0 else 0),1.,Color("b9739c") if alt else Color.WHITE)
+	piece(0,p,0,1.,Color("f4c093") if kind==1 else Color.WHITE)
+	var blink=(clock+variant*620)%3300<95 or mode in [26,52,53,64,74] or mood==3
+	for dx in [1,7]:
+		var pos=p+Vector2(dx,2 if kind==5 else 4)
 		if blink:
-			r(j,-1,4,1,INK)
-			r(j+1,-2,2,1,INK)
+			band(pos-Vector2(1.6,.1),pos+Vector2(1.6,-.4),1.65,INK)
 		else:
-			r(j,-1,3,4,WHITE)
-			r(j+1,-1,2,4,INK)
-			r(j-1,-3 if mood!=2 else -2,4,1,INK)
-			r(j+2,-2,2,1,INK)
-			if mood>0:r(j,3,3,1,shade)
-	if kind in [1,3]:
-		var dy=-6 if kind==3 or mode in [45,47] and t>350 else 0
-		for j in [-5,4]:
-			tile(j,-3+dy,7,7,accent if kind==1 else "22849d")
-			r(j+1,-2+dy,4,2,"95fffb")
-			r(j+2,-2+dy,1,3,WHITE)
-			if mode==45 and t>540:r(j+3,dy,2,3,"fbd545")
-		r(2,-1+dy,3,1,INK)
-		if mode in [45,49] and t>300:
-			r(5,-3,8,1,WHITE)
-			r(9,-7,1,9,WHITE)
-	if kind in [4,5]:
-		tile(-6,3,15,6,"26253e")
-		r(2,4,5,1,accent)
-	if mode==71:
-		r(3,5,6,4,RED)
-	elif mouth or mode in [53,64,74]:
-		r(1,4,6,2+mouth,INK)
-		r(2,5,4,1+mouth,"f15649")
-	elif mood==3:
-		tile(0,4,8,4,WHITE)
-	elif kind<4 or kind==6:
-		r(2,5,5,1,INK)
-		if mode in [48,49,50,51] or mood==0:r(1,4,1,1,INK)
-	if mood==2:r(-5,0,2,4,BLUE)
-	if kind==6:
-		r(-4,4,12,2,"512737")
-		r(7,5,3,2,"512737")
-	draw_set_transform(Vector2.ZERO)
+			band(pos-Vector2(0,2.1),pos+Vector2(0,2.1),5.55,"fffdf9")
+			band(pos+Vector2(.55,-2.7),pos+Vector2(.55,2.4),2.32,"18131a")
+			if mood>0:band(pos+Vector2(-1,5),pos+Vector2(1,5),.85,shade)
+	if kind!=5:
+		var lip=p+Vector2(4,10.6)
+		if mouth or mode in [35,53,64,71,74]:
+			band(lip+Vector2(0,-.65),lip+Vector2(0,mouth*.55),3.7,INK)
+			band(lip+Vector2(-.7,.8),lip+Vector2(.8,.8),1.1,"f77169")
+		elif mood==3:
+			band(lip-Vector2(2,0),lip+Vector2(2,0),3.6,INK)
+			band(lip-Vector2(2,0),lip+Vector2(2,0),1.7,WHITE)
+		elif title_pose or mode in [48,49,50,51,63,69]:
+			band(lip+Vector2(-2,-.9),lip+Vector2(-.4,.3),1.24,INK)
+			band(lip+Vector2(-.4,.3),lip+Vector2(2,-.3),1.24,INK)
+		else:band(lip-Vector2(1.3,0),lip+Vector2(1.3,0),1.15,INK)
+	if mood==2:band(p+Vector2(-2,6),p+Vector2(-2,9),1.8,BLUE)
+	piece([1,3,4,5,6+variant,8,15][kind],p)
+	if kind==1:
+		var lift=-6 if mode in [45,49] and t>350 and t<1200 else 0
+		for x in [-4,4]:
+			var q=p+Vector2(x,0+lift)
+			tile(q.x,q.y,9,9,accent)
+			r(q.x+1,q.y+1,7,6,"38627e")
+			band(q+Vector2(2,4),q+Vector2(5,2),1.45,"81f9ff")
+			band(q+Vector2(6,5),q+Vector2(6,3),1.6,WHITE)
+		band(p+Vector2(-11,lift+2),p+Vector2(-4,lift+3),2.,INK)
+		if lift:
+			band(p+Vector2(6,-6),p+Vector2(12,-6),1,WHITE)
+			band(p+Vector2(9,-9),p+Vector2(9,-3),1,WHITE)
 
 func prop(id,x,y):
 	draw_set_transform(Vector2(x,y))
@@ -277,14 +231,10 @@ func thought(x,y):
 	draw_set_transform(Vector2.ZERO)
 
 func _draw():
-	if kind not in [4,5]:texture_filter=CanvasItem.TEXTURE_FILTER_PARENT_NODE
-	if kind==0:
-		boxer.render(self)
-		return
-	material=null
+	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	palette()
 	if portrait:
-		head(0,0)
+		head(Vector2.ZERO)
 		return
 	# Stepped local poses. Combat phase is derived by the controller, never by playback.
 	var now=int(clock/100)
@@ -301,6 +251,8 @@ func _draw():
 	var crouch=0
 	# Distinct neutral silhouettes are independent of the shared hitboxes.
 	match kind:
+		0:
+			a=Vector2(-6,-25);b=Vector2(15,-27);left.x=-10;right.x=10
 		1:
 			left.x=-6;right.x=6;a=Vector2(-10,-19);b=Vector2(10,-25)
 			lean=-1
@@ -473,72 +425,107 @@ func _draw():
 		a=Vector2(9,-32)
 		b=Vector2(16,-31)
 		if phase==1:a.x-=3
+	var sh=Vector2(lean,-19+bob*.65+crouch*.65)
+	var center=Vector2(hip,-10+crouch*.36)
+	var top=sh+Vector2(1,-14.2)+h
+	if kind==0:
+		top.x+=1
+		if walk>=0:top.x+=2
+		if mode==26:top.x-=3
+	if title_pose:
+		top+=Vector2(1,-1)
+		a=Vector2(-7,-24)
+		b=Vector2(16,-29)
+	if mode==35:
+		top.y-=2
+		a.x=-17
+		b.x=17
+	if mode==82:
+		a=Vector2(29,-27)
+		b=Vector2(10,-24)
+	if mode==83:a=Vector2(-15,-25)
+	if mode==191:
+		lean=4
+		a=Vector2(-12,-15)
+		b=Vector2(13,-23)
+		left.y+=4
+	var delta=Vector2(0,5+bob*.6)
+	if mode not in [34,36,37,38]:
+		a+=delta
+		b+=delta
+	if mode==4 and phase==1:a.x+=7
+	if mode==6 and phase==1:a.x+=6
+	if mode==0 and walk<0 and air==0 and gun<0:
+		if kind==0 and not title_pose:
+			a=Vector2(-6,-20+bob*.7)
+			b=Vector2(15,-22+bob*.7)
+		elif kind==4:
+			a=Vector2(-10,-13+bob*.55)
+			b=Vector2(13,-15+bob*.45)
+		elif kind==5:
+			a=Vector2(9,-15+bob*.5)
+			b=Vector2(15,-18)
 	if kind==3:
-		tile(-16,-35,10,21,trim)
-		r(-15,-34,6,5,accent)
-		for j in [-17,-11]:
-			tile(j,-20,6,10,"3a3a57")
-			r(j+1,-17,4,3,"cacfd4")
-			r(j,-12,6,2,"ff8136")
-		if mode==47 and t>900 and t<1250:
-			r(-17,-10+(t-900)/50,4,3,WHITE)
-		if mode==191:
-			r(-15,-14,7,10+now%4,"fc653d")
-			r(-14,-14,4,7,"fff499")
-			r(-15,-2+now%4,4,3,"ffe784")
+		var pack=sh+Vector2(-16,-4)
+		tile(pack.x-3,pack.y,15,15,"4a465b")
+		tile(pack.x-3,pack.y+2,14,8,"d36a2d")
+		r(pack.x-1,pack.y+3,9,2,"ffb550")
+		for j in [-2,5]:
+			var nozzle=pack+Vector2(j,12)
+			tile(nozzle.x,nozzle.y,6,6,"838ca3")
+			r(nozzle.x+1,nozzle.y+4,4,1,"ffab36")
+			if mode==191:
+				band(nozzle+Vector2(3,6),nozzle+Vector2(3,15+now%4),4.5,"ff6627")
+				band(nozzle+Vector2(3,6),nozzle+Vector2(3,12+now%3),2.2,"fff29c")
+			elif mode==47 and t>900 and t<1250:
+				r(nozzle.x,nozzle.y+6+(t-900)/50,4,3,WHITE)
 	if kind==1:
-		tile(-16,-36,9,19,"29467b")
-		r(-14,-33,5,11,BLUE)
-		r(-14,-30,5,1,INK)
-		r(-14,-26,5,1,INK)
-	var v=bob+crouch
-	var center=Vector2(hip,-19+crouch*.6)
-	var sh=Vector2(lean,-32+v)
-	a.y+=bob;b.y+=bob
+		tile(sh.x-16,sh.y-5,9,15,"29467b")
+		r(sh.x-14,sh.y-3,5,10,BLUE)
+		for j in [0,4]:r(sh.x-14,sh.y+j,5,1,INK)
 	bones[0].position=center
 	bones[1].position=sh
-	bones[6].position=sh+Vector2(-5,-2)
-	bones[7].position=sh+Vector2(2,-10)+h
-	if kind in [4,5]:
-		watch.draw_guard(self,center,sh,a,b,left,right,item)
-		return
-	leg(1,center+Vector2(3,0),right,right.lerp(center,.52)+Vector2(5,0))
-	leg(0,center-Vector2(3,0),left,left.lerp(center,.52)+Vector2(-4,0))
-	arm(1,sh+Vector2(5,2),b,Vector2(3,6))
-	var jacket=cloth if kind!=0 else "262949"
-	limb(center,sh,12,jacket,trim if kind!=0 else "41456b")
-	var half=[9,7,10,8,6,13,10][kind]
-	tile(sh.x-half,sh.y-3,half*2,10,jacket)
-	r(sh.x-half+2,sh.y-2,half*2-4,2,trim if kind!=0 else "565a83")
-	r(sh.x+3,sh.y+1,2,9,accent)
-	r(sh.x+5,sh.y+2,3,3,WHITE)
-	if kind==0:
-		limb(sh+Vector2(-6,-1),center+Vector2(3,-1),2,"af243c","ef3a40")
-	r(hip-8,center.y-2,17,4,accent)
-	r(hip+3,center.y-2,4,3,"ffe19b")
-	if kind==0:
-		r(hip-11,center.y-1,5,6,RED);r(hip-14,center.y+3,6,3,RED)
-	if kind==3:
-		limb(sh+Vector2(-8,-5),sh+Vector2(4,2),3,"d38045","ffefbd")
-	if kind in [2,5]:
-		for side in [-1,1]:
-			var x=sh.x+side*(12 if kind==5 else 9)
-			tile(x-6,sh.y-4,12,10,"222841")
-			r(x-5,sh.y-3,10,2,trim)
-			r(x-4,sh.y+2,3,2,accent)
-	head(bones[7].position.x,bones[7].position.y)
-	arm(0,sh-Vector2(6,0),a,Vector2(-1,5))
+	bones[6].position=sh+Vector2(-4,1)
+	bones[7].position=top
+	leg(1,center+Vector2(3,0),right)
+	leg(0,center-Vector2(3,0),left)
+	arm(1,sh+Vector2(6,1),b)
+	var jacket=cloth if kind!=0 else "d56520"
+	var hi=trim if kind!=0 else "ffb837"
+	if kind==4:
+		jacket="383653"
+		hi="586281"
+	if kind==5:
+		jacket="343750"
+		hi="77819f"
+	band(center,sh,15 if kind!=5 else 20,INK)
+	band(center,sh,13 if kind!=5 else 18,jacket)
+	band(sh-Vector2(5,0),sh+Vector2(6,0),8,hi)
+	band(sh+Vector2(-6,1),sh+Vector2(5,1),2.2,accent if kind<4 else "dfaf60")
+	band(center-Vector2(7,0),center+Vector2(7,0),5,INK)
+	var belt="d52835" if kind==0 and not alt else ("521b39" if kind==0 else "614039")
+	band(center-Vector2(7,0),center+Vector2(7,0),3.1,belt)
+	if not kind:
+		band(center-Vector2(5,0),center-Vector2(8,-5),3.6,INK)
+		band(center-Vector2(5,0),center-Vector2(8,-5),2.2,belt)
+		band(center-Vector2(5,0),center-Vector2(11,-2),2.2,belt)
+		band(center-Vector2(5,.5),center-Vector2(4,.5),2.2,"ff6841")
+	else:tile(center.x,center.y-2,6,5,"ffcf74")
+	if kind==4 and mode in [0,82,83]:
+		var tip=b+Vector2(8,-17) if mode!=82 else a+Vector2(7,-6)
+		band(b,tip,4.6,INK)
+		band(b,tip,2.5,"9b583c")
+		band(tip,tip+Vector2(0,.5),2.7,"ffc876")
+	head(top)
+	arm(0,sh-Vector2(6,-1),a)
 	if kind==2 and gun<0 and mode not in [34,35,36,37,38]:
 		if mode in [10,11,12,13,190]:prop(6,a.x,a.y)
 		else:
-			limb(Vector2(10,-7),Vector2(16,-39),2,"70372e","ffb665")
-			tile(13,-43,12,13,"697aa5")
-			r(23,-44,3,16,"dbffff")
-			r(16,-40,4,4,"aee9f3")
-	if kind==1 and mode not in [26,27,35]:
-		tile(-13,-26,7,11,"223653")
-		r(-12,-24,5,6,BLUE)
-		r(-11,-23,2,5,WHITE)
+			band(Vector2(11,-5),Vector2(18,-32),3.9,INK)
+			band(Vector2(11,-5),Vector2(18,-32),2,"cf8851")
+			tile(15,-36,12,13,"7388a9")
+			r(24,-37,3,15,"cdfaff")
+			r(17,-33,4,4,WHITE)
 	if gun>=0:prop(gun,a.x,a.y)
 	if item>=0:prop(item,b.x,b.y)
 	if mode==55:thought(5,-70)
@@ -549,5 +536,8 @@ func _draw():
 			var p=a+Vector2.from_angle(j*TAU/6+now*.63)*(7+(now+j)%4)
 			r(p.x,p.y,3,3,WHITE if j%2 else BLUE)
 	if flash>0:
-		r(-9,-45,18,32,"ffffffaf")
+		for j in 7:
+			var d=Vector2.from_angle(j*TAU/7+clock*.004)
+			band(sh+d*6,sh+d*(16+j%3*2),1.65,"fff1a6")
+		draw_circle(sh,6,Color("fffbdbd0"),true,-1,true)
 

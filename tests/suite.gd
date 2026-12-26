@@ -45,9 +45,15 @@ func capture():
 		await poses()
 		return
 	if "--detail" in OS.get_cmdline_user_args():
+		g.has_main=false
+		await snap("01_Giris")
 		p.fresh("test")
+		g.go("characters")
+		g.act("hero/2")
+		await snap("04_Kadro")
+		g.act("hero/0")
 		g.enter_room()
-		await frames(5)
+		await frames(9)
 		var player=g.room.hero
 		player.position.x=1018
 		await snap("17_Muhafizlar")

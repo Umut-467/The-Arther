@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ktu8jdbx274"
-path="res://.godot/imported/soldier_27.webp-661134af0911cb3d87b5480cdcf91893.ctex"
+uid="uid://c0xnrlrtg045k"
+path="res://.godot/imported/cast.svg-d0db57c86daeb5d9373f26bd1f64a5b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/soldier_27.webp"
-dest_files=["res://.godot/imported/soldier_27.webp-661134af0911cb3d87b5480cdcf91893.ctex"]
+source_file="res://art/cast.svg"
+dest_files=["res://.godot/imported/cast.svg-d0db57c86daeb5d9373f26bd1f64a5b1.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
