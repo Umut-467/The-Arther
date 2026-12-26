@@ -1,0 +1,20 @@
+# The Arther · V16 · 0.1.0
+**Aşama 1** çalışılıyor. 2. aşama için onay yok.
+
+- Arşivin 72 sayfası, 209 hareket ve 214 sinematik satırı incelendi. Oyun kaynakları arşivde yoktu. Özgün belgeler değiştirilmedi.
+- Kullanıcı kararı gereği görsel örnekler bağlayıcı değil. Özgün piksel tasarımı, Türkçe yatay çevrimdışı arayüz ve Godot 4.7.2 kullanılacak.
+- 1–81 ve 161–199 numaralı ortak hareketler alındı. Hikâye varlıkları ve iptal edilen 200–203 yok.
+- Sound ile üretilen özgün müzik, efekt ve hece kayıtları yerelde dinlendi. Varyasyonlar oyunla dağıtılacak.
+- Normal, test ve hile kayıtları ayrı dosyalarda. Doğrulanmış geçici yazım ve önceki sağlam kopya kullanılıyor.
+- Karakter iskeleti, ortak mizah, savaş denetleyicisi, ses kanalları ve diyalog altyapısı eklendi. İlk ayrıştırma kontrolünde bağımsız betikler yüklendi.
+- İlk görsel turda 14 PNG alındı. Godot’un yalıtılmış Xorg ekranında Mesa llvmpipe ile menü, hedef, kapı, Bob, diyalog ve kartlar incelendi. Sonuç kartına bu turda doğrudan gidildi. Oynanış testi ayrıca yapılacak.
+- İlk oyun testinde 90 denetimden 27’si başarısız oldu. Fizik kökü ile çizim ölçeği ayrıldı, kuru zemin ve kombo testlerinin başlangıç koşulları düzeltildi. Sonraki turda Rossa’nın yükselişi ve panel teması düzeltildi. Son v0.1.0 turunda 90 denetim ve ayrı süreçte 2 kayıt kontrolü geçti.
+- Yeni karar V16 Ek A. Yalnız görsel düzeltmeler ve bunların etkilediği davranışlar ele alınıyor. İlk 14 ekran önce/ klasöründe korundu. Jack için sohbet pozu ve son sayfadaki kabul ölçütü, V16 kapağından öncelikli. Diğer oyunların kareleri kompozisyon örneği. 2. aşama kapalı.
+- Yeni yönlendirme üzerine 1. aşama sunumu köy olarak değiştirildi. Önceki şehir silüeti yerine dağlar, katmanlı orman ve çimenli taş zemin kullanılacak. Hikâye etapları kilitli kalır.
+- Her iki referans ZIP’i açıldı. 1000137197.jpg aslında WebP, içeriği değiştirilmeden art/Jack_original.webp adıyla saklandı. Klasik gardda bu doku, hareketlerde ve başlıkta ayrı katmanlar kullanılıyor. Spor üstü çizimden farklıdır.
+
+## Devam noktası 01
+- Depo /workspace/The-Arther. sürüm 0.1.1 geliştirme. Her yeni adımda bu dosyaya sonuç ve sonraki işi ekle. Çalışan kaynakları, sesleri, çizimleri ve kullanıcı kayıtlarını baştan üretme.
+- Ek A için Jack, kartlar, harita, kadro ve erişilebilir tuş adları üzerinde çalışıldı. Önceki ekranlar /workspace/kanit/once altında. Geliştirici seçenekleri başlık altına alındı.
+- Sırada köy görünümü, güncel HUD, Bob, diyalog, tutuş, görsel kabul, yeniden test ve paketleme var. Ek A henüz kabul edilmedi.
+- Araçlar /workspace/scratch/g ve /workspace/scratch/xrun. Eşleşen Godot şablonları /workspace/scratch/templates içine indirildi ve arşiv CRC’leri geçti. Test girişleri tests/suite.gd. Eski kayıt sonuçlarını yeni sürüme taşıma.

@@ -1,0 +1,343 @@
+extends "res://ui/paint.gd"
+const PROFILE=preload("res://data/profile.gd")
+const ROOM=preload("res://levels/room.gd")
+const MIX=preload("res://audio/mixer.gd")
+const UI=preload("res://ui/interface.gd")
+const CONTROLS=preload("res://combat/controls.gd")
+const CARDS=preload("res://cinematics/cards.gd")
+var p=PROFILE.new()
+var mix=MIX.new()
+var keys=CONTROLS.new()
+var ui=UI.new()
+var cards=CARDS.new()
+var room
+var world_layer=CanvasLayer.new()
+var hud_layer=CanvasLayer.new()
+var screen="title"
+var skill_return="characters"
+var previous="title"
+var tick_count=0
+var now=0
+var opened=0
+var age=0
+var message=""
+var message_end=0
+var has_main=false
+var has_cheat=false
+var theme=-1
+var stage=-1
+var selected=0
+var category=0
+var scroll=0
+var drag_start=null
+var drag_offset=0
+var sketch=52
+var suspended=false
+var shop_exit=-1
+var return_screen="map"
+var gallery=0
+var suite
+var back_time=-1000
+
+func _ready():
+	if "--verify" in OS.get_cmdline_user_args() or "--capture" in OS.get_cmdline_user_args():
+		p.folder="user://qa/"
+		DirAccess.make_dir_recursive_absolute(p.folder)
+	add_child(mix)
+	world_layer.layer=1
+	hud_layer.layer=2
+	for layer in [world_layer,hud_layer]:
+		layer.scale=Vector2(2,2)
+		add_child(layer)
+	hud_layer.add_child(ui)
+	ui.setup(self)
+	p.settings(true)
+	mix.levels(p.options)
+	cards.finished.connect(func():go(return_screen))
+	go("title")
+	if "--verify" in OS.get_cmdline_user_args() or "--capture" in OS.get_cmdline_user_args():
+		suite=load("res://tests/suite.gd").new()
+		suite.run.call_deferred(self)
+
+func _notification(what):
+	if not is_node_ready():return
+	if what==NOTIFICATION_WM_GO_BACK_REQUEST:back()
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		focus_lost()
+	if what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN,NOTIFICATION_WM_WINDOW_FOCUS_IN]:
+		suspended=false
+		for a in mix.songs:a.stream_paused=false
+
+func focus_lost():
+	suspended=true
+	keys.release_all()
+	if screen=="play":go("pause")
+	if screen=="dialogue":cards.silence()
+	if room:room.hero.charge=-1
+	if not p.d.is_empty():p.save()
+	mix.quiet()
+	for a in mix.songs:a.stream_paused=true
+
+func note(s):
+	if s!="":
+		message=s
+		message_end=now+1450
+
+func go(to):
+	keys.release_all()
+	mix.quiet()
+	drag_start=null
+	if room:
+		room.hero.charge=-1
+		room.hero.contact=-1
+		room.visible=to in ["play","pause","cheat","lost","won"]
+	screen=to
+	opened=now
+	age=0
+	message_end=0
+	ui.hits.clear()
+	match to:
+		"title":
+			has_main=not p.read_slot("main").is_empty()
+			has_cheat=not p.read_slot("cheat").is_empty()
+			dispose_room()
+			mix.song("dusk")
+		"map":
+			dispose_room()
+			theme=-1
+			stage=-1
+			selected=p.d.hero
+			mix.song("dusk")
+		"shop":
+			shop_exit=-1
+			mix.song("bob")
+		"play":mix.song("dusk")
+		"won":mix.song("win")
+		"lost":mix.song("lose")
+		"dialogue":cards.start(p.d.hero,mix)
+		"gallery":gallery=now
+	mix.cue("tap",3)
+	ui.queue_redraw()
+
+func dispose_room():
+	if room:
+		world_layer.remove_child(room)
+		room.queue_free()
+		room=null
+
+func enter_room():
+	dispose_room()
+	if not p.begin():
+		note("Kayıt yazılamadı")
+		return
+	room=ROOM.new()
+	world_layer.add_child(room)
+	room.setup(self)
+	go("play")
+
+func resume(key):
+	if p.open(key):
+		if p.d.active:enter_room()
+		else:go("map")
+	elif key=="test":
+		if p.fresh("test"):go("map")
+	else:note("Kayıt okunamadı")
+
+func back():
+	if back_time==now:return
+	back_time=now
+	match screen:
+		"title":get_tree().quit()
+		"confirm","developer","map":
+			if screen=="map" and theme>=0:
+				theme=-1
+				stage=-1
+			else:go("title")
+		"play":go("pause")
+		"pause","cheat":go("play")
+		"shop":act("exit")
+		"settings":go(previous)
+		"characters","badges":go("map")
+		"skill":go("characters")
+		"lost":go("title")
+		"won":go("map")
+		"dialogue":cards.close()
+		"gallery":go(return_screen)
+
+func act(id):
+	var part=id.split("/")
+	var j=int(part[1]) if part.size()>1 else 0
+	match part[0]:
+		"back":back()
+		"new":
+			if has_main:go("confirm")
+			else:act("fresh")
+		"fresh":
+			if p.fresh("main"):go("map")
+		"continue":resume("main")
+		"test":resume("test")
+		"cheated":resume("cheat")
+		"settings":
+			previous=screen
+			go("settings")
+		"title","map","characters","badges","pause","cheat","play","developer","skill":go(id)
+		"tools":
+			if p.slot=="test":go("developer")
+		"room":enter_room()
+		"theme":
+			theme=j
+			stage=0
+			mix.cue("wood",3)
+		"stage":
+			stage=j
+			mix.cue("tap",3)
+		"overview":
+			theme=-1
+			stage=-1
+		"scroll":scroll=clampi(scroll+j,0,480)
+		"hero":
+			selected=j
+			category=0
+			opened=now
+			if j in p.d.heroes:
+				p.d.hero=j
+				p.select_weapon()
+				p.save()
+			mix.cue("tap",3)
+		"skin":
+			if selected in p.d.heroes:
+				p.d.skins[selected]=1-p.d.skins[selected]
+				p.save()
+				mix.cue("wood",3)
+		"cat":
+			category=j
+			mix.cue("tap",3)
+		"upgrade":
+			var result=p.upgrade(selected,category,now)
+			note(result)
+			if result=="Yükseltildi":mix.cue("coin",1)
+		"volume":
+			var key=["music","effects","voice"][j]
+			p.options[key]=clampi(p.options[key]+int(part[2]),0,100)
+			p.settings()
+			mix.levels(p.options)
+			if j==2:mix.syllable(0,167)
+			else:mix.cue("tap",3)
+		"range":
+			p.options.range=j
+			p.settings()
+			mix.cue("air",1)
+		"buy":
+			if shop_exit<0:
+				var result=p.buy(j,now)
+				note(result)
+				if result=="Satın alındı":mix.cue("coin",1)
+		"exit":
+			if shop_exit<0:
+				shop_exit=now
+				mix.cue("wood",3)
+		"mod":
+			if p.cheat(j):
+				if j==1:room.hero.hp=p.stat(0)
+				note("Hileli kopya kaydedildi")
+		"dialogue","gallery":
+			return_screen=screen
+			go(id)
+		"sketch":
+			sketch=52+posmod(sketch-52+j,30)
+			gallery=now
+		"skip":cards.tap(true)
+
+func _input(event):
+	if suspended:return
+	if event is InputEventKey:
+		if event.echo:return
+		var code=event.keycode
+		if code==KEY_ESCAPE and event.pressed:
+			back()
+			return
+		if screen=="dialogue" and event.pressed:
+			cards.tap()
+			return
+		if screen=="play":
+			if event.pressed:
+				match code:
+					KEY_E:room.tap_door(Vector2(R.DOOR-room.camera,212))
+					KEY_H:room.hero.use_heart()
+					KEY_Q:cycle()
+					KEY_P:go("pause")
+			if code in keys.KEYS:keys.set_key(-int(code)-5,keys.KEYS[code],event.pressed)
+		elif event.pressed and code==KEY_ENTER:
+			match screen:
+				"title":act("continue" if has_main else "new")
+				"map","lost":enter_room()
+				"pause":go("play")
+				"shop":act("exit")
+				"won":go("map")
+		return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		point(-1,event.position*.5,event.pressed)
+	elif event is InputEventScreenTouch:point(event.index,event.position*.5,event.pressed)
+	elif event is InputEventScreenDrag:point(event.index,event.position*.5,true,true)
+	elif event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT:point(-1,event.position*.5,true,true)
+
+func cycle():
+	p.select_weapon(true)
+	p.save()
+	mix.cue("clack",3)
+
+func point(idx,pos,pressed,drag=false):
+	if screen=="play":
+		if room.hero.death>=0 or room.knock>=0:return
+		if pressed and not drag:
+			if Rect2(6,6,39,40).has_point(pos):go("pause");return
+			if Rect2(570,6,63,38).has_point(pos):go("cheat");return
+			if Rect2(92,38,36,34).has_point(pos):room.hero.use_heart();return
+			if Rect2(161,38,89,34).has_point(pos) and p.d.weapon>=0:cycle();return
+			if room.tap_door(pos):return
+		keys.pointer(idx,pos,pressed,true,drag)
+		return
+	if screen=="map" and theme<0:
+		if drag and drag_start!=null:
+			scroll=clampi(drag_offset+int(drag_start.x-pos.x),0,480)
+			return
+		if pressed and not drag and pos.y>55 and pos.y<232:
+			drag_start=pos
+			drag_offset=scroll
+			return
+		if not pressed and drag_start!=null:
+			var a=drag_start
+			drag_start=null
+			if pos.distance_to(a)<12:ui.click(pos)
+			return
+	if pressed and not drag:
+		if screen=="dialogue":cards.tap(pos.x>542 and pos.y<60)
+		else:ui.click(pos)
+
+func _physics_process(_delta):
+	if suspended:return
+	tick_count+=1
+	var delta=roundi(tick_count*1000./60)-now
+	now+=delta
+	age=now-opened
+	keys.tick(now)
+	if screen=="play":
+		room.tick(delta,keys)
+		keys.edges.clear()
+		keys.taps.clear()
+	elif screen=="dialogue":cards.tick(delta)
+	elif screen=="shop":
+		if age<delta*2 and age>=delta:mix.syllable(0,167)
+		if shop_exit>=0 and now-shop_exit>=250:go("play")
+	mix.tick(now,screen=="dialogue",screen=="play" and room and room.hero.position.x>990 and not room.cleared())
+	ui.update_actors()
+	ui.queue_redraw()
+	queue_redraw()
+
+func _draw():
+	sky(room.n if room and room.visible else now,room.camera if room and room.visible else 0)
+	if screen=="title" or screen=="confirm" or screen=="developer":
+		deck(0,298,316,62)
+		for i in range(8):
+			rect(i*48,294,34,2,"e99853")
+

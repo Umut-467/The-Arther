@@ -1,0 +1,524 @@
+extends "res://ui/paint.gd"
+const Rig=preload("res://actors/rig.gd")
+const MAP=preload("res://art/route.png")
+const SHOP=preload("res://art/interior.png")
+const BOB=preload("res://art/bob.png")
+var touch_names=[]
+var g
+var p
+var t=0
+var hits=[]
+var pool=[]
+var used=0
+var flash_at=-500
+var last_gallery=-1
+
+func setup(game):
+	g=game
+	p=g.p
+	for i in 6:
+		var a=Rig.new()
+		add_child(a)
+		pool.append(a)
+		a.hide()
+	for j in 5:
+		var hint=Control.new()
+		hint.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		hint.accessibility_name=g.keys.LABELS[j]
+		hint.position=g.keys.CENTERS[j]-Vector2.ONE*32
+		hint.size=Vector2.ONE*64
+		add_child(hint)
+		touch_names.append(hint)
+
+func actor(h,x,y,s,m=0,age=0,dir=1):
+	var a=pool[used]
+	used+=1
+	a.visible=true
+	a.position=Vector2(x,y)
+	a.scale=Vector2(s*dir,s)
+	a.mouth=0
+	a.role=0
+	a.mood=0
+	a.portrait=false
+	a.title_pose=false
+	a.smile=false
+	a.modulate=Color.WHITE
+	a.walk=-1
+	a.gun=-1
+	a.pose(h,p.d.skins[h] if h<4 and p.d.has("skins") and g.screen!="title" else 0,m,age,t,dir)
+	return a
+
+func click(pos):
+	for b in hits:
+		if b[0].has_point(pos):
+			g.act(b[1])
+			return
+
+func update_actors():
+	t=g.now
+	used=0
+	for hint in touch_names:hint.visible=g.screen=="play"
+	match g.screen:
+		"title":
+			actor(0,155,298,4).title_pose=true
+		"play":
+			var a=actor(g.room.hero.h,68,29,.85 if g.room.hero.h==0 else 1.26)
+			a.portrait=true
+			a.mood=g.room.hero.rig.mood
+		"characters":
+			for j in 4:
+				var loop=(g.age+3200)%4500
+				var m=0
+				if j==g.selected:
+					if loop<900:m=48+j
+					elif loop>1750 and loop<1750+R.ms(44+j):m=44+j
+				var a=actor(j,104+j*144,137,1.19,m,loop if loop<900 else loop-1750)
+				a.modulate=Color.WHITE if j in p.d.heroes else Color("9692ac")
+		"map":
+			if g.theme<0:actor(p.d.hero,57,328,1.18)
+			else:actor(p.d.hero,96,313,1.2)
+		"skill":
+			var id=[6,9,13,15][g.selected]
+			var step=g.age%2100
+			var render_id=0
+			var frame=step-850
+			if step<850:render_id=[188,45,190,191][g.selected]
+			elif frame<R.ms(id):render_id=id
+			var preview=actor(g.selected,206,210,1.8,render_id,step)
+			preview.phase=0 if frame<R.moves[str(id)][2] else (1 if frame<R.moves[str(id)][2]+R.moves[str(id)][3] else 2)
+			if g.selected==1 and step>850 and step<1600:preview.gun=5
+			var target=actor(4,353,210,1.7,26 if step>=950 and step<1130 else 0,maxi(0,step-950),-1)
+			target.flash=int(step>=950 and step<1017)
+
+
+		"dialogue":
+			var h=g.cards.speaker
+			var a=actor(h,106,261,2.3 if h==0 else 3.2)
+			a.portrait=true
+			a.mouth=g.cards.mouth
+		"won":actor(p.d.hero,176,246,2.4,48+p.d.hero if g.age<R.ms(48+p.d.hero) else 0,g.age)
+		"gallery":
+			var id=g.sketch
+			var pair=id in [62,63,64,65,66,67,68,69]
+			var dur=3200 if id in [62,63] else R.ms(id)
+			var e=(t-g.gallery)%(dur+450)
+			for i in (2 if pair else 1):
+				var m=id
+				var a=e
+				if id in [62,63]:
+					m=62+(id+i)%2
+					if e>=1250:
+						m=69 if e<2150 else 64
+						a=e-(1250 if e<2150 else 2150)
+				var x=259+i*122 if pair else 320
+				var dir=1 if i==0 or id in [66,67] else -1
+				if id in [72,73]:dir=-1
+				var b=actor(5 if id in [78,81] else 4,x,248,2.2,m if e<dur else 0,a,dir)
+				b.role=i
+				b.bubble=int((t-g.gallery)/(dur+450))%9
+			if e<last_gallery:last_gallery=-1
+			for event in {62:[[850,"shutter"]],63:[[850,"shutter"]],72:[[450,"knock"],[750,"knock"]],77:[[900,"wood"]],78:[[900,"shield"]],79:[[0,"clack"]],80:[[0,"metal"]],81:[[0,"jet"]]}.get(id,[]):
+				if e>=event[0] and last_gallery<event[0]:g.mix.cue(event[1],3)
+			last_gallery=e
+	for i in range(used,pool.size()):pool[i].hide()
+
+func hit(x,y,w,h,id):
+	hits.append([Rect2(x,y,w,h),id])
+
+func btn(x,y,w,h,txt,id,style=0,sz=12,sym=-1):
+	var bg=["1e3255","ffbb36","1c4e61","442d48","1a233d"][style]
+	var edge=["526a95","ffeb90","4dddcf","e6666d","354261"][style]
+	var ink=[TEXT,"341e33",MINT,"ffb696","8291a8"][style]
+	plate(x,y+3,w,h,DEEP,DEEP)
+	plate(x,y,w,h,bg,edge)
+	rect(x+4,y+2,w-8,1,"ffdb61" if style==1 else "ffffff18")
+	rect(x+4,y+h-4,w-8,3,"d8782e" if style==1 else "0000002a")
+	var pad=23 if sym>=0 else 0
+	if sym>=0:icon(sym,x+19,y+h/2,ink)
+	mid(txt,x+pad+3,y+(h-sz)*.5-2,w-pad-6,sz,ink)
+	if id!="":hit(x,y,w,h,id)
+
+func head(s,wallet=true):
+	rect(0,0,640,53,"0c152efa")
+	rect(0,52,640,2,"49638e")
+	btn(12,9,70,32,"Geri","back",0,12,12)
+	label(s,99,13,18)
+	if wallet:money()
+
+func money(x=493,y=10):
+	plate(x,y,133,32,DEEP,"435779")
+	coin(x+10,y+8)
+	label(str(p.d.gold),x+29,y+7,13,GOLD)
+	if p.slot!="main":label("TEST" if p.slot=="test" else "HİLE",x+88,y+9,10,MINT if p.slot=="test" else RED)
+
+func _draw():
+	hits.clear()
+	match g.screen:
+		"title":title()
+		"map":world()
+		"characters":characters()
+		"developer":developer()
+		"skill":skill()
+		"badges":badges()
+		"play":hud()
+		"shop":shop()
+		"settings":settings()
+		"dialogue":dialogue()
+		"gallery":gallery()
+		"won","lost":results()
+		"pause","confirm","cheat":modal()
+	if g.now<g.message_end or p.error:
+		var y=58 if g.screen in ["characters","shop"] else 307
+		plate(205,y,230,31,DEEP,MINT)
+		mid("Kayıt hatası" if p.error else g.message,205,y+7,230,12,MINT)
+
+func title():
+	draw_texture(TITLE,Vector2(299,22))
+	plate(318,122,276,23,"131830db","313051")
+	mid("Bir hayat uğruna bütün bir dünya.",321,125,270,12,TEXT)
+	var y=164 if g.has_main else 180
+	if g.has_main:
+		btn(338,y,230,44,"Devam","continue",1,16,13)
+		y+=53
+	btn(338,y,230,44,"Yeni Oyun","new",0 if g.has_main else 1,16,13)
+	btn(338,y+53,230,40,"Ayarlar","settings",0,14)
+	if g.has_cheat:btn(14,310,152,30,"Hileli kayda dön","cheated",3,11)
+	btn(496,316,130,30,"Geliştirici","developer",0,11)
+	label("v0.1.1",348,326,10,DIM)
+	for j in 8:
+		var x=42+(j*109)%232
+		var v=posmod(t/18+j*61,156)
+		sparkle(x,290-v,"ffdb73" if j%2 else MINT,2)
+
+func developer():
+	rect(0,0,640,360,"12132acb")
+	plate(119,43,402,269,DARK,"628aa6")
+	mid("Geliştirici",119,63,402,20)
+	mid("Dört karakter ve 12.000 altınla ayrı kayıt",122,102,396,13,DIM)
+	btn(162,140,316,48,"Test profilini aç","test",1,15,17)
+	btn(162,200,153,39,"Skeçler","gallery",0,13)
+	btn(325,200,153,39,"Diyalog","dialogue",0,13)
+	btn(235,258,170,32,"Geri","title",2,12)
+
+func world():
+	draw_texture(MAP,Vector2(-g.scroll,21))
+	for i in 5:
+		var u=posmod(t/70+i*213,1170)-g.scroll-55
+		rect(u,61+i%3*10,50,5,"fffcff70")
+		rect(u+13,55+i%3*10,22,7,"fffcff70")
+	if g.theme<0:
+		for i in 7:island(i,92+153*i-g.scroll,126+(i%2)*42)
+		rect(0,237,640,123,DARK)
+		rect(0,237,640,2,"6585af")
+		head("Dünya haritası")
+		if g.scroll>0:btn(6,122,28,42,"<","scroll/-293",0,18)
+		if g.scroll<480:btn(606,122,28,42,">","scroll/293",0,18)
+		plate(14,249,350,98,"20364e",GOLD)
+		label("Test odası",92,257,15,GOLD)
+		icon(10 if R.LAB in p.d.done else 13,224,268,MINT)
+		var s=p.d.stats.get(R.LAB,p.d.run)
+		label("Süre  %s    Düşman  %d"%[R.time_text(s[0]),s[1]],92,281,10,TEXT)
+		label("Kutu  %d / 2       Sır  %d / 1"%[s[4],s[5]],92,298,10,TEXT)
+		label(R.NAMES[p.d.hero],92,316,12,MINT)
+		btn(249,269,104,53,"Oyna","room",1,15,13)
+		btn(379,249,243,42,"Karakterler ve yükseltmeler","characters",2,12,17)
+		btn(379,300,243,42,"Başarımlar","badges",0,13,18)
+	else:
+		var i=g.theme
+		rect(0,53,640,307,"06142980")
+		head(R.THEMES[i])
+		var total=R.LEVELS[i].size()
+		for j in total:
+			var x=320+(j-(total-1)*.5)*114
+			var y=106+j%2*25
+			if j+1<total:
+				stroke(x,y,x+114,y+(25 if j%2==0 else -25),DEEP,9)
+				stroke(x,y,x+114,y+(25 if j%2==0 else -25),GOLD,4)
+		for j in total:
+			var x=320+(j-(total-1)*.5)*114
+			var y=106+j%2*25
+			if g.stage==j:
+				plate(x-35,y-34,70,68,GOLD,DEEP)
+				stroke(x,y+31,x,192,GOLD,3)
+			plate(x-31,y-30,62,60,DARK,GOLD if g.stage==j else DIM)
+			icon(9 if j==total-1 else 8,x,y-10,R.HUES[i])
+			mid("%d-%d"%[i+1,j+1],x-25,y+6,50,13)
+			hit(x-35,y-34,70,68,"stage/"+str(j))
+		plate(28,185,584,162,DARK,GOLD)
+		plate(42,200,107,132,"243d56","53728a")
+		mid(R.NAMES[p.d.hero],42,206,107,13,MINT)
+		var suffix="  •  %d. aşama"%(i+2) if p.slot=="test" else ""
+		label("%d-%d   %s"%[i+1,g.stage+1,R.LEVELS[i][g.stage]],166,200,18,GOLD)
+		label("Süre  ––:––     Düşman  –     Kutu  –     Sır  –",166,232,12,DIM)
+		var cond="Hikâye açıldığında oynanabilir." if not i and not g.stage else "Önce %d-%d etabını tamamla."%([i+1,g.stage] if g.stage else [i,R.LEVELS[i-1].size()])
+		label(cond+suffix,166,257,12,TEXT)
+		btn(166,291,211,34,"Karakter ve kostüm","characters",2)
+		btn(389,291,198,34,"Kilitli","",4,13,8)
+
+func island(i,x,y):
+	var color=R.HUES[i]
+	if x< -75 or x>720:return
+	if i==5:y+=int(sin(t*.003)*4)
+	rect(x-36,y,72,4,"593d4b")
+	match i:
+		0:
+			rect(x-11,y-27,22,27,"f4d594")
+			for j in range(15):rect(x-j,y-41+j,2*j+1,1,"cd4c4b")
+			for j in 4:
+				var a=t*.0012+j*PI*.5
+				stroke(x,y-28,x+cos(a)*22,y-28+sin(a)*22,TEXT,4)
+		1:
+			for j in 3:
+				rect(x-25+17*j,y-25+j*4,13,27-j*4,"3c5569")
+				rect(x-27+17*j,y-28+j*4,17,8,DIM)
+		2,4:
+			for j in 3:
+				var a=x-27+j*23
+				for k in range(18):rect(a-k,y-35+j%2*11+2*k,2*k+1,2,"e5feff" if k<7 else color)
+		3:
+			for k in 36:rect(x-6-k,y-35+k,12+2*k,1,"3c3049" if k>8 else color)
+			for k in 4:
+				var a=(t/75+k*9)%32
+				rect(x+a*.5,y-34-a,6,6,"fca790a0")
+		5:
+			plate(x-30,y-34,62,24,"47527c",color)
+			rect(x-2,y-43,29,10,color)
+			rect(x-24,y-27,22,4,TEXT)
+		6:
+			rect(x-34,y-20,68,6,DIM)
+			plate(x-16,y-37,32,37,"566894",TEXT)
+			rect(x-8,y-31,16,22,MINT)
+	icon(8,x+36,y-10,TEXT)
+	plate(x-67,y+24,134,29,DARK,color)
+	mid(R.THEMES[i],x-64,y+31,128,11,color)
+	hit(x-68,y-47,136,101,"theme/"+str(i))
+
+
+
+func characters():
+	rect(0,0,640,360,"323b77")
+	for i in 10:
+		for j in 4:icon(15,i*84+int(j%2)*41,j*82+78,"ffffff0c")
+	head("Karakterler")
+	var h=g.selected
+	var locked=h not in p.d.heroes
+	for i in 4:
+		var x=37+i*144
+		var chosen=h==i
+		plate(x-2,60,137,114,DEEP,DEEP)
+		plate(x,62,133,108,"327abc" if chosen else ("344361" if i in p.d.heroes else "3b3b50"),GOLD if chosen else "6c79a6")
+		rect(x+3,65,127,13,"ffffff13")
+		rect(x+4,140,125,27,"151b32ce")
+		mid(R.NAMES[i].to_upper(),x+4,144,125,13)
+		if i not in p.d.heroes:
+			icon(8,x+17,82,DIM)
+			label("Sahne %02d"%R.UNLOCK[i],x+61,67,9,DIM)
+		elif i==p.d.hero:
+			disc(x+17,81,12,DARK)
+			icon(10,x+17,81,MINT)
+		hit(x,62,133,110,"hero/"+str(i))
+	for i in 5:
+		var x=37+i*115
+		plate(x,181,108,55,"203e58" if i==g.category else "22263e",GOLD if i==g.category else "737eaa")
+		hit(x,181,108,55,"cat/"+str(i))
+		var ico=5 if not i else (8 if i==4 and h!=0 else (7 if h==1 and i in [1,2] else 15))
+		icon(ico,x+17,200,GOLD)
+		mid(R.TYPES[h][i],x+31,192,72,10,TEXT)
+		for j in 4:rect(x+8+j*24,218,20,10,"93ee50" if j<p.d.up[h][i] else "111327")
+	var idx=g.category
+	var n=p.d.up[h][idx]
+	var vals=R.STATS[h][idx]
+	plate(13,245,614,104,DARK,"687fa3")
+	if not locked:
+		label("Kostüm  %d / 2"%(p.d.skins[h]+1),31,255,10,DIM)
+		btn(28,277,164,30,"‹  "+(R.SKINS[h] if p.d.skins[h] else "Klasik")+"  ›","skin",0,11)
+	else:label("Sahne %02d ile açılır"%R.UNLOCK[h],28,272,12,DIM)
+	var unit="%" if idx==4 and h else ""
+	label("Kademe  %d / 4"%n,221,255,11,DIM)
+	label("%s%d  →  %s%d"%[unit,vals[n],unit,vals[mini(4,n+1)]],219,275,18,GOLD)
+	btn(394,256,212,47,"Kilitli" if locked else ("En yüksek" if n==4 else "Yükselt   %d altın"%R.PRICES[n]),"" if locked or n==4 else "upgrade",4 if locked or n==4 else 1,13)
+	label(instruction(h),31,318,11,TEXT)
+	btn(405,310,192,28,"Yeteneği önizle","skill",2,11,13)
+
+func instruction(h):
+	return ["Yumruğu 1,20 sn tutup bırak.","Ateşi tut. Şarjör 1,5 sn içinde dolar.","Yumruğu 0,55 sn tutup bırak.","Havada zıplamayı en çok 1,5 sn tut."][h]
+
+func skill():
+	rect(0,0,640,360,"1017337e")
+	deck(0,210,640,104)
+	plate(58,230,524,110,DARK,GOLD)
+	mid(["Enerji yumruğu","Enerji tüfeği","Balta dönüşü","Jet alevi"][g.selected],58,241,524,18,GOLD)
+	mid(instruction(g.selected),63,270,514,13)
+	btn(241,296,158,30,"Kapat","back",2)
+
+func badges():
+	rect(0,0,640,360,DARK)
+	head("Başarımlar")
+	for i in 4:
+		var y=72+i*63
+		plate(27,y,586,54,"1e304d","425980")
+		label(R.COUNTERS[i],43,y+10,12)
+		label(str(p.d.counts[i]),43,y+28,11,MINT)
+		for j in 3:
+			var v=R.GOALS[i][j]
+			var ok="%d-%d"%[i,v] in p.d.badges
+			var x=219+j*126
+			icon(18 if ok else 8,x,y+27,GOLD if ok else DIM)
+			label(str(v),x+18,y+17,14,GOLD if ok else DIM)
+	if p.slot=="cheat":mid("Hileli profilde başarımlar kapalı",0,328,640,11,RED)
+
+func settings():
+	rect(0,0,640,360,"0d132aea")
+	head("Ayarlar",false)
+	for j in 3:
+		var v=p.options[["music","effects","voice"][j]]
+		var y=75+j*52
+		label(["Müzik","Efekt","Konuşma"][j],73,y+7,14)
+		btn(195,y,42,36,"−","volume/%d/-5"%j,0,17)
+		rect(254,y+14,188,9,"304160")
+		rect(254,y+14,v*1.88,9,MINT)
+		label("%%%d"%v,460,y+8,13)
+		btn(518,y,42,36,"+","volume/%d/5"%j,0,17)
+	label("Fırlatma gücü",72,244,14)
+	for i in 3:
+		btn(72+i*169,276,156,44,["Kısa   1×","Orta   1,5×","Uzun   2×"][i],"range/"+str(i),1 if p.options.range==i else 0,13)
+
+
+func hud():
+	var room=g.room
+	var hero=room.hero
+	plate(9,9,33,33,DARK,"6d78a0")
+	icon(11,25,25)
+	plate(47,7,164,36,DARK,"547196")
+	rect(53,12,26,26,"394977")
+	label(R.NAMES[hero.h].to_upper(),86,10,10)
+	var health=hero.hp/p.stat(0)
+	label("%d / %d"%[ceil(hero.hp),p.stat(0)],147,10,10,TEXT,2,55)
+	rect(85,25,119,12,DEEP)
+	rect(87,27,115*health,8,MINT if health>.2 else RED)
+	rect(87,27,115*health,2,"ffffff75")
+	for j in 2:
+		plate(47+j*36,47,32,29,"101932ec","526892")
+		var yes=p.d.heart if j==0 else p.d.potion
+		icon(5+j,63+j*36,61,TEXT if yes else "52607a")
+	var w=p.d.weapon
+	if w>=0:
+		plate(119,47,90,29,DARK,"53668b")
+		icon(7 if w==5 else w,142,61)
+		label(str(p.d.ammo[w] if w<5 else hero.mag),166,52,13,TEXT)
+		if p.weapons().size()>1:label("›",195,50,14,GOLD)
+	if hero.reload_at>=0:
+		rect(119,78,89,4,DEEP)
+		rect(119,78,89*(room.n-hero.reload_at)/1500.,4,GOLD)
+	plate(461,10,105,30,DARK,"53668b")
+	coin(472,17)
+	label(str(p.d.gold),495,16,13,GOLD)
+	plate(572,10,58,30,DARK,RED if p.slot=="cheat" else "53668b")
+	mid("HİLE",572,17,58,11,RED if p.slot=="cheat" else DIM)
+	if p.slot!="main":
+		plate(464,45,164,20,DARK,"53668b")
+		mid("Hileli kayıt" if p.slot=="cheat" else "Test profili",464,47,164,11,MINT)
+	if hero.chain>1:label("%d vuruş"%hero.chain,49,88,14,GOLD)
+	for i in 5:
+		var q=g.keys.CENTERS[i]
+		var passive=i==4 and (w<0 or w==5 and hero.reload_at>=0)
+		var pressed=g.keys.down[i] and not passive
+		var color="9bb6ce77" if passive else (GOLD if pressed else "d4edffc9")
+		draw_circle(q,29,Color("10173275" if passive else ("183559ed" if pressed else "142343af")))
+		draw_arc(q,29,0,TAU,24,Color(color),2)
+		icon([12,13,15,14,16][i],q.x,q.y-5,color)
+		mid(["SOL","SAĞ","VUR","ZIPLA","ATEŞ"][i],q.x-25,q.y+8,50,9,color)
+	if room.knock>=0 and room.n-room.knock>=550:rect(0,0,640,360,"151531a0")
+	if hero.death>=0:mid("Yenildin",190,116,260,27,RED)
+
+func shop():
+	rect(0,0,640,360,"2b2036")
+	for j in 12:
+		rect(0,j*21,640,18,"563346" if j%2 else "613847")
+		for k in 8:rect(k*90+j%2*40,j*21,3,18,"37233d")
+	for x in [10,203,613]:
+		rect(x,0,14,300,"8f4b42");rect(x,0,4,300,"c36c49")
+	rect(0,243,640,117,"351e32")
+	for i in range(5):rect(0,251+i*24,640,20,"633443")
+	rect(0,0,640,53,"24182a")
+	label("BOB",20,8,22,GOLD)
+	label("Malzemeler",101,16,14)
+	money()
+	draw_circle(Vector2(62,98),24,Color(TEXT))
+	draw_arc(Vector2(62,98),24,0,TAU,20,Color(DEEP),4)
+	stroke(62,98,62,81,DARK,3)
+	stroke(62,98,76,101,DARK,2)
+	plate(133,72,45,49,TEXT,DEEP)
+	rect(135,74,41,10,RED)
+	mid("16",133,86,45,19,DARK)
+	plate(18,239,176,74,"833d38","39223a")
+	rect(14,238,183,9,"e48a52")
+	mid("Malzeme tezgâhı",21,262,169,12,GOLD)
+	if g.age>850:label("z Z",152,125+sin(t*.004)*5,16,TEXT)
+	for j in 7:
+		var x=230+96*(j%4)
+		var y=68+117*(j/4)
+		var full=(j==5 and p.d.heart) or (j==6 and p.d.potion)
+		plate(x,y,87,105,"262138","feae61" if not full else "68556a")
+		mid(R.ITEMS[j],x+2,y+9,83,11)
+		icon(j,x+44,y+42)
+		if j<5:mid("×%d"%R.STOCK[j],x,y+53,87,9,DIM)
+		btn(x+6,y+70,75,27,"Dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
+		hit(x,y,87,105,"buy/"+str(j))
+	btn(522,243,91,44,"Çıkış","exit",2,13,13)
+	if g.shop_exit>=0:rect(0,0,640,360,"10122d88")
+
+func modal():
+	rect(0,0,640,360,"0b1026ac")
+	var confirm=g.screen=="confirm"
+	var paused=g.screen=="pause"
+	plate(154,40 if not confirm else 89,332,280 if not confirm else 181,DARK,"637ead")
+	if confirm:
+		mid("Yeni oyun başlatılsın mı?",163,110,314,19)
+		mid("Mevcut ana kayıt silinecek.",155,150,330,14,DIM)
+		btn(178,191,129,43,"Vazgeç","title")
+		btn(324,191,139,43,"Sil ve başla","fresh",3)
+	elif paused:
+		mid("Duraklatıldı",154,59,332,20)
+		for i in 4:btn(193,101+i*50,254,40,["Devam","Ayarlar","Tekrar oyna","Ana menü"][i],["play","settings","room","title"][i],1 if i==0 else 0,14)
+	else:
+		mid("Hileler",154,52,332,19)
+		mid("Ayrı kayıt  •  Başarımlar kapalı",154,79,332,11,DIM)
+		var labels=["+1.000 altın","Tam can","Ölümsüzlük    "+("Açık" if p.d.immune else "Kapalı"),"Sınırsız mühimmat    "+("Açık" if p.d.infinite else "Kapalı")]
+		for i in 4:btn(189,104+i*39,262,32,labels[i],"mod/"+str(i))
+		btn(216,264,208,36,"Oyuna dön","play",2)
+
+func dialogue():
+	var c=g.cards
+	rect(0,0,640,27,DEEP);rect(0,334,640,26,DEEP)
+	if c.visible_skip:btn(548,15,76,35,"Atla","skip")
+	if c.elapsed<60 or c.closing>50:return
+	plate(53,249,534,80,DARK,DIM)
+	label("Bob" if c.speaker==6 else R.NAMES[c.speaker],73,254,13,GOLD)
+	label(c.line.substr(0,c.shown),73,279,14,TEXT)
+	if c.shown>=c.line.length() and t/350%2==0:icon(13,563,306,GOLD)
+
+func gallery():
+	head("Hareket arşivi",false)
+	deck(0,248,640,112)
+	plate(134,273,372,69,DARK,"47688c")
+	mid("%02d / 30"%(g.sketch-51),134,280,372,11,MINT)
+	mid(R.moves[str(g.sketch)][0],140,302,360,14,TEXT)
+	btn(50,278,66,54,"<","sketch/-1",2,20)
+	btn(524,278,66,54,">","sketch/1",2,20)
+
+func results():
+	var won=g.screen=="won"
+	rect(0,0,640,360,"101432aa")
+	plate(76,25,488,312,DARK,"ffcf63" if won else RED)
+	mid("Test tamamlandı" if won else "Yenildin",76,41,488,22,GOLD if won else RED)
+	if not won:icon(8,176,186,RED)
+	mid("Test odası",93,83,166,15,MINT)
+	var stats=p.d.run
+	for i in 5:
+		var val=[R.time_text(stats[0]),stats[1],stats[2],stats[3],"Bayrak" if p.d.flag else "Giriş"][i]
+		label(["Süre","Yenilen düşman","Toplanan altın","En uzun kombo","Dönüş noktası"][i],279,92+32*i,12,DIM)
+		label(str(val),428,91+32*i,13,TEXT,2,94)
+	btn(107,269,198,44,"Tekrar oyna","room",1,14)
+	btn(331,269,198,44,"Harita" if won else "Ana menü","map" if won else "title",2,14)
+
