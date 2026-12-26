@@ -107,6 +107,14 @@ func capture():
 	g.age=1200
 	g.opened=g.now-1200
 	await snap("16_Uyku")
+	g.point(34,Vector2(488,265),true)
+	g.point(34,Vector2(488,265),true)
+	check(p.d.potion and p.d.gold==11600,"shop touch on potion + double payment lock")
+	await frames(23)
+	await snap("33_Dolu")
+	g.point(34,Vector2(554,313),true)
+	await frames(17)
+	check(g.screen=="play","shop counter exit touch")
 	g.go("play")
 	h.position.x=1018
 	await snap("17_Muhafizlar")

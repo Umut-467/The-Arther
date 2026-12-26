@@ -1,8 +1,8 @@
 extends "res://ui/paint.gd"
 const Rig=preload("res://actors/rig.gd")
 const MAP=preload("res://art/route.png")
-const SHOP=preload("res://art/interior.png")
-const BOB=preload("res://art/bob.png")
+const SHOP=preload("res://art/counter.svg")
+const BOB=preload("res://art/merchant.svg")
 var touch_names=[]
 var g
 var p
@@ -471,32 +471,49 @@ func hud():
 	if hero.death>=0:mid("Yenildin",190,116,260,27,RED)
 
 func shop():
-	draw_texture_rect_region(SHOP,Rect2(0,0,640,360),Rect2(31,0,609,360))
-	plate(193,8,254,39,"ffdf9b","48292c")
-	mid("Bob’un dükkânı",193,13,254,19,"492639")
+	draw_texture_rect(SHOP,Rect2(0,0,640,360),false)
+	mid("Hoş geldin!" if g.age<850 else "Bob’un dükkânı",232,9,176,17,"4b2630")
 	money()
-	disc(111,95,25,DEEP)
-	disc(111,95,23,"f6dda1")
-	stroke(111,95,111,79,DARK,3)
-	stroke(111,95,125,98,DARK,2)
-	plate(137,72,40,48,TEXT,DEEP)
-	rect(139,74,36,9,RED)
-	mid("16",137,87,40,18,DARK)
-	var nap=int(g.age>850 and g.age%4000<3500)
-	draw_texture_rect_region(BOB,Rect2(16,138,160,114),Rect2(nap*160,0,160,114))
-	if nap:label("z Z",172,141+sin(t*.004)*4,16,TEXT)
-	plate(7,259,189,32,"6f392f","382133")
-	mid("Hoş geldin!" if g.age<850 else "Bob",7,264,189,14,GOLD)
+	mid("16",203,89,36,17,"472e35")
+	mid("KAYIP",22,234,47,10,"784930")
+	var nap=g.age>850 and g.age%4000<3500
+	var breath=sin(g.age*.004)*1.65
+	var angle=-.11 if not nap else -.20
+	var origin=Vector2(106,221+breath+(5 if nap else 0))
+	draw_set_transform(origin,angle)
+	draw_texture_rect(BOB,Rect2(-27,-86,140,120),false)
+	for pt in [Vector2(46,-32),Vector2(79,-34)]:
+		if nap or (g.age+2880)%3500<70:
+			draw_arc(pt-Vector2(0,3),9,.5,PI-.5,15,Color("412332"),2.7,true)
+		else:
+			draw_rect(Rect2(pt-Vector2(2.75,7),Vector2(5.5,14)),Color(DEEP))
+			disc(pt.x+1,pt.y-4,1.2,TEXT)
+	draw_set_transform(Vector2.ZERO)
+	if nap:
+		label("z",213,171+breath,12,TEXT)
+		label("Z",221,155+breath,16,TEXT)
+		label("Z",233,137+breath,19,TEXT)
+	for i in 3:
+		var v=fmod(g.age*.001+i*.33,1.)
+		draw_arc(Vector2(221+i*4+sin(v*6)*2,264-v*20),3.4,-1,1,7,Color(1,1,.86,(1.-v)*.65),1.6,true)
 	for j in 7:
-		var x=212+103*(j%4)
-		var y=70+110*(j/4)
+		var x=271+89*(j%4)
+		var y=122+84*(j/4)
 		var full=(j==5 and p.d.heart) or (j==6 and p.d.potion)
-		mid(R.ITEMS[j],x+2,y,90,12)
-		item_art(j,x+47,y+33,1.22)
-		if j<5:mid("×%d"%R.STOCK[j],x,y+52,94,10,DIM)
-		btn(x+5,y+66,85,27,"Yuva dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
-		hit(x,y,94,93,"buy/"+str(j))
-	btn(506,304,115,40,"Çıkış","exit",2,14,13)
+		mid(R.ITEMS[j],x,y,79,10,TEXT)
+		item_art(j,x+39,y+31,1.12)
+		if j<5:label("×%d"%R.STOCK[j],x+53,y+36,9,"fcd993")
+		btn(x+3,y+49,73,23,"Yuva dolu" if full else str(R.COST[j])+" altın","buy/"+str(j),4 if full else 1,10)
+		hit(x,y,79,73,"buy/"+str(j))
+	# An oak-leaf seal on the unoccupied bay, not an additional product.
+	disc(579,243,24,"392430")
+	disc(579,243,22,"90502f")
+	disc(579,243,20,"412331")
+	stroke(579,256,579,230,"ecb655",3)
+	for i in [-1,1]:
+		stroke(579,243,569 if i<0 else 589,233,"ecb655",3)
+		stroke(579,250,569 if i<0 else 589,240,"ecb655",3)
+	btn(505,294,115,39,"Çıkış","exit",2,15,13)
 	if g.shop_exit>=0:rect(0,0,640,360,"10122d88")
 
 func modal():

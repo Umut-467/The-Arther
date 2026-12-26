@@ -58,3 +58,6 @@ Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kont
 
 ## Devam noktası 13
 Önceki geçişte hem kaynak hem Linux paketi 102/102 ve 3/3, görsel koşular 32/32 ve 31/31 geçti. Yeni Paket 4 içinden 3 görsel incelendi. Hareket atlası referans olarak kullanıldı. Jack için 5 adımlı koşu, ayrı kalkış, tepe ve iniş, garddan hazırlığa ve darbeye geçen yumruklar, tekme izleri, fırlatma, irkilme, düşüş ve toparlanma eklendi. Geliştirici menüsünde 28 poz grubu var. Yeni koşular ayrıca doğrulanacak.
+
+## Devam noktası 14
+Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter.svg özgün çizimleri eklendi. Bob eline yaslanıyor, nefes alıyor, göz kırpıyor ve uyukluyor. Tezgâhta buharlı fincan, kayıp ilanı ve paralar var. Yedi ürün, dolu yuva ve çıkış alanı güncellendi. Dokunma ile iksir, mükerrer ödeme engeli ve çıkış dahil ilk sahne koşusu 35/35. İlk anda göz kırpması karşılamadan 620 ms sonrasına alındı. Yeni sürümün kapsamlı test ve paketleri bekleniyor.
