@@ -1,5 +1,5 @@
-# The Arther · V16 · 0.1.0
-**Aşama 1** çalışılıyor. 2. aşama için onay yok.
+# The Arther · V16 · 0.1.1
+**Aşama 1 oynanabilir prototipi teslim edildi.** Güncel durum en alttaki 16. kayıtta. Önceki kayıtlar geliştirme geçmişidir. 2. aşama için onay yok.
 
 - Arşivin 72 sayfası, 209 hareket ve 214 sinematik satırı incelendi. Oyun kaynakları arşivde yoktu. Özgün belgeler değiştirilmedi.
 - Kullanıcı kararı gereği görsel örnekler bağlayıcı değil. Özgün piksel tasarımı, Türkçe yatay çevrimdışı arayüz ve Godot 4.7.2 kullanılacak.
@@ -65,3 +65,7 @@ Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter
 ## Devam noktası 15
 - Oyun kodu bf9281a. Godot kaynak ve Linux dağıtımında ayrı ayrı 104/104, yeniden başlatma 3/3. Sahne ve etkileşim koşusu 35/35, hareket ve ekran koşusu 40/40. Son gard görüntüsünde 99 piksel, cephe 392 piksel. Hedef genişliği 98×4, pozun dış sınırı hareketle değişiyor.
 - Win64, Linux x64 ve Android test çıktıları üretildi. APK v2/v3 imzası doğrulandı. Windows ve Android cihazda çalıştırılmadı. Oyun motorundan 290 karelik sessiz örnek kaydı alındı. TESTLER.md ve OYNA.md eklendi. Ek A raporu ve teslim arşivleri sırada.
+
+## Devam noktası 16 • 0.1.1 prototip teslimi
+- Oynanabilir ilk sürüm, kaynak ve test kanıtları /workspace/output altında. Başlangıç yolu Yeni Oyun → Test odası → Oyna. Çalıştırma OYNA.md, son sonuçlar TESTLER.md, madde incelemesi EK_A.md içinde. Linux, Windows ve APK arşiv bütünlüğü geçti. Yazılım sürümü bf9281a, test belgesi 4ec5624.
+- Kaldığın yerden devam etmek için /workspace/The-Arther içinde git status ve git log -3 komutlarını kontrol et. Mevcut çizimleri, sesleri ve kayıtları koru. Önceki ara sürümlere dönme. Windows çalışma testi, gerçek Android ekranı, ses ve dokunma deneyimi henüz doğrulanmadı. Kullanıcı geri bildirimini bekle. Açık izin olmadan 2. aşamayı başlatma.
