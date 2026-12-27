@@ -1,0 +1,47 @@
+name: Green Kingdom Android test
+on:
+  push:
+    branches: [gelistirme/v2-yesil-krallik]
+    paths: ['.github/workflows/green-v2.yml', 'ci/green-v2.sh']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Godot 4.7.2
+        run: |
+          set -eu
+          curl -fsSL https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/engine.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/engine.zip" -d "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64" "$RUNNER_TEMP/godot47"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Project and measurements
+        run: |
+          set -eo pipefail
+          mkdir -p "$RUNNER_TEMP/results"
+          godot47 --version
+          godot47 --headless --import 2>&1 | tee "$RUNNER_TEMP/results/import.log"
+          if [ -f ci/green-v2.sh ]; then
+            bash ci/green-v2.sh
+          else
+            godot47 --headless --fixed-fps 60 -- --verify 2>&1 | tee "$RUNNER_TEMP/results/base.log"
+            xvfb-run -a godot47 --audio-driver Dummy --disable-vsync --fixed-fps 60 --profiling --script tests/bench.gd 2>&1 | tee "$RUNNER_TEMP/results/bench.log"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Godot-reports
+          path: ${{ runner.temp }}/results
+      - uses: actions/upload-artifact@v4
+        if: success() && hashFiles('ci/green-v2.sh') != ''
+        with:
+          name: TheArther-V2
+          path: ${{ runner.temp }}/TheArther-V2.apk
+          if-no-files-found: error
+          compression-level: 0
