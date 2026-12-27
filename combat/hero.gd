@@ -557,7 +557,7 @@ func sync():
 		m=16+(shot if shot>=0 else display)
 		age=n-shot_time
 		rig.gun=shot
-	elif charge>=0 and h in [0,2] and n-charge>=(100 if h==0 else 250):
+	elif charge>=0 and h in [0,2] and n-charge>=250:
 		m=188 if h==0 else 190
 		age=n-charge
 	elif jet>=0:m=191

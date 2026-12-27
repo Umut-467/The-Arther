@@ -4,8 +4,8 @@ out="$RUNNER_TEMP/results"
 run() {
   local name="$1"
   shift
-  timeout 240 "$@" 2>&1 | tee "$out/$name.log"
-  if grep -Eq 'SCRIPT ERROR|^ERROR: |FAILED [1-9]' "$out/$name.log"; then exit 1; fi
+  timeout 240 "$@" 2>&1 | tee "$out/$name.log" || return 1
+  if grep -Eq 'SCRIPT ERROR|^ERROR: |FAILED [1-9]' "$out/$name.log"; then return 1; fi
 }
 run bake xvfb-run -a godot47 --audio-driver Dummy --script tools/bake_v2.gd
 run refresh godot47 --headless --import
@@ -14,8 +14,9 @@ run verify godot47 --headless --fixed-fps 60 -- --verify
 run layers xvfb-run -a godot47 --audio-driver Dummy --disable-vsync --fixed-fps 60 --profiling --script tests/profile_v2.gd
 run bench xvfb-run -a godot47 --audio-driver Dummy --disable-vsync --fixed-fps 60 --profiling --script tests/bench.gd
 
-run paths xvfb-run -a godot47 --audio-driver Dummy --fixed-fps 60 --script tests/v2.gd
-run journey godot47 --headless --fixed-fps 60 --script tests/journey.gd
+failed=0
+run paths xvfb-run -a godot47 --audio-driver Dummy --fixed-fps 60 --script tests/v2.gd || failed=1
+run journey godot47 --headless --fixed-fps 60 --script tests/journey.gd || failed=1
 bash ci/export-v2.sh
 {
   cat GELISTIRME_SONUCLARI.md
@@ -24,3 +25,4 @@ bash ci/export-v2.sh
   cat "$out/verify-apk.log" "$out/sha.txt"
   printf '```\n'
 } > "$out/GELISTIRME_SONUCLARI.md"
+exit "$failed"
