@@ -1,0 +1,215 @@
+﻿Sahne;Başlık;İlk kare;Son kare;Genel ilk (0 tabanlı);Genel son (0 tabanlı);Kamera ve hareket;Replik veya ekran;Yerel başlangıç ms;Yerel bitiş ms
+1;Bilinmeyen Adam;1;12;0;11;Siyah ekran, elektronik uğultu, çift röle, yıldızlar.;;0;1000
+1;Bilinmeyen Adam;13;36;12;35;Solda Dünya, sağda beyaz istasyon. Kamera mavi ARTHER yazısına yaklaşır. Antenler döner.;;1000;3000
+1;Bilinmeyen Adam;37;60;36;59;Laboratuvara kes. Yeşil tüpler, hareketli grafikler, masada sırtı dönük Varron.;;3000;5000
+1;Bilinmeyen Adam;61;78;60;77;Sağ omza yaklaş. Fotoğraftaki kadının yüzü belirsiz. Varron başını eğer.;;5000;6500
+1;Bilinmeyen Adam;79;96;78;95;Fotoğrafı bırakır. Monitör kırmızı.;Ekran — Enerji talebi güvenli sınırı aşıyor. / Ekran — Gezegen dengesi tehlikeye girebilir. / Ekran — Yönetici onayı gerekiyor.;6500;8000
+1;Bilinmeyen Adam;97;114;96;113;Eldivene yakın plan. Altı kare tereddüt, kapsüle bakış, enerji aktarımına onay.;;8000;9500
+1;Bilinmeyen Adam;115;132;114;131;Halkalar döner, ışıklar kızarır. Kamera geriler.;;9500;11000
+1;Bilinmeyen Adam;133;144;132;143;Dış plan. Mavi ışıkların bir kısmı kırmızıya döner. Karar.;;11000;12000
+2;Festival Sabahı;1;24;144;167;Dünya, bulut örtüsü ve yeşil dağlara doğru alçal.;;0;2000
+2;Festival Sabahı;25;48;168;191;Köyde sağa kay. Değirmenler, bayrak asan köylüler, koşan çocuklar, tezgâh. Köylü elmayı ayağıyla durdurur.;;2000;4000
+2;Festival Sabahı;49;72;192;215;Meydanda bekle.;Ekran — THE ARTHER / Ekran — Bir hayat uğruna bütün bir dünya.;4000;6000
+2;Festival Sabahı;73;90;216;233;Logo söner. Jack'in penceresine yaklaş, içeri kes.;;6000;7500
+2;Festival Sabahı;91;108;234;251;Uyku balonu festival gürültüsüyle patlar. Jack gözlerini açıp doğrulur.;;7500;9000
+2;Festival Sabahı;109;120;252;263;Gözleri büyür, yataktan kalkar.;Jack — Sonunda festival günü!;9000;10000
+3;Aile Fotoğrafı;1;15;264;278;Jack bandanasını düzeltip kapıya yürür.;;0;1250
+3;Aile Fotoğrafı;16;27;279;290;Durur, duvardaki fotoğrafa döner.;;1250;2250
+3;Aile Fotoğrafı;28;42;291;305;Küçük Jack ve ailesine yaklaş. Gülümseme kaybolur.;;2250;3500
+3;Aile Fotoğrafı;43;51;306;314;Jack tekrar gülümser.;Jack — Bugünkü en büyük sorunum ne yiyeceğime karar vermek olacak.;3500;4250
+3;Aile Fotoğrafı;52;60;315;323;Kapıyı açar. Oyun kamerası ve ilk kontrol.;;4250;5000
+4;Festival İndirimi;1;12;324;335;Tezgâha yaklaş. Satıcı bezle siler.;Satıcı — Günaydın Jack! Her zamankinden mi?;0;1000
+4;Festival İndirimi;13;24;336;347;İki parmak kalkar.;Jack — Bugün festival. Her zamankinin iki katı olsun.;1000;2000
+4;Festival İndirimi;25;36;348;359;Satıcı avucunu açar.;Satıcı — Paran var mı?;2000;3000
+4;Festival İndirimi;37;48;360;371;Cepten toz çıkar. Satıcı başını sallar.;Jack — Festival indirimi var mı? / Satıcı — Senin için yok.;3000;4000
+4;Festival İndirimi;49;60;372;383;Jack kameraya gözlerini kısar. Kontrol döner.;Jack — Dostluğumuzun geldiği noktaya bak.;4000;5000
+5;Felaketin Başlangıcı;1;18;384;401;Meydanda Jack'i izle. Kuşlar aynı yöne kaçar.;;0;1500
+5;Felaketin Başlangıcı;19;36;402;419;Rüzgâr diner, bayraklar düşer, değirmen yavaşlar, müzik bozulur.;;1500;3000
+5;Felaketin Başlangıcı;37;54;420;437;Çark durur. Tek kaşını kaldıran Jack'e yaklaş.;Jack — Bu normal mi?;3000;4500
+5;Felaketin Başlangıcı;55;78;438;461;Yukarı kay. Kara bulutlar, kırmızı dalga, kısa sarsıntı.;;4500;6500
+5;Felaketin Başlangıcı;79;96;462;479;Meyve düşer, çocuk annesine sarılır, Jack yumruklarını sıkar.;Jack — Daha öğlen bile olmadı...;6500;8000
+5;Felaketin Başlangıcı;97;120;480;503;Sağdan üç muhafız. Öndeki sopasını kaldırır.;Muhafız — Bölge ARTHER yönetiminin emriyle kontrol altına alınmıştır! / Muhafız — Herkes meydanı terk etsin!;8000;10000
+5;Felaketin Başlangıcı;121;132;504;515;Jack öne çıkar.;Jack — Festival için biraz fazla ciddi bir güvenlik ekibi değil misiniz? / Muhafız — Geri çekil!;10000;11000
+5;Felaketin Başlangıcı;133;144;516;527;Halkı arkasına alır. Kamera açılır, ilk savaş.;Jack — Önce insanlara neler olduğunu açıklayın.;11000;12000
+6;Eski Muhafız;1;18;528;545;Jack hareketsiz Wooden Guardian'a rahatça yaklaşır.;;0;1500
+6;Eski Muhafız;19;30;546;557;Gözler kırmızı, ahşap gıcırdar.;;1500;2500
+6;Eski Muhafız;31;42;558;569;Baş Jack'e döner.;Jack — Yıllardır bizi koruyordun.;2500;3500
+6;Eski Muhafız;43;54;570;581;Robot yumruklarını sıkar. Jack iki adım geriler.;Jack — Konuşarak çözemeyeceğiz anlaşılan.;3500;4500
+6;Eski Muhafız;55;60;582;587;Geniş arena. Savaşa geç.;;4500;5000
+7;Köyün Altında;1;18;588;605;Değirmenci devre dışı robotun yanına koşar.;Değirmenci — Değirmenlerin enerji bağlantıları eski su kanallarının altından geçiyor.;0;1500
+7;Köyün Altında;19;36;606;623;Sağa kay, kapağı göster.;Jack — Sorunun kaynağı köyün altında olabilir mi? / Değirmenci — Olabilir. Ama aşağıda neyle karşılaşacağını bilmiyoruz.;1500;3000
+7;Köyün Altında;37;54;624;641;Jack kapağı açar. Yeşil gaz, büyüyen gözler, burnunu tutar.;;3000;4500
+7;Köyün Altında;55;72;642;659;El sallar, atlar. Kararma ve sonuç.;Jack — Döndüğümde festival devam edecek. Yemeğimi de saklayın!;4500;6000
+8;Track ile Tanışma;1;18;660;677;Çamur sıçrar. Jack ayağının altına bakar.;Jack — Festivalden buraya gelmeyi nasıl başardım, gerçekten bilmiyorum.;0;1500
+8;Track ile Tanışma;19;36;678;695;Sağa kay. Terminal ışığı Track'in gözlüğünde.;;1500;3000
+8;Track ile Tanışma;37;48;696;707;Omza dokunuş. Track cihazını az daha düşürür.;Jack — Burada mı yaşıyorsun? / Track — Hayır.;3000;4000
+8;Track ile Tanışma;49;60;708;719;Ekrana döner.;Jack — Peki ne yapıyorsun? / Track — Dünyayı kurtarmaya çalışıyorum.;4000;5000
+8;Track ile Tanışma;61;78;720;737;Jack çevreyi süzer. Fare geçer.;Jack — Biraz daha iyi bir yer bulamadın mı? / Track — Daha iyi bir fikrin varsa dinliyorum.;5000;6500
+8;Track ile Tanışma;79;90;738;749;Track ağır ağır döner.;Jack — Pencereleri açabiliriz. / Track — Yeraltındayız.;6500;7500
+8;Track ile Tanışma;91;108;750;767;Sessizlik. Kayıt açılır.;Track — Gel. Sana bir şey göstereceğim.;7500;9000
+9;ARTHER'in Geçmişi;1;24;768;791;Terminale yaklaş. Dünya üzerindeki enerji hatları.;Track — ARTHER dünyanın atmosferini, iklimini ve enerji akışını düzenleyen bir sistem. / Jack — Peki onu kim bozdu? / Track — Varron.;0;2000
+9;ARTHER'in Geçmişi;25;54;792;821;Soluk arşiv görüntüsü. Törende yalnız Elena var. Varron hiçbir açıdan görünmez.;Elena — Bugün yalnızca bir makineyi çalıştırmıyoruz. Gelecek nesillere yaşayabilecekleri bir dünya bırakıyoruz.;2000;4500
+9;ARTHER'in Geçmişi;55;78;822;845;Ayrı anı. Pencerede yalnız Elena. Varron kadraj dışında, yansıma yok.;Varron (kadraj dışı) — Başardık. / Elena — Asıl işimiz şimdi başlıyor. Onu korumamız gerekiyor.;4500;6500
+9;ARTHER'in Geçmişi;79;108;846;875;Hastane, tutulan el, sönen monitör, boş sandalye, fotoğraf. Sessiz montaj bittiğinde Track'e dön.;Track — Yıllar sonra Elena'yı kaybetti.;6500;9000
+9;ARTHER'in Geçmişi;109;138;876;905;Takvim, gece, kapsül çizimleri ve enerji hesapları. Yalnız eller, sırt ve omuzlar.;Track — Onu geri getirebileceğine inandı.;9000;11500
+9;ARTHER'in Geçmişi;139;162;906;929;Track yakın planda. Varron hâlâ kadraj dışında.;Track — Bu enerji miktarını gezegenden çekerseniz doğal denge bozulacak. / Varron (kadraj dışı) — Hesaplamalarını tekrar kontrol et. / Track — Üç kez kontrol ettim.;11500;13500
+9;ARTHER'in Geçmişi;163;174;930;941;Kamera Varron'a döner. İlk tam yüz, soğuk bakış.;Varron — O hâlde dördüncü kez kontrol et.;13500;14500
+9;ARTHER'in Geçmişi;175;198;942;965;Varron terminale yaklaşır. Track başını sallar. Ekranda kırmızı uyarı.;Varron — Bana yardım edecek misin? / Track — Bunu yapamam. / Varron — O hâlde artık burada bir işin yok. / Ekran — MERKEZİ ERİŞİM İPTAL EDİLDİ;14500;16500
+9;ARTHER'in Geçmişi;199;216;966;983;Kanalizasyona dön. Jack ciddi, sonra yumruklarını tokuşturur. Track düşünür ve katılır.;Jack — Onu durdurabilir miyiz? / Track — Biz mi? / Jack — Sen neyi kapatacağımızı söyle. Ben de önümüze çıkanları halledeyim. / Track — Bu bilimsel bir yöntem değil. / Track — Pekâlâ. Birlikte çalışabiliriz.;16500;18000
+10;Kristallere Giden Yol;1;12;984;995;Boiler Room Disaster sonrası terminalde buluşma.;;0;1000
+10;Kristallere Giden Yol;13;24;996;1007;Track mor hatları açar.;;1000;2000
+10;Kristallere Giden Yol;25;36;1008;1019;Haritaya yaklaş.;Track — Buldum. Enerji aktarım hattı Kristal Mağaraları'ndan geçiyor.;2000;3000
+10;Kristallere Giden Yol;37;48;1020;1031;Jack çamuru siler.;Jack — Orası da böyle mi kokuyor? / Track — Kesinlikle daha temiz.;3000;4000
+10;Kristallere Giden Yol;49;60;1032;1043;Maden kapısı açılır.;Jack — O zaman neden hâlâ buradayız?;4000;5000
+11;Kristallerin Sırrı;1;24;1044;1067;Mağarayı tara. Vagonların önünde Jack kristale yaklaşır.;;0;2000
+11;Kristallerin Sırrı;25;42;1068;1085;El uzanır, uyarıyla donar ve geri çekilir.;Track — Dokunma, Jack. / Jack — Sadece bakıyordum.;2000;3500
+11;Kristallerin Sırrı;43;60;1086;1103;Mor ışık düzensiz yanar.;Track — Bunlar dünyanın doğal enerjisini taşıyor. Taşıyabileceklerinden fazlasına zorlanıyorlar.;3500;5000
+11;Kristallerin Sırrı;61;84;1104;1127;İnce çatlak. Jack iki adım geriler.;Jack — Bence bu kristali burada bırakalım.;5000;7000
+12;Yüzde 38;1;24;1128;1151;Arşiv ekranına yaklaş. Varron kapsül önünde, yüzü görülebilir.;;0;2000
+12;Yüzde 38;25;42;1152;1169;Gösterge büyür.;Ekran — ENERJİ BİRİKİMİ — %38 / Jack — Yüzde otuz sekiz neyin yüzdesi? / Track — Deney için gereken enerjinin.;2000;3500
+12;Yüzde 38;43;66;1170;1193;Dünya haritasında iki kırmızı nokta.;Track — İki ana kaynak var. Jeotermal tesis ve iklim merkezi. / Jack — Hangisi daha yakın? / Track — Yanardağ.;3500;5500
+12;Yüzde 38;67;96;1194;1223;Sıcaklık göstergesi ve asansör kapısı. Yolculuk Stonebreaker sonrasında.;Jack — Daha serin bir seçeneğimiz yok mu? / Track — Buz Dağları. / Jack — İkisinin ortasında güzel bir yer yok mu?;5500;8000
+13;Eski İş Yeri;1;18;1224;1241;Asansör yükselir, alttan lav ışığı.;;0;1500
+13;Eski İş Yeri;19;30;1242;1253;Kapı açılır, bandana savrulur.;;1500;2500
+13;Eski İş Yeri;31;42;1254;1265;Track tabelaya bakar.;Track — Varron'un asistanı olmadan önce burada çalışıyordum. / Jack — İşinden neden ayrıldığını tahmin edebiliyorum.;2500;3500
+13;Eski İş Yeri;43;60;1266;1283;Boruları tesise kadar izle. Jack ciddileşir.;Track — Bu tesis binlerce eve enerji sağlıyordu. / Track — Şimdi enerjisinin büyük bölümü tek bir kişiye gidiyor.;3500;5000
+14;Varron'un Uyarısı;1;18;1284;1301;Track panele yaklaşır. Ekranlar kapanır, çift röle.;;0;1500
+14;Varron'un Uyarısı;19;36;1302;1319;Varron monitörde yüzü açıkça görünerek belirir.;Varron — Track. Seni yeterince açık biçimde uyarmıştım.;1500;3000
+14;Varron'un Uyarısı;37;54;1320;1337;Track gözlüğünü düzeltir.;Track — Bu tesisi normale döndüreceğim. / Varron — Bir zamanlar iyi bir asistandın.;3000;4500
+14;Varron'un Uyarısı;55;72;1338;1355;Jack ekrana sokulur. Sessiz bakış. Track gözlerini kapatır.;Jack — Benim için de söyleyecek bir şeyin var mı? / Varron — Kim bu?;4500;6000
+14;Varron'un Uyarısı;73;96;1356;1379;Düğme, kapanan ekran, uzakta kırmızı gözler. Volcano Guardian savaşı.;Varron — Bu tesisi size bırakmayacağım.;6000;8000
+15;Yüzde 61;1;18;1380;1397;Track olağan dışı aktarımı keser.;;0;1500
+15;Yüzde 61;19;30;1398;1409;Borular normale döner.;;1500;2500
+15;Yüzde 61;31;42;1410;1421;Uzak evler aydınlanır.;;2500;3500
+15;Yüzde 61;43;54;1422;1433;Laboratuvara kes. Varron'un yüzünde kararlılık.;Ekran — ENERJİ BİRİKİMİ — %61;3500;4500
+15;Yüzde 61;55;72;1434;1451;Alternatif kaynağı onaylar. Sıcaklık düşer. Lavlara bakan Jack'e dön.;Track — Buz Dağları'nın sıcaklık değerlerini görmek ister misin? / Jack — Şu anda kulağa harika geliyor.;4500;6000
+16;Buz Dağları ve Mena;1;24;1452;1475;Fırtınada Jack kollarını ovuşturur, Track rahat.;Jack — Fikrimi değiştirdim. / Track — Henüz beş dakika oldu.;0;2000
+16;Buz Dağları ve Mena;25;48;1476;1499;Kulübeye sığınırlar. Jack kapıyı kapatır. Arkada bir ses.;;2000;4000
+16;Buz Dağları ve Mena;49;66;1500;1517;Sağa kay. Kızıl saçlı Mena karanlıktan çıkıp Track'e bakar.;Mena — Seni tanıyorum.;4000;5500
+16;Buz Dağları ve Mena;67;84;1518;1535;Track geriler.;Mena — Varron'un asistanısın. / Track — Eskiden.;5500;7000
+16;Buz Dağları ve Mena;85;108;1536;1559;Mena yakın plan. Kayıptan önce durakla.;Mena — Sizin birlikleriniz yüzünden insanlar evlerini kaybetti. / Mena — Kız kardeşimi de onlar öldürdü. / Track — Bunu bilmiyordum. / Mena — Bilmeniz onu geri getirmeyecek.;7000;9000
+16;Buz Dağları ve Mena;109;132;1560;1583;Track kayıtları uzatır. Mena inceler ve hafifçe gülümser. Ekibe katılır.;Track — Varron'un planına karşı çıktığım için kovuldum. / Jack — Ben Jack. Bu da Track. Bilmediğin bir şeyi sorarsan cevabı yaklaşık yarım saat sürüyor. / Track — Açıklamalarım genellikle iki dakikadan kısa. / Mena — Yolda birbirinizi yemeyecekseniz anlaşabiliriz.;9000;11000
+17;Kutup Ayısı;1;12;1584;1595;Yorgun ayı geri çekilir.;;0;1000
+17;Kutup Ayısı;13;24;1596;1607;Mena dur işareti verir.;;1000;2000
+17;Kutup Ayısı;25;36;1608;1619;Ayı sağ salim mağarasına gider.;;2000;3000
+17;Kutup Ayısı;37;48;1620;1631;Jack ve Mena bakışır.;Mena — Ona zarar vermeden yolu açtık. / Jack — Onun da yeterince kötü bir günü vardı.;3000;4000
+18;Yüzde 79;1;24;1632;1655;Snow Globe sonrası Track iklimi düzeltir. Fırtına hafifler.;;0;2000
+18;Yüzde 79;25;42;1656;1673;Mena telsize uzanır, evler aydınlanır.;;2000;3500
+18;Yüzde 79;43;60;1674;1691;Mena Track'e gelir.;Mena — Sana karşı söylediklerim için üzgünüm. / Track — Endişelenmekte haklıydın. / Mena — Yardım ettiğin için teşekkür ederim.;3500;5000
+18;Yüzde 79;61;84;1692;1715;Terminal kızarır.;Ekran — ENERJİ BİRİKİMİ — %79 / Track — İstasyondaki rezervleri kullanıyor. Kaynakları kapatmamız artık yeterli olmayacak.;5000;7000
+18;Yüzde 79;85;108;1716;1739;Mena filoyu gösterir, yumruğunu sıkar. Üçlü yük platformuna çıkar.;Mena — Gökyüzü Filosu. Orada bizi istasyona götürebilecek araçlar var. / Mena — Kız kardeşimin ölümünden sorumlu kişi hesap verecek. / Jack — Önce dünyayı kurtaralım.;7000;9000
+19;Rossa ile İlk Karşılaşma;1;24;1740;1763;Gemiler arasından güverteye kay. Jack aşağı bakıp geri sıçrar.;Track — Yükseklikten mi korkuyorsun? / Jack — Hayır. Yere çok değer veriyorum.;0;2000
+19;Rossa ile İlk Karşılaşma;25;48;1764;1787;Beyaz aracın altında iki ayak. Anahtar sesi, Rossa kayarak çıkar.;;2000;4000
+19;Rossa ile İlk Karşılaşma;49;66;1788;1805;Gözlük alna kalkar. Jack'e kes. Gözleri büyür, ağzı açılır, iki kalp belirip söner.;;4000;5500
+19;Rossa ile İlk Karşılaşma;67;84;1806;1823;Rossa yere bakıp elini uzatır.;Jack — Merhaba... Ben... Şey... / Rossa — Şu yerdeki anahtarı uzatır mısın?;5500;7000
+19;Rossa ile İlk Karşılaşma;85;102;1824;1841;Jack tornavida verir.;Jack — Buyur. / Rossa — O tornavida.;7000;8500
+19;Rossa ile İlk Karşılaşma;103;120;1842;1859;Çekiç uzatır.;Jack — Pardon. Bu? / Rossa — O da çekiç.;8500;10000
+19;Rossa ile İlk Karşılaşma;121;138;1860;1877;Track yüzünü, Mena gülüşünü gizler.;Track — Jack, sen biraz otur istersen.;10000;11500
+19;Rossa ile İlk Karşılaşma;139;156;1878;1895;Jack göğsünü gerer.;Jack — Ben Jack. Oldukça iyi bir dövüşçüyüm. / Rossa — Dövüşçü olduğun belli. Tamirci olmadığın da.;11500;13000
+19;Rossa ile İlk Karşılaşma;157;168;1896;1907;Jack başını kaşır. Rossa gülüp işe döner.;Jack — Normalde böyle değilim. / Track — Normalde de böyle.;13000;14000
+20;Pilotla Anlaşma;1;18;1908;1925;Track istasyonu gösterir.;;0;1500
+20;Pilotla Anlaşma;19;30;1926;1937;Rossa kilitli terminali işaret eder.;;1500;2500
+20;Pilotla Anlaşma;31;42;1938;1949;Uzakta Attack Helicopter.;Rossa — O helikopter havadayken kalkış izni alamayız.;2500;3500
+20;Pilotla Anlaşma;43;60;1950;1967;Jack yumruklarını tokuşturur. Rossa katılır.;Jack — Senin için o helikopteri halledebilirim. / Rossa — Dünya için halletsen daha iyi olur. / Jack — Evet. Dünya. Zaten onu kastetmiştim. / Mena — Elbette.;3500;5000
+21;Kalkışa Hazır;1;24;1968;1991;Helikopter sonrası yeşil terminal. Rossa kapıyı açar. Jack gururla Track'e döner.;Rossa — Fena değil, sarışın. / Jack — Adımı hatırlıyor musun? / Rossa — Jack. / Track — Hayır. Bu bir başarı değil.;0;2000
+21;Kalkışa Hazır;25;48;1992;2015;Jack yardımcı pilot koltuğuna oturur.;Rossa — Orası yardımcı pilotun yeri. / Jack — Yardımcı olabilirim. / Rossa — Uçuş tecrüben var mı? / Jack — Çok yükseğe zıplayabiliyorum.;2000;4000
+21;Kalkışa Hazır;49;72;2016;2039;Rossa arkayı gösterir. Jack başı önde kalkar.;Rossa — Arkaya geç. / Jack — Pencere kenarı benim olsun bari.;4000;6000
+21;Kalkışa Hazır;73;96;2040;2063;Motorlar çalışır. Dış planda araç bulutlara yükselir.;;6000;8000
+22;Dünyanın Ötesinde;1;30;2064;2093;Atmosfer geçilir, mavi siyaha döner.;;0;2500
+22;Dünyanın Ötesinde;31;54;2094;2117;Pencerede Jack ve gezegendeki kırmızı dalgalar.;Jack — Köyümden çıktığımda sadece oradaki insanlara yardım etmek istiyordum.;2500;4500
+22;Dünyanın Ötesinde;55;78;2118;2141;Mena yanına oturur, Jack başını eğer.;Mena — Şimdi çok daha fazla insan için buradayız. / Jack — Başka çocukların benim gibi boş bir eve dönmesini istemiyorum.;4500;6500
+22;Dünyanın Ötesinde;79;96;2142;2159;Kokpitten bakan Rossa hafifçe gülümser.;;6500;8000
+22;Dünyanın Ötesinde;97;120;2160;2183;Mena omzuna dokunur. Rossa öne döner.;Mena — O zaman elimizden geleni yapacağız. / Rossa — İstasyona yaklaşıyoruz. Hazırlanın.;8000;10000
+23;İstasyon Savunması;1;12;2184;2195;Laboratuvar ekranında yaklaşan araç.;Ekran — ENERJİ BİRİKİMİ — %91;0;1000
+23;İstasyon Savunması;13;24;2196;2207;Çift tık. Yüzü açık Varron araca bakar.;Varron — Demek gerçekten buraya kadar geldin, Track.;1000;2000
+23;İstasyon Savunması;25;36;2208;2219;Eldivene kes. Savunmayı etkinleştirir.;Varron — Bütün girişleri kapatın.;2000;3000
+23;İstasyon Savunması;37;48;2220;2231;Beyaz koridorlar kırmızıya döner. Kokpit alarmına bağla.;;3000;4000
+24;Bakım Hangarı;1;18;2232;2249;Kokpit kırmızı yanar.;;0;1500
+24;Bakım Hangarı;19;30;2250;2261;Rossa kumandaları çevirir.;;1500;2500
+24;Bakım Hangarı;31;42;2262;2273;Track haritayı gösterir.;Track — Ana hangarlar kilitlendi. Eski bakım girişini kullanabiliriz. / Rossa — Tutunun.;2500;3500
+24;Bakım Hangarı;43;66;2274;2297;Aracı istasyonun altına doğru izle.;;3500;5500
+24;Bakım Hangarı;67;84;2298;2315;Takımlar açılır, hafif sarsıntı. Kapının ardında beyaz hangar, yeşil tüpler, bilim insanları.;Jack — İşte bu yüzden bir pilota ihtiyacımız vardı. / Rossa — Bunu nihayet anlamana sevindim.;5500;7000
+25;Yüzde 98;1;18;2316;2333;Araştırma odasında ekip terminale yaklaşır.;Ekran — ENERJİ BİRİKİMİ — %98;0;1500
+25;Yüzde 98;19;36;2334;2351;Mena kapsül verilerini inceler.;Mena — Gerçekten başarılı olabilir mi? / Track — Teorik olarak evet. Ama sonucu bilmiyoruz.;1500;3000
+25;Yüzde 98;37;54;2352;2369;Jack ekrana yaklaşır.;Jack — Yüzde yüze ulaştığında ne olacak? / Track — Deney hazır olacak. Varron'un son onayı gerekecek.;3000;4500
+25;Yüzde 98;55;72;2370;2387;Geri aktarım görünür. Alarm ve kontrol odası kapısı.;Track — Enerji tüketilmeden geri aktarabiliriz.;4500;6000
+26;Söz;1;18;2388;2405;Büyük kapı önünde Rossa seslenir. Jack döner.;Rossa — Jack.;0;1500
+26;Söz;19;36;2406;2423;Ciddi bakış. Yanıttan önce durakla.;Rossa — İçeride dikkatli ol. / Jack — Benim için endişeleniyor musun? / Rossa — Evet. Senin için.;1500;3000
+26;Söz;37;54;2424;2441;Jack gözlerini açar, Track'e döner.;Jack — Track, bunu duydun mu? / Track — Duydum. / Jack — Mena? / Mena — Hepimiz duyduk Jack.;3000;4500
+26;Söz;55;72;2442;2459;Rossa gülümser. Jack başını sallar. Kapı açılır.;Rossa — Dünyaya sağ salim dön. Sonra konuşuruz. / Jack — Söz.;4500;6000
+27;Varron ile Yüzleşme;1;24;2460;2483;Kapılar ayrılır. Geniş planda enerji sistemi, Elena'nın kapsülü ve Varron.;;0;2000
+27;Varron ile Yüzleşme;25;48;2484;2507;Dört kahraman girer. Varron döner.;Varron — Track... Bütün uyarılarıma rağmen buraya kadar geldin. / Track — Bana öğrettiğiniz her şey ARTHER'i korumak içindi. Şimdi görevimi yapıyorum.;2000;4000
+27;Varron ile Yüzleşme;49;72;2508;2531;Track'e yaklaşır.;Varron — Artık burada bir görevin yok. / Track — Dünyayı korumak için sizin izninize ihtiyacım yok.;4000;6000
+27;Varron ile Yüzleşme;73;96;2532;2555;Mena yumrukları sıkılı öne çıkar. Varron gözünü kaçırır.;Mena — Buz Dağları'ndaki birlikler sizin emirlerinizi yerine getiriyordu. / Mena — Kız kardeşimi öldürdüler. / Varron — Yaşananlar planımın bir parçası değildi. / Mena — Ama sizin kararlarınızın sonucuydu.;6000;8000
+27;Varron ile Yüzleşme;97;126;2556;2585;Kapsüle yaklaş.;Varron — Bunun için aylarca çalıştım. Elena geri döndüğünde her şeyi düzelteceğim. / Track — Başarılı olacağından bile emin değilsiniz.;8000;10500
+27;Varron ile Yüzleşme;127;150;2586;2609;Jack öne çıkar. Varron ona bakar.;Jack — Ya Elena geri dönerse? / Jack — Korumak için yıllarını verdiği dünyanın ne hâle geldiğini ona nasıl açıklayacaksın?;10500;12500
+27;Varron ile Yüzleşme;151;168;2610;2627;Varron yakın plan. Kaşları çatılır, eli titrer.;Varron — Yeter!;12500;14000
+27;Varron ile Yüzleşme;169;192;2628;2651;Metal kapılar açılır. Ayaklardan gövdeye, silahlara, roketlere ve kollara yüksel.;;14000;16000
+27;Varron ile Yüzleşme;193;216;2652;2675;Platform kokpite çıkar. Kapak kapanır, gözler kızarır.;Varron — Bütün savunmalarımı geçmeyi başardınız. / Varron — Ama burada duracaksınız.;16000;18000
+28;Son Savaş;1;18;2676;2693;Robot adım atar. Kamera beş katlık boy farkını gösterecek kadar geriler.;;0;1500
+28;Son Savaş;19;36;2694;2711;Ekip bakışır.;Track — Birimizin onu oyalaması gerekiyor. Diğer üç kişi kontrol sistemlerine ulaşmalı.;1500;3000
+28;Son Savaş;37;48;2712;2723;Seçili kahraman öne, diğer üçü bakım kapısına gider.;;3000;4000
+28;Son Savaş;49;60;2724;2735;Savaş pozu, boss barı ve oyun kamerası. Kontrol açılır.;;4000;5000
+29;Yüzde 100;1;24;2736;2759;2,60 sn yenilgi bittikten sonra kokpit açılır. Varron iner, gözler söner.;;0;2000
+29;Yüzde 100;25;42;2760;2777;Üç arkadaş döner. Alarm.;Ekran — ENERJİ BİRİKİMİ — %100 / Ekran — DENEY BAŞLATILMAYA HAZIR;2000;3500
+29;Yüzde 100;43;60;2778;2795;Jack endişelenir.;Jack — Geç mi kaldık? / Track — Hayır. Deney henüz başlamadı.;3500;5000
+29;Yüzde 100;61;78;2796;2813;Track iptali dener. Kırmızı kilit.;Track — Güvenli iptal yalnızca Varron'un onayıyla mümkün.;5000;6500
+29;Yüzde 100;79;102;2814;2837;Varron fotoğrafı kaldırır.;Varron — Onu bir kez kaybettim. / Varron — Şimdi onu geri getirme ihtimalini de kaybetmek istemiyorum.;6500;8500
+29;Yüzde 100;103;120;2838;2855;Jack yaklaşır. Varron'un öfkesi diner.;Jack — Ben de ailemi kaybettim. / Jack — Ama başka çocukların ailelerini kaybetmesi benim ailemi geri getirmez.;8500;10000
+30;Elena'nın Hatırası;1;24;2856;2879;Track eski töreni açar. Kürsüde yalnız Elena.;;0;2000
+30;Elena'nın Hatırası;25;48;2880;2903;Elena yakın plan.;Elena — Gelecek nesillere yaşayabilecekleri bir dünya bırakıyoruz.;2000;4000
+30;Elena'nın Hatırası;49;72;2904;2927;Törenden ayrı pencere anısı. Genç Varron'un yüzü bu kez görünür.;Elena — Asıl işimiz şimdi başlıyor. Onu korumamız gerekiyor.;4000;6000
+30;Elena'nın Hatırası;73;96;2928;2951;Günümüz. Fotoğraf ve dönen halkalar.;Varron — Onun hayalini gerçekleştirmek için ARTHER'i kurmuştuk.;6000;8000
+30;Elena'nın Hatırası;97;120;2952;2975;Hasarlı dünyaya bakar.;Varron — Şimdi o hayali kendi ellerimle yok ediyorum.;8000;10000
+30;Elena'nın Hatırası;121;144;2976;2999;Panel yakın plan. El seçenekler arasında. Karar Varron'a ait.;Ekran — Kırmızı • YAŞAM YENİLEME DENEYİNİ BAŞLAT / Ekran — Mavi • DENEYİ İPTAL ET VE ENERJİYİ GERİ AKTAR;10000;12000
+31;Son Karar;1;18;3000;3017;Yakın planda gözlerini kapatır.;;0;1500
+31;Son Karar;19;36;3018;3035;Ele kes. Mavi düğme basılır.;;1500;3000
+31;Son Karar;37;54;3036;3053;Halkalar yavaşlar, kırmızı söner.;Ekran — DENEY İPTAL EDİLDİ;3000;4500
+31;Son Karar;55;72;3054;3071;Elini kapsül camına koyar.;Varron — Özür dilerim Elena.;4500;6000
+31;Son Karar;73;96;3072;3095;Geri çekil. Kahramanlar sessiz, müzik kesilir.;Varron — Senin korumak istediğin şeyi unutmuşum.;6000;8000
+32;Mena'nın Kararı;1;18;3096;3113;Varron Mena'ya döner.;Varron — Kız kardeşin için üzgünüm.;0;1500
+32;Mena'nın Kararı;19;36;3114;3131;Mena yumruğunu sıkar.;Mena — Bir özür onu geri getirmeyecek.;1500;3000
+32;Mena'nın Kararı;37;54;3132;3149;Elini yavaşça açar.;Mena — Buraya gelirken tek istediğim yaptıklarının karşılığını görmendi. / Varron — Biliyorum.;3000;4500
+32;Mena'nın Kararı;55;72;3150;3167;Telsiz çıkar. Varron başını eğer.;Mena — Yaptıklarının hesabını vereceksin. / Mena — Ama bu kararı öfkem değil, adalet belirleyecek.;4500;6000
+33;Dünyanın Yeniden Doğuşu;1;24;3168;3191;Varron kısıtlamaları kaldırır.;Varron — Enerji dağıtım protokolünü benden sonra en iyi sen biliyorsun. / Track — Birlikte geliştirmiştik. / Varron — Şimdi onu olması gerektiği gibi çalıştır.;0;2000
+33;Dünyanın Yeniden Doğuşu;25;42;3192;3209;Track ve Rossa dağıtımı başlatır.;;2000;3500
+33;Dünyanın Yeniden Doğuşu;43;60;3210;3227;İstasyon kırmızıdan maviye döner.;;3500;5000
+33;Dünyanın Yeniden Doğuşu;61;78;3228;3245;Değirmen yeniden döner.;;5000;6500
+33;Dünyanın Yeniden Doğuşu;79;90;3246;3257;Kanalizasyon sızıntısı durur.;;6500;7500
+33;Dünyanın Yeniden Doğuşu;91;102;3258;3269;Kristaller ışıldar.;;7500;8500
+33;Dünyanın Yeniden Doğuşu;103;114;3270;3281;Jeotermal tesis dengelenir.;;8500;9500
+33;Dünyanın Yeniden Doğuşu;115;126;3282;3293;Fırtına hafifler.;;9500;10500
+33;Dünyanın Yeniden Doğuşu;127;138;3294;3305;Filo hangarları açılır.;;10500;11500
+33;Dünyanın Yeniden Doğuşu;139;156;3306;3323;Uzaydan kırmızı dalgalar azalır. Yıkımlar henüz onarılmamıştır.;;11500;13000
+33;Dünyanın Yeniden Doğuşu;157;180;3324;3347;Dört kahramana dön.;;13000;15000
+34;Eve Dönüş;1;18;3348;3365;Güvenlik ve onarım ekipleri gelir.;;0;1500
+34;Eve Dönüş;19;36;3366;3383;Varron kartını teslim eder.;;1500;3000
+34;Eve Dönüş;37;48;3384;3395;Track ile son bakış.;;3000;4000
+34;Eve Dönüş;49;60;3396;3407;Güvenlik eşliğinde uzaklaşır.;;4000;5000
+34;Eve Dönüş;61;78;3408;3425;Dörtlü hangara yürür.;Rossa — Başardık, sarışın. / Jack — Bu sefer adımı unuttun galiba. / Rossa — Jack. / Jack — İşte şimdi gerçekten başardık.;5000;6500
+34;Eve Dönüş;79;96;3426;3443;Beyaz araç istasyondan ayrılır.;;6500;8000
+35;Birkaç Ay Sonra;1;24;3444;3467;Siyah açılış kartından kurul ve Track'e geç. Çoklu yönetici onayı gösterilir.;Ekran — BİRKAÇ AY SONRA;0;2000
+35;Birkaç Ay Sonra;25;42;3468;3485;Mena evlerin onarımında. Çocuk el sallar.;;2000;3500
+35;Birkaç Ay Sonra;43;60;3486;3503;Rossa yeni aracın kontrollerinde.;;3500;5000
+35;Birkaç Ay Sonra;61;78;3504;3521;Duruşma salonunda Varron.;;5000;6500
+35;Birkaç Ay Sonra;79;108;3522;3551;Açılıştaki köy hareketi. Onarılmış evler, çarklar, süsler.;;6500;9000
+36;Yarım Kalan Festival;1;24;3552;3575;Aynı tezgâh. Jack'in arkasında üç arkadaşı.;Satıcı — Her zamankinden mi, Jack?;0;2000
+36;Yarım Kalan Festival;25;42;3576;3593;Jack dört parmak kaldırır.;Jack — Bu kez dört kişilik. / Jack — Dünyayı kurtaranlara indirim yapmıyor musun?;2000;3500
+36;Yarım Kalan Festival;43;54;3594;3605;Aynı ifadesiz bakış.;Satıcı — Hayır.;3500;4500
+36;Yarım Kalan Festival;55;72;3606;3623;Jack kameraya döner.;Jack — Dünya kurtarmanın hiçbir avantajı yokmuş.;4500;6000
+36;Yarım Kalan Festival;73;90;3624;3641;Dördü masada.;Track — Burada enerji terminali olmadığına emin miyiz? / Mena — Bugün çalışmak yasak.;6000;7500
+36;Yarım Kalan Festival;91;108;3642;3659;Jack tabağı uzatır, Track cihazı çıkarır, Mena masaya indirir.;Jack — İstersen yemeklerin enerji değerlerini hesaplayabilirsin. / Track — Aslında hesaplayabilirim. / Mena — Hayır, Track.;7500;9000
+37;İlk Buluşma;1;24;3660;3683;Akşam ışıklarında çit başı. Jack ellerini arkasına alır.;Rossa — Bir şey mi söyleyeceksin? / Jack — Evet. Yani... Aslında...;0;2000
+37;İlk Buluşma;25;48;3684;3707;Rossa başını eğer. Jack güler.;Rossa — Yine yanlış aleti mi getirdin?;2000;4000
+37;İlk Buluşma;49;72;3708;3731;Derin nefes. İkinci cümleden önce kısa ara.;Jack — Yarın boş musun? Birlikte yemek yiyebiliriz. / Jack — Sadece ikimiz. Bir buluşma olarak.;4000;6000
+37;İlk Buluşma;73;90;3732;3749;Gülümseme, büyüyen gözler.;Rossa — Olur. / Jack — Gerçekten mi?;6000;7500
+37;İlk Buluşma;91;108;3750;3767;Rossa takılır.;Rossa — Fikrimi değiştirmemi mi istiyorsun? / Jack — Hayır! Kesinlikle hayır. / Rossa — Birkaç aydır bunun için bekliyorum zaten.;7500;9000
+37;İlk Buluşma;109;126;3768;3785;Rossa bandanayı düzeltir.;Jack — O zaman... Sevgili olabilir miyiz? / Rossa — Olabiliriz, sarışın.;9000;10500
+37;İlk Buluşma;127;144;3786;3803;Sağa kay. Track ve Mena gülmeye başlar.;Track — Bir uzay istasyonundaki bütün güvenlik sistemlerini geçti ama bunu söylemesi aylar sürdü. / Mena — Herkesin bir zayıf noktası vardır.;10500;12000
+38;Gelecek Henüz Yazılmadı;1;18;3804;3821;Jack evinde aile fotoğrafının önünde.;;0;1500
+38;Gelecek Henüz Yazılmadı;19;36;3822;3839;Yaklaş. Hemen yanında gülen dört arkadaşın fotoğrafı.;;1500;3000
+38;Gelecek Henüz Yazılmadı;37;54;3840;3857;Dışarıdan arkadaşlarını duyar. Kapıya dönüp gülümser.;;3000;4500
+38;Gelecek Henüz Yazılmadı;55;72;3858;3875;Arkadaşlarına koşar. Meydana yürürler.;;4500;6000
+38;Gelecek Henüz Yazılmadı;73;90;3876;3893;Açılışı tersine izle. Köy, dağlar, bulutlar.;;6000;7500
+38;Gelecek Henüz Yazılmadı;91;102;3894;3905;Dünya ve mavi ARTHER.;;7500;8500
+38;Gelecek Henüz Yazılmadı;103;108;3906;3911;Kararma. Ardından son kart ve jenerik.;Ekran — Geçmiş değiştirilemez. Gelecek ise henüz yazılmadı. / Ekran — THE ARTHER;8500;9000

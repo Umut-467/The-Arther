@@ -1,0 +1,3768 @@
+UMUT TAŞCI       /   OYUN TASARIMI                  V16   •   ANDROID
+
+
+
+
+THE ARTHER
+Bir hayat uğruna bütün bir dünya.
+
+CODEX İÇİN ÜRETİM VE TEST KILAVUZU
+
+
+
+
+10                      7                29                   38
+AŞAMA                   TEMA              ETAP                SİNEMATİK
+
+
+
+
+İlk görev    /       Yalnız 1. aşamayı tamamla ve onay bekle.
+THE ARTHER        /    V16                                  00    /   İŞ AKIŞI
+
+
+
+Codex için başlangıç talimatı
+  Şimdi yalnızca 1. aşamayı bitir. Kapsamı uygula, test et, hataları düzelt ve yeniden
+  test et. Kullanıcı açıkça onay verdikten sonra 2. aşamaya geç. Aynı kural 10.
+  aşamaya kadar her geçişte geçerli.
+
+
+Bu belge oyun üretim talimatıdır. Eski tasarım alternatiflerini uygulama. Oyun tek oyunculu ve
+çevrimdışı çalışır. Dil Türkçe. Android yatay ekranda 2D piksel görünüm kullan. Kullanıcının yeni
+kararını değişiklik kaydına işle.
+
+Başlamadan önce
+Projeyi ve mevcut değişiklikleri incele. Kullanıcı dosyalarını koru. İlk kurulumda AGENTS.md,
+ROADMAP.md, PROGRESS.md ve TESTLER.md oluştur veya güncelle. Geçerli aşamayı, son onayı,
+kullanılan sürümleri ve test komutlarını kaydet. Devam oturumunda önce bunları oku. Baştan
+üretme.
+
+Her aşamanın teslimi
+Çalışan proje, değişen dosyalar, çalıştırma yolu, test edilen cihaz veya emülatör, beklenen ve gerçek
+sonuç, ekran kanıtı, bilinen hatalar ve sürüm etiketi ver. Kullanıcının onayını beklerken sonraki
+aşamanın varlıklarını üretme. Yanıt gelmemesi onay sayılmaz.
+
+Çökme, ilerleme kilidi, kayıt kaybı, yanlış tüketim veya eksik zorunlu animasyon varsa düzelt ve aynı
+testi tekrarla. Çalıştırılamayan testi engeliyle kaydet. Başarılı gibi gösterme. Son kullanıcıya
+yayınlama veya mağazaya yükleme bu işin kapsamı dışındadır.
+
+Kaynak önceliği
+Sinematikler için V15, hareket ve kontrol için V14, ses için V13 ve V12, oyun ve düşmanlar için V10
+birlikte uygulanır. Sinematiklerde eski V14 satırları 200–203 iptal. Kesin milisaniyelerde tablolara uy.
+Denge rakamları ilk test hedefidir. Değişiklikleri gerekçesiyle öner, onaysız kalıcılaştırma.
+
+
+  Bu belge tasarım ve uygulama şartnamesidir. APK, üretilmiş sesler veya geçilmiş
+  testler içermez. Sayfa yer imleriyle ilgili bölüme git.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                 002
+THE ARTHER          /    V16                                           00    /    YOL HARİTASI
+
+
+
+On aşamada teslim
+ No      Teslim                                   Kapsam ve durma noktası
+
+ 1       Ortak sistemler                          Menüler, dört karakter, fizik, ekonomi, kayıt ve test odası.
+
+ 2       Yeşil Krallık                            3 etap • 51 normal düşman • sahne 01–07. Tam içerik ve tema
+                                                  testi.
+
+ 3       Kanalizasyon                             4 etap • 63 normal düşman • sahne 08–10. Tam içerik ve tema
+                                                  testi.
+
+ 4       Kristal Madeni                           4 etap • 75 normal düşman • sahne 11–12. Tam içerik ve tema
+                                                  testi.
+
+ 5       Volkanik Yanardağ                        4 etap • 78 normal düşman • sahne 13–15. Tam içerik ve tema
+                                                  testi.
+
+ 6       Buz Dağları                              4 etap • 82 normal düşman • sahne 16–18. Tam içerik ve tema
+                                                  testi.
+
+ 7       Gökyüzü Filosu                           5 etap • 95 normal düşman • sahne 19–23. Tam içerik ve tema
+                                                  testi.
+
+ 8       Yörünge İstasyonu                        5 etap • 95 normal düşman • sahne 24–38. Tam içerik ve tema
+                                                  testi.
+
+ 9       Tam oynanabilir demo                     Tek kayıtla başlangıçtan jeneriğe tam tur.
+
+ 10      Son testler ve APK                       Cihaz doğrulaması, son düzeltmeler ve imzalı APK.
+
+
+
+İlk geçişte düşman dağılımı
+Yeşil Krallık                         12     18             21                                                   51
+
+Kanalizasyon                          12     15           18            18                                       63
+
+Kristal Madeni                        14      16            21               24                                  75
+
+Volkanik Yanardağ                     14      17               22                25                              78
+
+Buz Dağları                           15       18               23                    26                         82
+
+Gökyüzü Filosu                        14      17               22                24              18              95
+
+Yörünge İstasyonu                     15       17              20                23             20               95
+
+
+Her parça bir etap. Sağda tema toplamı. 539 normal birim, 29 düşman varyantı, 7 robot boss ve 2
+canlı mini boss var. Çağrılan takviyeler bu toplama girmez. Sayıları tekrar 1,5 ile çarpma.
+
+
+     8. aşamada tüm temalar tek tek tamamlanır. 9. aşamada uçtan uca ilk tam demo
+     doğrulanır. 10. aşamada dağıtım paketi hazırlanır.
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •    2D PIXEL ART                                                              003
+THE ARTHER         /    V16                                            01    /   ÜRETİM ORTAMI
+
+
+
+Araçlar ve görev paylaşımı
+  Varsayılan ekip bir ana ajan. Aynı anda en fazla iki ajan kullan. İkinci ajan yalnız
+  bağımsız, somut bir işi kısaltacaksa ve araç izinleri uygunsa devreye girer.
+  Zincirleme ajan açma.
+
+
+Sorumlu                    Görev                                                  Sınır
+
+Ana ajan                   Kod, sahne, sanat entegrasyonu, test, hata             Tek yazma sahibi. Sürüm ve onay
+                           çözümü, teslim raporu.                                 kaydını korur.
+
+İsteğe bağlı test ajanı    Özellikle 9–10 sırasında tekrarlanabilir hata,         Salt okunur inceleme veya ayrı test
+                           kayıt ve cihaz raporlarını bağımsız incele.            dizini. Aynı sahneyi düzenleme.
+
+
+
+Araç seçim sırası
+Araç                                 Ne zaman kullanılır?
+
+Godot 4.x ve GDScript                Mevcut projeyle uyumlu kararlı sürümü sabitle. CharacterBody2D, Area2D,
+                                     AnimatableBody2D, TileMapLayer, AnimatedSprite2D ve AnimationPlayer.
+                                     Android dışa aktarma şablonu sürümünü eşleştir.
+
+Aseprite / Pixelorama                Yerel olarak kurulu olanı seç. Ortak parçalar, palet, ağız ve elle düzeltilen
+                                     darbe pozları. Kaynak ve dışa aktarılan atlası sakla.
+
+Godot Skeleton2D                     Fırlatma ve skeçler. Spine yalnız mevcut lisans ve uyumlu çalışma zamanı
+                                     varsa. Aynı iş için iki sistem kurma.
+
+ImageGen                             Gerekirse özgün konsept veya eksik arka plan. Önce tek örnekle oranı dene.
+                                     Her kare için tekrar çağırma.
+
+Sound / audiogen                     Eksik özgün efekt, uğultu ve müzik. İlk örneği dinle, dosya adını kaydet,
+                                     varyasyonu yerelde yap. Oyunda ağ çağrısı yok.
+
+Context7                             Yalnız sürüme özgü API belirsizse ilgili sayfayı iste. Godot komut satırı, Git ve
+                                     ADB ile yerel test öncelikli.
+
+
+Bağlantı kurulmuş olması her aracın gerekli olduğunu göstermez. Blender, video üretimi, dış sunucu,
+ek müzik sağlayıcısı ve tasarım eklentileri varsayılan iş akışında yok. Önbellekteki çıktıyı yeniden
+üretme. Kota için yüzde garantisi verme.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •     2D PIXEL ART                                                              004
+THE ARTHER        /    V16                                    AŞAMA 01      /   UYGULAMA
+
+
+
+Temel sistemleri kur
+01 Giriş ve kayıt
+Başlık, Jack, Yeni Oyun, kayıt varsa Devam, harita ve ayarlar. Yeni oyun mevcut kaydı silecekse açık
+onay iste. Android geri tuşu önce pencereyi kapatsın. Oyun arka plana taşındığında duraklat.
+
+02 Dünya ve karakterler
+Yedi temayı 29 düğümlü haritada tanımla. Etap kartı, dört kahraman, kostüm, beş yükseltme,
+başarımlar ve ayrı hile kaydı çalışsın. Gerçek kayıt Jack ile başlar. Test profilinde dördü de seçilebilir.
+
+03 Oynanabilir test odası
+Tek platform, yükseklik, hareketli panel, düşme alanı, kırılabilir kasa, bayrak, Bob, standart ve ağır
+test hedefleri. Dokunmatik hareket, havada ateş, özel yetenek, kombo, tutma ve atışı çalıştır. Hikâye
+teması üretme.
+
+04 Veriyi ayır
+res://actors, combat, ui, levels, audio, cinematics, data, tests. Kahraman, silah, düşman ve etap için
+sabit kimlikler kullan. Durum geçişleri, isabet ve görsel pozlar tek oyun saatine bağlı olsun. Denge
+değerleri veri dosyasından gelsin.
+
+05 Animasyon ve ses
+Bekleme, darbe, yakalama ve ortak mizah ilk prototipte çalışmalı. Skeçleri test hedefinde göster. Ses
+kanallarını, diyalog kartını, atlama ve efektleri test et. Her temanın gerçek düşmanlarını ve
+sahnelerini ilgili aşamasında tamamla.
+
+06 Kayıt bütünlüğü
+Profil sürümü, açık yollar, en son bayrak, seçili kahraman ve kostüm, envanter, yükseltmeler, kalıcı
+harcamalar, tekil ödül kimlikleri ve başarım sayaçlarını sakla. Geçici dosya, doğrulama ve atomik
+değiştirme ile kesintiden dön.
+
+07 Kabul denemesi
+Yeni kayıt → test odası → satın alma → bayrak → iksir → ölüm → tekrar oyna → uygulamayı kapat ve
+aç. Altın ve mühimmatı karşılaştır. Aynı anda hareket, zıplama ve saldırı dene. Hile profilinden ana
+kayda hiçbir değer sızmamalı.
+
+
+  Çalışan test odasını ve kanıtlarını teslim et. Burada dur. Kullanıcı 1. aşamayı
+  onaylamadan Yeşil Krallık üretimine başlama.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                    005
+THE ARTHER            /       V16                                   01   /     GÖRSEL REFERANS
+
+
+
+Ekran ve karakter taslağı
+
+   ≡           JACK                                                                           1 280          HİLE
+
+           ♥     +        |   TÜFEK     24
+
+
+
+
+                                                                                               ATEŞ
+
+
+
+         SOL          SAĞ                                                              VUR           ZIPLA
+
+
+
+
+Yerleşim şeması • Gönderilen Jack pozu, tahta tabela, platform, şeffaf kontrol ve can barı örnekleri esas alındı.
+Sohbet görsellerinin asıl dosyaları arşivde yok. Çizimler bu belge için hazırlandı. Başka oyunların sprite, logo,
+menü ve seslerini pakete taşıma.
+
+
+Jack’in silüeti
+Öne sivrilen altın sarısı saç, arkaya sarkan kırmızı alın bandı, geniş omuz, belirgin kaslar, yukarıda
+gard, beyaz sargılı el ve enerji eldiveni, kırmızı kuşak, bol ve yıpranmış lacivert pantolon, çıplak ayak.
+Buzda da üstü açık. İlk kontrolü gerçek ekran boyutunda gard ve yumrukla yap.
+
+Kostüm katmanları • renkler deneme önerisi
+ Kahraman                     Klasik görünüm                                 Ek görünüm
+
+ Jack                         Kırmızı bandana, lacivert pantolon             Koyu kuşak, bordo pantolon
+
+ Track                        Gözlük, enerji hücresi, mavi ceket             Bakır çerçeve, zeytin ceket
+
+ Mena                         Toplu kızıl saç, dağ zırhı ve balta            Koyu mor koruyucular
+
+ Rossa                        Pilot gözlüğü, jet ve uçuş ceketi              Fildişi ceket, turuncu jet
+
+
+Her kahramana bir kozmetik alternatif. Yaka ve el bağlantıları, isabet kutusu ve hasar korunur. Ara
+sahnede aynı kostüm katmanını çağır. Varron’un yüksek yakası, mekanik eli ve çift röle sesi açılışta
+kimliğini taşır.
+
+
+
+
+UMUT TAŞCI       /        ANDROID      •   2D PIXEL ART                                                       006
+THE ARTHER           /    V16                                            01     /   ARAYÜZ ŞEMALARI
+
+
+
+Harita, kartlar ve Bob
+
+  DÜNYA HARİTASI                /       01 YEŞİL KRALLIK
+
+
+
+
+    1–1                                      3–1                          5–1                          7–1
+
+                          2–1                              4–1                           6–1
+
+
+   ETAP KARTI               SÜRE        /     KUTU    /    SIR   /    KARAKTER                  OYNA
+
+
+Dünya görünümünde tema girişleri gösteriliyor. Yakın görünümde 29 etap ayrı düğüm. Gönderdiğin
+harita ve bölüm kartındaki gibi rota, kişisel istatistik ve oyna alanını aynı bakışta okunur tut.
+
+
+
+
+ JACK                               TRACK                            MENA                      ROSSA
+ SEÇİLİ                             SAHNE 09                         SAHNE 16                  SAHNE 20
+
+
+
+
+Kartta minyatür, kilit ve beş kategori. Seçilen kategorinin altında dört kademe ve satın almadan önce
+eski değer → yeni değer. Renkle birlikte simge veya metin kullan.
+
+
+
+
+  BOB        /       MALZEMELER
+
+
+                                             KALP                     İKSİR                BAZUKA
+
+                                             120 altın                400 altın            650 altın
+
+
+
+                                                                                                ÇIKIŞ →
+
+
+Bob uyuklar. Ortak iç mekân, her temada farklı cephe. Kapı vurgulanınca dokun. 100 ve 330 ms’de
+iki tık, 550 ms sonunda geçiş, 800 ms’de alışveriş. Sağ çıkış, üstte cüzdan. Alışveriş esnasında dünya
+durur.
+
+
+  İlk test fiyatları • Yıldız 60, bıçak 80, tabanca 160, tüfek 300, bazuka 650, kalp 120,
+  iksir 400 altın. Yetersiz bakiye, çift dokunma ve dolu yuva alışverişi değiştirmesin.
+
+
+
+
+UMUT TAŞCI       /       ANDROID    •       2D PIXEL ART                                                     007
+THE ARTHER         /    V16                                       01    /   RENK VE SİLÜET
+
+
+
+Yedi temanın görsel dili
+Özgün piksel eskizleri. Oynanabilir yüzeyleri en açık kenarla belirt. Uzak nesnelerde kontrastı azalt. Renk tek
+başına tehlike veya ödül işareti olmasın.
+
+
+                                                           01     Yeşil Krallık
+                                                           Değirmen, yeşil basamak ve kırmızı flama
+
+
+                                                                       #67CE94
+
+
+
+                                                           02     Kanalizasyon
+                                                           Metal ek yerleri ve sıvı seviyesinin üstündeki servis
+                                                           hattı
+
+                                                                       #54CEBD
+
+
+
+                                                           03     Kristal Madeni
+                                                           Mor kristal kümesi ve raylı iskele
+
+
+                                                                       #AC86FF
+
+
+
+                                                           04     Volkanik Yanardağ
+                                                           Lav kanalı, koyu bazalt ve yükselen kıvılcımlar
+
+
+                                                                       #FC7955
+
+
+
+                                                           05     Buz Dağları
+                                                           Karlı tepe, buz terası ve rüzgâr parçacıkları
+
+
+                                                                       #74D3F7
+
+
+
+                                                           06     Gökyüzü Filosu
+                                                           Bulut, pervane, havada yük platformu
+
+
+                                                                       #FFB85E
+
+
+
+                                                           07     Yörünge İstasyonu
+                                                           Yeşil kapsül, metal çerçeve ve aydınlık koridor
+
+
+                                                                       #B4C5FF
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                          008
+THE ARTHER            /    V16                                 01   /   DENGE DENEMESİ
+
+
+
+Ekonomi ve ilerleme
+Fiyatlar ve dağıtım ilk deneme içindir. Bir kahramanı tam yükseltmek 9.500 altın tutar. Dört
+kahraman için toplam 38.000. Hasar yükseltmeleri hız veya zıplama mesafesini değiştirmez.
+
+Örnek ilk tur • mağaza harcamaları öncesi
+539 düşman × 9                                                                               4851
+
+Kutular, vazolar ve gizli kasalar                                                            5850
+
+Tema ödülleri                                                                                1400
+
+
+Örnek toplam 12.101 altın. Düşman ödülü tek başına tam gelişimin yaklaşık %51’ini sağlar. 29 etabın
+ilk 28’inde keşif bütçesi 200, son etapta 250. Her ana boss ilk zaferde 200. Yardımcı birliklerin ödülü
+sıfır. Tekrar oynanan etabı normal ölümden ayır. Aynı denemede aynı kaynak yeniden ödeme
+yapamaz.
+
+Kişisel başarımlar • başlangıç eşikleri
+ Sayaç                                  Eşikler                 Doğrulama
+
+ Yenilen düşman                         25 / 150 / 500          Takviye ve çift ölüm hariç
+
+ Toplanan altın                         500 / 3.000 / 10.000    Harcamayla azalmaz
+
+ Kırılan kutu                           10 / 50 / 150           Kasa kimliğini bir kez say
+
+ Ana boss                               1/4/7                   Farklı tema zaferleri
+
+
+Başarımlar görev veya ilerleme şartı oluşturmaz. Çevrimdışı profil saklar. İlk testte tam keşif, düz rota
+ve sık ölüm koşularını ayrı ölç. Yeni açılan kahramanın temel gücüyle tüm zorunlu atlayışları ve ilk
+çatışmayı geç.
+
+Hasar kabul örneği
+Azami Jack ile 20 + 20 + 25 + 35 = 100 hasar. 100 canlı istasyon miniguncusu arkadan dört vuruş,
+önden %85 katsayıyla beş vuruş alır. İki tam şarj önden 127,5 hasar verir. Normal tüfekçi bir
+yumrukta kalmalı, roketçi tek güçlü yumrukta düşmeli. Kesirleri biriktir.
+
+
+   Ölümde para cezası yok. Kalp canın üçte birini yeniler. İksir aynı dövüşte diriltir. İkisi
+   ayrı yuvalarda en fazla birer adet taşınır.
+
+
+
+
+UMUT TAŞCI        /       ANDROID   •    2D PIXEL ART                                            009
+THE ARTHER        /    V16                                   01   /   SİSTEMLER
+
+
+
+Ortak oyun kuralları
+01 • Savaş ekranı
+Yatay Android, yüksek kaliteli özgün pixel art, çevrimdışı. Beş sabit yarı saydam tuş. Sol altta sol ve
+sağ. Sağ altta yumruk ve zıpla, ikisinin üstünde ayrı ateş tuşu. Basılınca belirginleşir. Silahsızken ateş
+soluk ve pasif. Yumruk her zaman yakın dövüş, asla ateş etmez. Hareketle birlikte zıplama ve saldırı
+çalışır.
+
+Sol üstte küçük ≡, karakter portresi ve tek parça can barı. Portre %51–100 normal, %21–50 yorgun,
+%1–20 zorlanmış. Alt sırada dokunulabilir kırmızı kalp, otomatik iksir ve yatay silah seçici. Seçici silah
+yoksa gizlenir. Silah varsa resmini ve kalan atışı gösterir. Dokunmak sıradaki kullanılabilir silaha
+geçer, ateş etmez. Tek silah varsa gösterge olarak kalır. Sağ üstte altın ve yanında küçük hile
+düğmesi.
+
+Silah yalnız ateş ederken görünür. Son gerçek atıştan bir saniye sonra silah katmanı kapanır, seçim
+ve mühimmat korunur. Yumruk atınca el hemen boşalır. Ateş sırasında yürüyüşte aynı bacak
+döngüsü kullanılır. Her silah için ayrı koşu çizilmez.
+
+≡ menüsü • Devam, Ayarlar, Tekrar oyna, Ana menü. Ayarlarda müzik, efekt ve konuşma sesleri ile
+fırlatma gücü. Dublaj yok, konuşma sesleri kısa retro heceler. Titreşim kapalı ve seçenek yok.
+Grafikler yüksek kalitede sabit. Hile paneli yalnız altın yanındaki düğmeden açılır. Önerilen kısa liste
++1.000 altın, tam can, ölümsüzlük, sınırsız mühimmat. İlk hilede ayrı kayıt kopyası, normal ilerleme
+korunur. Hileli kayıtta başarım yok.
+
+02 • Beş menzilli silah ve yiyecekler
+Sıra ve türler sabit. Başlangıç atış stokları ile elma yüzdeleri deneme önerisidir.
+
+1. Ninja yıldızı • 12 kullanım. Dönen yıldız silüeti.
+
+2. Fırlatma bıçağı • 10 kullanım. Tek düz bıçak, yakın dövüşte kullanılmaz.
+
+3. Tabanca • 20 kullanım. Tekli atış.
+
+4. Tüfek • 35 kullanım. Basılı tutarak seri atış.
+
+5. Bazuka • 4 kullanım. Patlama alanı, önerilen 650 altın.
+
+Haritadaki silahın üzerinden geçince otomatik al. Taşıma sınırı yok. Aynı türler mühimmatı birleştirir.
+İlk silah otomatik seçilir, sonraki alımlar seçimi bozmaz. Biten silah döngüden çıkar. Track’in kişisel
+tüfeği ayrı ve kalıcıdır. Yedekleri sınırsız, şarjör dolumu sürerken yumruk kullanılabilir.
+
+Elma • Küçük yeşil %5, kırmızı %8, altın sarısı %12 can. Geçerken anında iyileştirir, envantere
+girmez. Tam canda yerinde kalır. Tek kırmızı kalp farklıdır. 120 altın, en çok bir adet. Simgesine
+dokununca azami canın üçte biri geri gelir, tam canda harcanmaz.
+
+03 • Dirilme, ölüm ve kayıt
+Bir adet dirilme iksiri taşınır. Ölümcül darbede tüketimi hemen kaydet, ikonu kaldır. Karakter düştüğü
+anda şişeden çıkan piksel ışıkları yukarı kıvrılır, karakter ayağa kalkar ve bar 1,2 sn içinde dolarak
+tam cana ulaşır. Bu sırada hasar kapalıdır. Boşluğa düştüyse en yakın sağlam zeminde dirilir. Aynı
+savaşın düşmanları ve boss canı korunur. İstatistik ekranı açılmaz. Sonraki dükkândan tekrar
+alınabilir.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                  010
+THE ARTHER        /    V16                                   01    /   SİSTEMLER
+
+
+
+Ortak oyun kuralları
+İksir yoksa otomatik başlatma yok. Yenildin ekranı • Etap, süre, yenilen düşmanlar, toplanan altın, en
+uzun kombo, dönüş noktası. Tekrar oyna veya Ana menü. Para kesintisi ve etap gerilemesi yok.
+Tekrar oyna son etkin bayraktan, henüz bayrak yoksa etap girişinden başlar. Menüden Devam aynı
+kaydı okur. Başarısız boss denemesi yeniden başladığında boss sıfırlanır.
+
+Bayrağın yanından geçince flama yükselir, kısa kayıt sesi duyulur, kontrol kesilmez. Her etapta ve
+boss öncesinde güvenli bayrak. Son konum ile cüzdan, harcamalar, tek seferlik ödüller, tüketilen
+iksir, kalp ve mühimmat ayrı izlenir. Kayıt yükleme, harcanmış eşyayı veya toplanmış altını
+çoğaltmaz.
+
+04 • Harita, mağazalar ve parkurlar
+Ana menü • Kaydırılabilir dünya haritası, seçili kahramanın minyatürü, tamamlanan etapta yeşil
+işaret, güncel etapta altın çerçeve, kilitli yolda kilit, boss düğümünde robot. Etap kartında kişisel
+süre, düşmanlar, kutular, sırlar, karakter, kostüm, yükseltme ve Oyna. Tema bitiminde istatistikler ve
+haritaya dönüş, açılan yolun kısa animasyonu. Liderlik tablosu yok. Başarımlar kişisel. Haritada
+değirmen döner, bulutlar kayar, volkan tüter ve filo salınır.
+
+Bob'un 13 dükkânı • Yaklaşmak yalnızca kapıyı vurgular. Yakındayken doğrudan kapıya dokun.
+Kahraman iki kez tıklatır, kapı aralanır ve ortak iç mekân açılır. Çıkış sağda. Dışarı çıkarken tekrar
+giriş tetiklenmez. Bob masada uyuklar, duvarda saat ve takvim. Yalnız beş menzilli silah, kalp ve iksir
+satılır. Karakter değişimi ve yükseltmeler haritadadır.
+
+Yaklaşık %70 ilerleme ve dövüş, %30 hafif parkur. Düz yol çoğu yerde açık. Üst yolda altın, gizli kasa
+veya düşmanın arkasına geçiş. Kısa zorunlu çıkışlarda asansör üzerine basılınca 0,5 sn sonra çalışır.
+Diken 10, sıvı 12, elektrik 15, lav 20, boşluk 20 hasar ve güvenli zemine dönüş. Her zeminin kendi
+ayak sesi. Kutu kırılınca altınlar yay çizip bir kez seker, yerde döner, temasla toplanır. Bruss gibi bazı
+düşmanlar kutu kırabilir.
+
+1 • Yeşil Krallık — 1-2. Kütük ve değirmen balkonu. Tahta kasa, vazo ve kumaş sancak. Yalnız burada
+ahşap öğretici levhalar. İlerle, zıpla, saldır, art arda vur, basılı tut, kır, kayıt, mağaza.
+
+2 • Kanalizasyon — 2-2, 2-4. Servis asansörü, boru ve sıvı üstünde panel. Paslı kutu, fıçı, sarı flama
+ve metal ok.
+
+3 • Kristal Madeni — 3-3. Vagon, iskele ve maden asansörü. Maden sandığı, kristal deposu, mor
+flama ve ray levhası.
+
+4 • Yanardağ — 4-2, 4-4. Lav üstünde hareketli plaka. Demir kasa, varil, turuncu sancak ve sarı siyah
+ok.
+
+5 • Buz Dağları — 5-2, 5-4. Kısa kaygan yüzey ve teleferik. Donmuş sandık, erzak kasası, mavi
+bayrak ve karlı direk.
+
+6 • Gökyüzü Filosu — 6-2, 6-5. Elektrik ve boşluk üstünde taşıma paneli, kanat ve konteynerler.
+Kargo ve mühimmat kasaları, kırmızı flama, güverte okları.
+
+7 • Yörünge — 7-1, 7-3, 7-5. Cam balkon, otomatik lift ve servis katı. Beyaz teknolojik kasa, küçük
+enerji kabı, holografik bayrak ve ekranlarda yön okları. Yeşil uyku kapsülleri dekor olarak kalır.
+
+İlk temadan sonra yalnız yön işaretleri. Düşman zayıflığı açıklayan levha yok. Gerekli savaş alanı
+temizlenince ufak bir çıkış oku belirir.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                   011
+THE ARTHER         /    V16                                  01    /   SİSTEMLER
+
+
+
+Ortak oyun kuralları
+05 • İlk prototipte karakter komedisi
+Kahraman yerde 5 saniye hareketsiz ve eylemsiz kalınca ilk hareket tetiklenir. Tuş veya hasar anında
+keser. Menü zamanı sayılmaz. Üst üste aynı hareket seçilmez. Seçim kartında mevcut pozların kısa
+gösterimi, zafer ekranında kişisel kutlama oynar.
+
+Jack • Sargıyı sıkıştırır, bandana ucu burnunu gıdıklar. Kutlama yumruk havada.
+
+Track • Gözlüğünü iter, camında şarjör simgesi belirir. Kutlama gözlük parıltısı.
+
+Mena • Saçını düzeltir, omzundaki karı silkeler. Kutlama kısa gülümseme.
+
+Rossa • Gözlüğünü alnına iter, jetinden tek puf çıkar. Kutlama pilot selamı.
+
+06 • Ortak animasyon sistemi
+Jack tüm temalarda üstü çıplak, kırmızı kafa bantlı, beyaz el sargılı, kırmızı kuşaklı ve lacivert
+pantolonlu kalır. Buz Dağları’nda da mont yok. Alternatif görünüm bu kuralı korur.
+
+Jack boyu 1 birim. Normal kadro dört boyda. Boylar ayak ile baş arasında ölçülür. Şapka, pervane ve
+ekipman ölçüye girmez. Her sınıfın aynı tuvali, ayak çizgisi, omuz, el, yüz, yaka ve kalça bağlantı
+noktaları var. Gövde, kıyafet, kol, aksesuar ve ifade ayrı katmanlar. Flaş ve düşünce balonu ortak
+efekt. Omuz ve kol hareketi için gövdeye uygun poz yine gerekir. Kılıç, jet, kalkan ve tüfek komedi
+sırasında gizlenebilir. Savaş başlayınca ekipman aynı karede döner. Saldırı menzili ve hasar kutusu
+boyla otomatik büyümez.
+
+Küçük • 0,65× Jack • 3 tür
+Yarasa, Mekanik Köpek, Yörünge Dronu.
+
+Standart • 1× Jack • 19 tür
+Sopalı Arthur, Sapancı Başü, Tesisatçı, Gaz Bombacısı, Kazmalı Madenci, Şapkalı Haydut, Çark Atıcısı,
+Yumrukçu Haydut, Buz Tüfekçisi, Buz Kılıçlısı, Filo Tüfekçisi, Çift Tabancalı, Güverte Roketçisi, Jetli
+Yumrukçu, Filo Jetli Roketçisi, İstasyon Tüfekçisi, Jetli Roketçi, Jetli Tüfekçi, Yer Roketçisi.
+
+İri • 1,25× Jack • 2 tür
+Fenerli Ağır Siklet, Ametist Taşıyıcısı.
+
+Ağır • 1,5× Jack • 5 tür
+Kalkanlı Bruss, Buz Kalkanlı Ağır Siklet, Zırhlı Miniguncu, Kalkanlı Deparcı, İstasyon Miniguncusu.
+
+Ortak havuz • İlk prototipten itibaren
+Tüm insan tipleri, ağır olanlar ve beş özel seçim dahil, aynı havuzdan yararlanır. İnsan dışı üç tür
+ortak efekt, uyku, poz ve tepki alt kümesini kendi gövdeleriyle uygular. Kanat, rotor ve bacakları
+insan koluna çevirmeye çalışma.
+
+Devriye • Esneme, ayakta uyuklama, irkilerek uyanma, baş kaşıma, omuz silkme, yere bakıp taş
+sektirme, esneme hareketiyle bel düzeltme, sessiz ıslık, telefon ekranına bakma, ayak ucunda ritim
+tutma, dalgın dalgın yemek hayali kurma.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                    012
+THE ARTHER        /    V16                                    01   /   SİSTEMLER
+
+
+
+Ortak oyun kuralları
+İkili • Fotoğraf çekme ve poz verme, flaştan sonra ekrana bakıp gülme, çak bir beşlik hareketini
+ıskalama, aynı yöne selam verme, birbirinin hareketini taklit etme, omza dokunup diğer tarafa
+bakma. Kamera ortak bir el aksesuarı. Telefon ve kamera gövde pozunu paylaşır. Balonlar yatak,
+çorba, tatil, elma, altın, dondurma, pil, oyun kumandası ve Bob simgelerinden seçilir.
+
+Sataşma • Gel gel, dil çıkarma, arkasını dönüp pantolonuna iki pat vurma, komik kalça sallama,
+kolları çaprazlayıp gülme, kısa zafer dansı, kendini gösterip başparmakla övünme. Maskeli yüzlerde
+dil hareketi kısa çizgi film ifadesiyle gösterilir. Yumruk mesafesinde sataşma başlatma.
+
+Rastgele seçim • Düşmanın sakin beklemesi için 3–7 sn arası bağımsız süre çek. Oyuncu için 5 sn
+kuralı ayrıdır. Uygun olmayan rolleri ve son oynatılan hareketi çıkarıp kalanlardan ağırlıklı kura çek.
+İlk temada pantolona pat ve sallama uygun olduklarında diğer tekil hareketlerin dört katı, ikinci
+temada iki katı, sonrasında eşit ağırlık alır. Sataşma seçiminde oyuncu görünür ve henüz uzakta
+olmalı. İki kişilik skeçte rolü eşleştir, ortak başlat. Algılama veya hasarda her iki rolü de iptal et.
+Zorunlu seyir, kamera kilidi ve saldırı uyarısı atlama yok.
+
+Yalnız beş özel skeç
+N1 • Arthur sopasını baston sanıp yaslanır, sopa kayınca havayı kucaklar.
+
+N3 • Bruss kalkanına bakıp kahraman pozu verir, ters tuttuğunu fark edip çevirir.
+
+N6 • Fenerli adam kendi ışık lekesini yakalamaya çalışır. Başını eğince leke kaçar.
+
+N11 • Çark atıcısı çarkı parmağında döndürür, yalpalayınca iki eliyle yakalar.
+
+N19 • Filo miniguncusu dönen namludan gelen rüzgârla serinler. İstasyon varyantında bu skeç yok.
+
+Her biri yalnız bir ek kura seçeneği. Ortak hareketler korunur. Diğer düşmanlarda ayrı komedi klibi
+yok. Savaş, hasar ve yenilme bu kotaya girmez.
+
+06B • Yakala, yön seç, fırlat
+Jack, Track, Mena ve Rossa tek kontrol mantığı kullanır. Sadece yerdeki standart normal insan hedef.
+Jetli hedef ancak indikten sonra uygun. İri, ağır, küçük, boss ve mini boss hariç. Yerden ve önden
+yakın temas, aynı basamak ve kahramanın serbest eli gerekir. Ateş, özel hazırlık veya saldırı
+sırasında sayaç kapalı. Aynı anda tek hedef, önde en yakını.
+
+Yürüyüş tuşunu düşmana doğru tut. Daha önce yürünmüş süre sayılmaz. Hedefle temas yüzünden
+ilerleyemediğin anda 0,35 sn say. Temas kesilirse sıfırla. Yakalanınca el yaka noktasına bağlanır,
+silah gizlenir ve varsa düşmanın saldırı hazırlığı iptal edilir. İlk basış devam ettiği sürece fırlatma yok.
+Parmağı kaldır ve bir kez sağa veya sola dokun. Seçilen yöne tek atış, ters yönde kahraman döner.
+Yeni tuş yok. Kahraman darbe alırsa bırakır. Önerilen tutuş üst sınırı 2 sn, süre dolunca hedef ayakları
+üstüne serbest bırakılır.
+
+Animasyon • Kahraman için uzan, tut, gövdeyi çevir, bırak. Yakalanan için iki ters bacak ve iki kol
+pozu, 4 karelik döngü. Yaka noktası sabit, ayaklar boşta. Fırlatmada mevcut sendeleme ve düşüş
+pozları. Hedef duvarı geçmez. Ayarlar > Fırlatma gücü • Kısa 1×, orta 1,5× varsayılan, uzun 2× Jack
+boyu. Yalnız yatay menzil değişir. Yükseltme slotu harcamaz. İlk temada tek resimli tabela tutulmuş
+ok → bırak → yön dokunuşu sırasını gösterir.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                    013
+THE ARTHER        /    V16                                   01    /   SİSTEMLER
+
+
+
+Ortak oyun kuralları
+Fırlatılan hedef aktif elektrik, tehlikeli su, zehirli sıvı, lav veya dikenle temas ederse kalan canından
+bağımsız yenilir. Dekor suyu hariç. Hareket ve hasar alanını kapat, iki kare sönüş ve ortama göre
+kıvılcım veya sıçrama göster. Altın son güvenli kenarda, ödül ve başarım tek kez. Kuru zeminde öneri
+olarak tek normal yumruk kadar hasar ve kısa düşüş. Kahramanın parkur hasarı değişmez.
+
+06C • Darbe tepkisi
+Dört kahraman için ortak ritim, yüze uygun ifade. İlk poz gözler kısık ve dişler kenetli, ikinci poz omuz
+geride ve dizler kırık, üçüncü poz gard. Yaklaşık 0,18 sn. Jack’in kafa bandı hareketi bir kare geriden
+izler. Portre de kısa süre diş sıkar, ardından can yüzdesine uygun ifadeye döner. Ağır darbede mevcut
+düşüş pozu eklenir. Yeni darbe animasyonu korunma süresini uzatmaz. Sıfır canda iksir veya yenilme
+önceliklidir.
+
+Test • 3 sn yürüyüp hedefe yeni değmek otomatik tutuş başlatmamalı. Basılı yön fırlatma
+sayılmamalı. İki yönde, üç mesafede ve dört kahramanda dene. Bruss ile miniguncu tutulamamalı.
+Fotoğrafta hasar iki rolü de kesmeli. İlk prototipte ortak hareketler, mevcut düşmanların özel
+skeçleri, yakalama, çırpınma, fırlatma ve darbe ifadeleri eksiksiz bulunmalı.
+
+
+07 • Yükseltmeler ve kontrol listesi
+Her satır temel + dört kademe. Fiyat 150 / 300 / 550 / 900 altın. Önizleme eski ve yeni değeri
+gösterir. Beş kategori 9.500 altın, dört karakter ücretsiz kademeler öncesi 38.000.
+
+Jack • Can 100/115/130/150/175 · Yumruk 10/12/14/17/20 · Tekme 15/17/19/22/25 · Aparkat
+20/23/27/31/35 · Enerji 55/60/65/70/75
+
+Track • Can 85/100/115/135/155 · Tüfek 8/9/10/11/12 · Şarjör 10/12/15/18/20 · Yumruk 6/7/8/9/10 ·
+Zırh %0/3/6/9/12
+
+Mena • Can 110/125/145/165/190 · Normal 11/13/15/17/19 · Son vuruş 18/21/24/27/30 · Balta
+dönüşü 40/50/60/70/80 · Zırh %0/4/8/12/16
+
+Rossa • Can 90/105/120/140/165 · Yumruk 9/11/13/15/17 · İkinci vuruş 13/16/19/22/25 · Jet alevi
+15/20/25/29/35 · Zırh %0/3/6/9/12
+
+Prototip denemeleri • 4,9 sn ve 5 sn beklemeyi karşılaştır. Bir fotoğraf sahnesini yarıda kes. Ateşten
+1 sn sonra silahın kaybolduğunu doğrula. Yumruk sırasında mühimmat eksilmemeli. Mağaza önünden
+girilmeden geçilebilmeli. Kalp ve iksir sınırını dene. İksirle öl, aynı savaşta diril, tekrar öl, bayraktan
+dön. Altın değişmemeli ve iksir geri gelmemeli. Track’in silahı saklansa da 1,5 sn dolum sürmeli.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                   014
+THE ARTHER        /    V16                                   01   /   DÜŞMAN SİSTEMLERİ
+
+
+
+Savaş ve hedefleme
+Kontrol ve hasar
+Kontroller, menüler, kayıt ve ekonomi için ortak oyun kuralları geçerli. Sol, sağ, zıpla, yumruk ve ateş
+ayrı. Can barı altındaki seçici yalnız silah değiştirir.
+
+Jack • Dokun ve bırak kombo, 0,25 sn üstü basışta enerji hazırlığı, toplam 1,2 sn basıp bırakınca tam
+yumruk. Tam dolmadan bırakmak tek normal vuruş verir. Aynı basış iki saldırı üretmez. Enerji
+maliyeti ve bekleme yok, sonraki basış hemen yüklenir. Başlangıç kombo 10/10/15/20, azami
+20/20/25/35, beşinci vuruş yeniden 20. Tam enerji seviyeleri 55/60/65/70/75. Hasar yükseltmeleri
+hareketi değiştirmez.
+
+Track • Tüfekle dokun tek, tut sürekli yatay atış. Sınırsız yedek mermi, şarjör 10 → 12 → 15 → 18 →
+20. Son mermiden sonra 1,5 sn otomatik yenileme. Üst tuşta dolan ince şerit. Dolum göstergesi üstte
+sürer, eldeki silah son atıştan 1 sn sonra saklanır. Yürüyüş, zıplama ve yumruk mümkün. Silah
+değiştirmek süreyi sıfırlamaz, dolumu hızlandırmaz. Yumruk tuşunda ilk dokunuş sağ, ikinci sol,
+ardından gard. Tekme yok. Aynı gövde, iki kısa kol pozu. Mena ve Rossa yakın dövüşü korur. Mena
+yumruğu tutarak dönüş, Rossa havada zıplamayı tutarak kısa jet kullanır.
+
+Oyuncu ve düşman atışları
+Oyuncunun bütün ateşli silahları havada da yalnız sağa veya sola gider. Düşmanlar yatay, yukarı
+çapraz veya aşağı çapraz atabilir. Tüfekçiler ve dronlar hedefin katına göre yön seçer. Bosslar
+tepeden de vurabilir. Hedef hattı uyarı sonunda sabitlenir. Mermi oyuncuyu takip etmez. Ağır
+miniguncu yatay tarar. Kadraj dışından saldırı yok.
+
+Her hava karşılaşmasında iki yandan temel zıplamayla çıkış. Kat farkı en çok normal sıçramanın
+%70'i, yatay boşluk erişimin %65'i. Üst sahanlıkta sabit duran Track'in mermisi hedefin gövdesinden
+geçmeli. Jet, özel silah veya hareket yükseltmesi gerekmez.
+
+Ekran ve tempo
+Normal düşmanların adı ve can barı hiçbir yerde gösterilmez. Kart başlıkları yalnız üretim etiketidir.
+İsabet iki kare beyaz parlama ve geri tepme ile okunur. Oyuncunun kendi düz can barı kalır. Mini ve
+ana bosslarda tek kesintisiz bar ve yalnız büyük harfli İngilizce başlık görünür. Bossların tümü
+mekanik, iki mini boss canlı. İlk beş tema ve mini bosslar tek evreli. Filo ve finalde eşiğe gelince
+mevcut saldırı biter, yeni hareketler açılır. Kontrol kesilmez, ara video yok.
+
+Hareket kütüphanesi
+A • Omuz savurma. B • Menzilli kol. C • Kalkan duruşu. D • Ağır gövde. E • Kanat. F • Kılıç yayı. G •
+Nişan ve geri tepme. H • Jet. I • Dört ayak. J • Dron. Harfler ortak zamanlama ve pozları belirtir. Farklı
+gövde ve aletler ayrı katmanlarda çizilir.
+
+Normal bekleme 2–4, yürüyüş 4–6, temel saldırı 2 hazırlık + 1 temas + 2 dönüş karesi. Bekleme 8,
+hareket 12 kare/sn. Hazırlık 0,5–0,9 sn, toparlanma 0,7–1,2 sn. Ağır boss hareketinde 0,9–1,4 sn uyarı
+ve 1,4–2 sn açık. Kartta belirtilen istisnalar öncelikli. Özel yenilme yoksa iki kare sönüş. Tüfek flaşı,
+gaz, taş, buz, çember ve gölge ayrı efekt. Robot ayak ve el pistonları ortak hareket eğrilerini kullanır.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                  015
+THE ARTHER        /    V16                                   01   /   DÜŞMAN SİSTEMLERİ
+
+
+
+Savaş ve hedefleme
+Oynanış denetimi
+Ekranda düşman sayısı, uçan sayısı veya eşzamanlı saldırı sayısı için sabit üst sınır yok. Haritada
+etkinleşen gruplar birleşebilir. Kamera dışında saldırı başlatma, ateş etme veya yeni hasar alanı
+oluşturma. Nişan alırken kadrajdan çıkanın hazırlığını iptal et. Her seri atışın her mermisinde gövde
+ve çıkış noktasını tekrar kontrol et. Geri girince uyarıyı baştan oynat. Kadrajı terk eden mermiyi sil.
+Görünürken atılmış, hâlâ ekranda görünen mermi yoluna devam eder. Helikopterin ve Varron'un
+çağrı adetleri bir savaşın toplam takviye planıdır, ekran sınırı değildir.
+
+Zorluk • İlk sopalı yine üç vuruşta düşer. Sonraki karşılaşmalarda farklı kotlarda gruplar birleşir. 4-4
+köprüde iki yumrukçu, iki bıçaklı ve üç çarkçı bir araya gelebilir. 6-4 hangarda ağır birlik üst geçidi
+tararken jetli yumrukçu aşağı iner. 7-4 laboratuvarda kalkanlılar ve köpekler mesafeyi kapatırken
+havadan ve yerden roket gelir. İniş gölgeleri ve nişan çizgileri efektlerin üstünde kalır. İsabet sonrası
+0,65 sn koruma. Bayraktan doğulan alana saldırı yerleştirme.
+
+Normal temas hasarsız. Aynı harekette tek hedefe tekrar tekrar hasar yazma. Saldırının son üçte
+birinde yön kilitli. Bruss'un ön çarpışma alanı oyuncu ve diğer normal düşmanları algılar, kendisini
+dışlar, her depar için vurulanları bir kez sayar. Yeni hedef seçimi gerektirmez. Yardımcılar ödül ve
+başarıma sayılmaz, boss bitince kapanır. Bütün uçanlar en geç iki hareketten sonra 1,3 sn yumruk
+hizasına iner. Tehlikeler bütün kaçış yollarını aynı anda kapatamaz. Her boss öncesi kayıt bayrağı.
+Dört karakterin temel zıplaması ve yakın dövüşü yeterli olmalı.
+
+İlk tur toplamı
+29 normal etap varyantı • 539 normal birim • 2 mini boss • 7 ana boss. Ana boss hareket sayıları 2 /
+3 / 3 / 3 / 4 / 5 / 7. Yörüngede mekanik kurt yok. Aynı hareketi paylaşan zırhlı varyantlar ayrı kadro
+girdileridir.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                  016
+THE ARTHER           /    V16                                 AŞAMA 02       /       TEMA DOSYASI
+
+
+
+02           Yeşil Krallık
+  1-1   /   12                            1-2   /     18               1-3       /    21
+  Köy yolu                                Değirmen                     Avlu
+
+
+
+
+Sinematikler 01–07 / Mağaza 1-2. Kütük ve değirmen balkonu. Tahta kasa, vazo ve kumaş sancak.
+Yalnız burada ahşap öğretici levhalar. İlerle, zıpla, saldır, art arda vur, basılı tut, kır, kayıt, mağaza.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+  Kabul testi • İlk sopa hedefi başlangıçta üç basit vuruşta düşer. Bruss iki müttefike
+  birer kez çarpar. Tabela, tutuş ve tehlikeye atış tek ödül verir. 06’dan arenaya
+  geçerken ikinci giriş oynatma.
+
+
+Etap toplamları • 12 / 18 / 21 = 51
+
+Kütük → değirmen balkonu → sur. İlk sapancıya alçak kütükten ulaşılır.
+
+İlk sopalı tek başına. Değirmende sapancı yükseltide. Avlu girişinde Bruss ile iki sopalı aynı hatta.
+Oyuncu zıplayarak üçlüyü birbirine çarptırabilir.
+
+N1 · Sopalı Arthur
+26 adet • 10 / 9 / 7 • Grup A • 25 can • 1× • yerde yakalanır
+
+Kahverengi yelek, yamalı omuzluk, küçük deri şapka ve omuzda ahşap sopa.
+
+Ön ayağını sabitler, sopayı omuz gerisine çeker ve yatay savurur (6). Boşa vurduğunda öne eğilir.
+Geri çıkıp üçlü kombo yap.
+
+N2 · Sapancı Başü
+16 adet • 2 / 6 / 8 • Grup B • 20 can • 1× • yerde yakalanır
+
+Yosun yeşili kapüşon, kırmızı yüz bağı, Y biçimli ahşap sapan ve taş kesesi.
+
+Sapanı yana gerer, lastik bıraktığı anda tek taş düz gider (5). Taşı atla. Yenisine uzanırken yaklaş.
+Köşede geri kaçmaz.
+
+N3 · Kalkanlı Bruss
+9 adet • 0 / 3 / 6 • Grup C • 30 can • 1,5× • yakalanmaz
+
+Ahşap miğfer, yuvarlak meşe kalkanı, kalın botlar. Kalkanın üzerinden gözleri görünür.
+
+Diz kırar, kalkanı öne kilitler, iki Jack boyu düz koşar (8). Her hedefe bir kez vurur, kendi
+tarafındakilere de. Üzerinden atla. Durduğunda kalkanı 1 sn düşer. Ön blokta tahta kıymığı çıkar.
+
+
+
+
+UMUT TAŞCI       /       ANDROID   •   2D PIXEL ART                                                 017
+THE ARTHER        /    V16                                  AŞAMA 02      /   TEMA DOSYASI
+
+
+
+02           Yeşil Krallık
+ANA BOSS · WOODEN GUARDIAN
+Etap 1-3 • 2 hareket • 900 can • 2,6×
+
+Yosunlu meşe levhalar arasından demir pistonlar görünür. Göğüste eski krallık arması, dizlerde
+dişliler ve gözlerde kehribar ışık.
+
+1. Ayak darbesi. Tek diz kalkar, yerde toz çemberi büyür. Çember içindeki kısa sarsıntıyı atla (12).
+
+2. Çift el. İki yumruk aynı anda baş üstüne kalkar. Önüne inince yerde kısa bir dalga ilerler (15).
+Ellerden uzaklaş, dalgayı atla. 1,7 sn eller yerde kalır.
+
+Diz çöker, gözleri söner, kanal kapağı açılır.
+
+
+  Aşama 2 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+  önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                 018
+THE ARTHER           /    V16                                     AŞAMA 03   /   TEMA DOSYASI
+
+
+
+03           Kanalizasyon
+  2-1   /   12                     2-2    /   15        2-3   /   18             2-4   /   18
+  Izgaralar                        Fare tüneli          Savak                    Kazan dairesi
+
+
+
+
+Sinematikler 08–10 / Mağaza 2-2, 2-4. Servis asansörü, boru ve sıvı üstünde panel. Paslı kutu, fıçı,
+sarı flama ve metal ok.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+  Kabul testi • 09’da Elena törende tek. Track erişim iptalinden sonra açılır. Gazdan
+  servis katına çık. Balçık oyuncuya çarparsa birikinti bırakmaz. Fare sönüşünde çift
+  ödül yok.
+
+
+Etap toplamları • 12 / 15 / 18 / 18 = 63
+
+Boru → vana üstü → servis köprüsü. Gaz şeridinin üzerinden dolaş.
+
+Sarı borular gaz kullanan birimlere görsel bağ kurar. Gazcının ilk karşılaşması düz zeminde. Fare
+öncesi ve kazan dairesi girişinde bayrak.
+
+N4 · Tesisatçı
+34 adet • 10 / 9 / 8 / 7 • Grup A • 38 can • 1× • yerde yakalanır
+
+Petrol mavisi tulum, sarı kask, paslı boru anahtarı.
+
+Arthur'un omuz hareketini paylaşır. Anahtarın ağırlığıyla son pozda biraz daha aşağı eğilir (9).
+Savuruşu atla, doğrulmadan vur.
+
+N5 · Gaz Bombacısı
+19 adet • 2 / 5 / 6 / 6 • Grup B • 32 can • 1× • yerde yakalanır
+
+Yuvarlak filtreli maske, mor önlük, sırtta tek yeşil tüp ve hortuma bağlı kısa püskürtme tabancası.
+
+Tüpün ışığı alttan yukarı çıkar. Önüne dört Jack boyuna kadar dar bir zehirli gaz şeridi püskürtür (8).
+Yönü son anda değişmez. Yükseltiye çık veya arkasına geç. Bittiğinde bulut dağılır, zeminde kalmaz.
+
+N6 · Fenerli Ağır Siklet
+10 adet • 0 / 1 / 4 / 5 • Grup D • 44 can • 1,25× • yakalanmaz
+
+Göbekli, askılı koyu tulumlu iri adam. Alın feneri her adımda sallanır.
+
+Fenerin ışığı sabitlenir, dirseğini geriye alıp tek ağır yumruk atar (13). Geri çık. Yumruk boşta kalınca
+öne doğru sendelediği anda yaklaş.
+
+
+
+
+UMUT TAŞCI       /       ANDROID    •    2D PIXEL ART                                               019
+THE ARTHER         /    V16                                      AŞAMA 03   /   TEMA DOSYASI
+
+
+
+03           Kanalizasyon
+MİNİ BOSS · RAT KING
+Etap 2-2 • 2 hareket • 450 can • 1,8×
+
+Kırık kulaklı, kömür grisi iri fare. Gözleri sarı, ön patileri geniş.
+
+1. Pençe. Tek omuz kalkar, önde kısa bir yay çizer (10). Uzaklaş.
+
+2. Isırık. Kulakları yatar, çenesi açılıp kapanır (12). Burnunun üzerinden atla.
+
+Can sıfırda vuruş alanı kapanır, tek kısa parlamayla kaybolur.
+
+ANA BOSS · BOILER ROOM DISASTER
+Etap 2-4 • 3 hareket • 1350 can • 2,9×
+
+Paslı perçinler, sırtında gövdeden yüksek tek kazan tüpü, gaz maskesi biçimli metal yüz, yeşil
+gözlükler. Sol bilekte püskürtücü, sağ el boş ve eklemli.
+
+1. Yumruk. Boş eli kapanır, piston ileri uzar (14). Geri çekil.
+
+2. Zehirli gaz. Gözlükler ve tüp sırayla parlar. Sol bilekten arenanın bir yarısına 1,6 sn gaz yayılır (12).
+Ortadaki servis basamağına çık. Gaz sürerken başka saldırı yok.
+
+3. Balçık. Boş avucunda yeşil küre şişer, kavisle işarete atar (11). Oyuncuya çarparsa 0,1 sn içinde
+yok olur, birikinti oluşmaz. Yere inerse 1,8 sn kalır. Temasta tek hasar verip hemen silinir.
+
+İbre düşer, yeşil gözlükler söner, ağır tüp arkaya yaslanır.
+
+
+   Aşama 3 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+   önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                   020
+THE ARTHER           /    V16                                     AŞAMA 04   /   TEMA DOSYASI
+
+
+
+04           Kristal Madeni
+  3-1   /   14                     3-2    /   16        3-3   /   21             3-4   /   24
+  Raylar                           Yeraltı gölü         Asansör                  Kırıcı odası
+
+
+
+
+Sinematikler 11–12 / Mağaza 3-3. Vagon, iskele ve maden asansörü. Maden sandığı, kristal deposu,
+mor flama ve ray levhası.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+  Kabul testi • Yarasaya jetsiz eriş. Vagon ve asansörde tavana sıkışma yok. %38
+  ekranı sonrasında asansör yalnız Stonebreaker yenildiğinde geçiş verir.
+
+
+Etap toplamları • 14 / 16 / 21 / 24 = 75
+
+Vagon → sabit iskele → asansör durağı. Yarasanın uçuş hattına sabit yol da var.
+
+Mor kristal kalıntıları hem ağır işçinin yükünde hem robotun zırhında görülür. Yarasa ilk doğal uçan
+düşman.
+
+N7 · Kazmalı Madenci
+38 adet • 11 / 10 / 9 / 8 • Grup A • 34 can • 1× • yerde yakalanır
+
+İsli yüz, bakır baret, kalın bot, iki elle kavranan kazma.
+
+Omuz kaldırma pozunu kullanır, kazmayı dik indirir (12). İşaretli ucun gerisine geç. Kazmayı raydan
+çıkarırken vur.
+
+N8 · Yarasa
+24 adet • 3 / 6 / 7 / 8 • Grup E • 26 can • 0,65× • yakalanmaz
+
+Mor kanat, açık kulak uçları ve koyu gövde. Tavandaki silüeti aydınlık kayadan ayrılır.
+
+İki kare kanat döngüsü durur, kanatlar katlanır. Son gördüğü konuma çapraz dalar (9). Yanına geç.
+Düzelirken 1,4 sn yumruk hizasında kalır.
+
+N9 · Ametist Taşıyıcısı
+13 adet • 0 / 0 / 5 / 8 • Grup D • 42 can • 1,25× • yakalanmaz
+
+Geniş gövdeli adam, mor tozlu önlük, omuzda kristal çuvalı ve beyaz sargılı eller.
+
+Bir ametisti iki eliyle başına kaldırır ve orta mesafeye kavisle atar (14). İniş gölgesinden içeri doğru
+koş. Yakınında ayrı yumruk saldırısı yok.
+
+
+
+
+UMUT TAŞCI       /       ANDROID    •    2D PIXEL ART                                               021
+THE ARTHER        /    V16                                    AŞAMA 04      /     TEMA DOSYASI
+
+
+
+04           Kristal Madeni
+ANA BOSS · STONEBREAKER
+Etap 3-4 • 3 hareket • 1900 can • 2,9×
+
+Granit plakalı maden robotu. Eklem boşluklarında pirinç dişli, göğüste mor döner motor, ellerde kırıcı
+pistonları.
+
+1. Ezme. Ayağın altında mor çatlaklar iki yana yayılır, kısa alan darbesi gelir (16). Temasta havada ol.
+
+2. El darbesi. Tek piston kilitlenir ve açık el önünü iter (15). Menzilden çık.
+
+3. Dev kaya. İki el zeminden kayayı kaldırır ve büyük gölgeye yollar (19). Altından koşup kaya
+düşerken bacaklara vur. Darbede parçalar yalnız görseldir.
+
+Motor yavaşlar, robot taş yığını gibi çöker.
+
+
+  Aşama 4 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+  önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                 022
+THE ARTHER            /    V16                                     AŞAMA 05   /   TEMA DOSYASI
+
+
+
+05           Volkanik Yanardağ
+  4-1   /    14                     4-2    /   17        4-3   /   22             4-4   /   25
+  Kül yolu                          Bacalar              Lav köprüsü              Krater
+
+
+
+
+Sinematikler 13–15 / Mağaza 4-2, 4-4. Lav üstünde hareketli plaka. Demir kasa, varil, turuncu
+sancak ve sarı siyah ok.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+  Kabul testi • N12 silahsız iki yumruk. İlk kaçışta yön kilidini doğrula. Ateş
+  yağmurunda her dalgada kaçış alanı var. Varron ekranda açık yüzle görülür.
+
+
+Etap toplamları • 14 / 17 / 22 / 25 = 78
+
+Bazalt → yan balkon → döküm köprüsü. Çarkın altından geçip arka yola çık.
+
+Üç haydudu yalnız renkten ayırma. Şapka, dairesel silah ve çıplak yumruklar farklı silüetler oluşturur.
+
+N10 · Şapkalı Haydut
+38 adet • 11 / 10 / 9 / 8 • Grup A • 34 can • 1× • yerde yakalanır
+
+Geniş turuncu şapka, is siyahı yelek, küçük bıçak.
+
+Şapkasını eğip bir adım atar ve tek kısa kesiş yapar (12). Öne adımı görünce geri kaç, kolu aşağı
+inince karşılık ver.
+
+N11 · Çark Atıcısı
+23 adet • 3 / 6 / 7 / 7 • Grup B • 32 can • 1× • yerde yakalanır
+
+Kiremit rengi başlık, açık sarı omuz bağı, belde ortası delik yuvarlak çakram.
+
+Bileğini kaldırınca çember parlar. Tek dönen disk düz uçar (13). Üstünden atla. Geri dönmez. Disk
+dönüşü iki karelik ayrı efekt.
+
+N12 · Yumrukçu Haydut
+17 adet • 0 / 1 / 6 / 10 • Grup D • 50 can • 1× • yerde yakalanır
+
+Kolsuz koyu kırmızı yelek, turuncu alın bağı, çıplak yumruklar. Çenesi gardının arkasında.
+
+Öndeki yumruğu kısa bir yoklama için çıkarır. Oyuncu hâlâ yakındaysa 0,45 sn sonra arkadaki omzu
+çevirip kroşe atar (9 + 13). İlk kaçırdığı anda yön değiştiremez. Kroşeyi boşa çıkarınca 0,9 sn açık.
+Bıçaklıdan farklı olarak yerinde dövüşür.
+
+
+
+
+UMUT TAŞCI        /       ANDROID   •     2D PIXEL ART                                              023
+THE ARTHER        /    V16                                   AŞAMA 05      /   TEMA DOSYASI
+
+
+
+05           Volkanik Yanardağ
+ANA BOSS · VOLCANO GUARDIAN
+Etap 4-4 • 3 hareket • 2450 can • 3×
+
+Bazalt zırhlı robot. Diz pistonlarında turuncu halkalar, omuzlarda fırın bacaları, göğüste akkor ızgara.
+
+1. Ayak darbesi. Bot yükselir, inişte çevresindeki taşlar hafifçe havalanır (17). Yalnız ilk yer darbesi
+hasarlı.
+
+2. El savurma. Omuz kilidi geri döner, kol önde geniş bir yay çizer (16). Kolun erişiminden çık.
+
+3. Ateş yağmuru. Bacalar açılır, iki kısa dalgada kızgın taşlar yağar (20 toplam). Beyaz kenarlı
+gölgelerden çık. Her dalgada açık şerit bırak, yağmur sırasında kol saldırısı yok.
+
+Izgara kül grisine döner, bacalardan son bir duman çıkar.
+
+
+  Aşama 5 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+  önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                   024
+THE ARTHER           /    V16                                     AŞAMA 06    /   TEMA DOSYASI
+
+
+
+06           Buz Dağları
+  5-1   /   15                     5-2    /   18        5-3   /   23               5-4     /   26
+  Kar geçidi                       Donmuş göl           Ayı ini                    Zirve
+
+
+
+
+Sinematikler 16–18 / Mağaza 5-2, 5-4. Kısa kaygan yüzey ve teleferik. Donmuş sandık, erzak kasası,
+mavi bayrak ve karlı direk.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+   Kabul testi • 16 Mena kilidini açar. Ayı uzaklaşır. Buz kayması ayı alanına taşmaz. İki
+   sıra sarkıtın güvenli geçişini dört karakterle dene.
+
+
+Etap toplamları • 15 / 18 / 23 / 26 = 82
+
+Kar seti → buz terası → kule. Ağır kalkanlının arkasındaki iniş kuru zeminde.
+
+Tüfekli kadının düz ışını, kılıçlının yayı ve ağır birliğin geniş kalkanı ayrı şekillerle okunur. Ayı
+arenasında kaygan zemin yok.
+
+N13 · Buz Tüfekçisi
+27 adet • 4 / 7 / 8 / 8 • Grup G • 38 can • 1× • yerde yakalanır
+
+Beyaz kapüşonlu kadın, örgü saç, mavi yüz siperi, uzun buz tüfeği.
+
+Dizini kırar, namluda ince mavi çizgi büyür. Tek kısa yatay mavi ışın yollar (14). Çizgiyi görünce zıpla.
+Donma veya hız kaybı yok.
+
+N14 · Buz Kılıçlısı
+39 adet • 11 / 10 / 9 / 9 • Grup F • 44 can • 1× • yerde yakalanır
+
+Lacivert montlu adam, kürklü yaka, buz mavisi ışın kılıcı.
+
+Kılıcı aşağıdan yukarı tek yayla kaldırır. Bilek ışığı sönmezse ters yönde ikinci kesiş gelir (18 toplam).
+Işık söndüğünde gir.
+
+N15 · Buz Kalkanlı Ağır Siklet
+16 adet • 0 / 1 / 6 / 9 • Grup C • 72 can • 1,5× • yakalanmaz
+
+İri adam, yüzü açık miğfer, altıgen buz kalkanı ve diğer elinde kalın buz sarkıtı.
+
+Önden 1,2 sn savunur. Kalkanı indirip sarkıtı yukarıdan vurur (18). Geri çıkıp sarkıtı kaldırırken saldır.
+Depar yapmaz.
+
+
+
+
+UMUT TAŞCI       /       ANDROID   •     2D PIXEL ART                                                   025
+THE ARTHER         /    V16                                     AŞAMA 06         /   TEMA DOSYASI
+
+
+
+06           Buz Dağları
+MİNİ BOSS · POLAR BEAR
+Etap 5-3 • 3 hareket • 1100 can • 2,05×
+
+Krem kürklü gerçek kutup ayısı. Omuzlar karla kaplı, koyu burun ve iri ön patiler.
+
+1. Pençe. Omuz kalkar, geniş yay gelir (15). Geri çık.
+
+2. Isırık. Baş alçalır, kısa çene hareketi (17). Mesafeyi aç.
+
+3. Depar. Karı eşeler, düz hatta koşar (19). Üzerinden atla, kayarak durduğunda yaklaş.
+
+Kısa kar bulutunda kadrajdan ayrılır.
+
+ANA BOSS · SNOW GLOBE
+Etap 5-4 • 4 hareket • 3000 can • 3×
+
+Gövdesi saydam kar küresi biçimli robot. İçinde kar döner, altında beyaz çelik pistonlar, bir elinde dev
+buz sarkıtı, diğerinde geniş mekanik avuç.
+
+1. Yer darbesi. Boş el yere iner. Çizgili iki zeminden buz sivrileri çıkar (18). Aradaki güvenli şeride
+geç.
+
+2. Sarkıt. Tutulu eli dik kaldırır ve öne indirir (20). İşaretin arkasına çık.
+
+3. Savurma. Boş kol yatay geri döner ve geniş yay çizer (17). Uzaklaş.
+
+4. Buz yağmuru. Kürenin içindeki kar yukarı akar, tavandan iki sıra sarkıt düşer (21 toplam). İlk
+sıranın boşluğuna gir, sonra açılan yere geç.
+
+İçerideki kar çöker, küre kararır, dizler kilitlenir.
+
+
+   Aşama 6 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+   önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                   026
+THE ARTHER           /    V16                                    AŞAMA 07    /   TEMA DOSYASI
+
+
+
+07           Gökyüzü Filosu
+  6-1   /   14              6-2    /    17        6-3   /   22    6-4   /   24        6-5    /   18
+  Kargo                     Kanat                 Hangar          Üst güverte         Pist
+
+
+
+
+Sinematikler 19–23 / Mağaza 6-2, 6-5. Elektrik ve boşluk üstünde taşıma paneli, kanat ve
+konteynerler. Kargo ve mühimmat kasaları, kırmızı flama, güverte okları.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+   Kabul testi • 20 sonunda Rossa açılır. 6-3 miniguncunun arkasına platformdan geç.
+   Helikopter iki eylemden sonra ulaşılabilir. 23 tam 48 kare.
+
+
+Etap toplamları • 14 / 17 / 22 / 24 / 18 = 95
+
+Kasa → kanat → bakım köprüsü. 6-3 ilk miniguncu tek, 6-4 üst yol korunuyor. Helikopter iki üst
+sahanlıkla aynı hizaya gelir.
+
+Dron yalnız helikopterin çağrısıyla gelir. Pist iki yanda basamaklı, ortası düz. Her basamak temel
+zıplamanın en fazla %70'i. İki üst platformdan helikopterin alt gövdesine bir zıplamayla ulaşılır.
+
+N16 · Filo Tüfekçisi
+40 adet • 11 / 9 / 8 / 6 / 6 • Grup G • 40 can • 1× • yerde yakalanır
+
+Lacivert üniforma, sarı kulaklık, açık vizör ve kısa tüfek.
+
+Diz kırıp üç sarı piksel mermi yollar (19 toplam). İlk flaşta atla. Son atıştan sonra silah aşağı iner.
+
+N17 · Çift Tabancalı
+21 adet • 3 / 5 / 5 / 5 / 3 • Grup G • 55 can • 1× • yerde yakalanır
+
+Kısa deri uçuş ceketi, mor aynalı gözlük, iki gümüş tabanca.
+
+Önce bir kolunu kaldırır, ardından çapraz adımla diğerini uzatır (12 + 12). İkinci atıştan önce yaklaş
+veya kat değiştir.
+
+N18 · Güverte Roketçisi
+14 adet • 0 / 3 / 4 / 4 / 3 • Grup G • 32 can • 1× • yerde yakalanır
+
+Sarı çizgili omuz tüpü, kalın botlar. Jet yok.
+
+Diz çöker, kısa beyaz izli düz roket atar (26). Üstünden atla. Gövdeyi doğrulturken 1,3 sn açık.
+
+
+
+
+UMUT TAŞCI       /       ANDROID    •   2D PIXEL ART                                                  027
+THE ARTHER        /    V16                                    AŞAMA 07      /   TEMA DOSYASI
+
+
+
+07           Gökyüzü Filosu
+N19 · Zırhlı Miniguncu
+6 adet • 0 / 0 / 1 / 3 / 2 • Grup D • 100 can • 1,5× • yakalanmaz
+
+Grafit göğüslük, arkada turuncu soğutma ızgarası. Yavaş yürür, depar yok. Önden hasarın %85’ini
+alır, arkadan tamamını. Kesirleri biriktir. 1 sn hazırlık, 1,4 sn yatay tarama (36 toplam), 1,8 sn
+soğuma. Hazırlık başında yön kilitli, soğuma bitmeden dönemez. Gövdesinin içinden yürünmez. İki
+basamakla arkasındaki sahanlığa geçip aşağı in. İlk karşılaşmada yolu öğren, sonrakilerde üst
+korumayı aş.
+
+N20 · Jetli Yumrukçu
+12 adet • 0 / 0 / 4 / 5 / 3 • Grup H • 64 can • 1× • yerde yakalanır
+
+Turuncu gözlük, ikiz motor ve boş eller. Silah taşımaz.
+
+Kısa yükselir, yumruğunu geriye alıp çapraz dalar (23). Yön kilitlenince altından geç. İnişte 1,3 sn tek
+diz üzerinde kalır.
+
+N25F · Filo Jetli Roketçisi
+2 adet • 0 / 0 / 0 / 1 / 1 • Grup H • 36 can • 1× • yerde yakalanır
+
+Jetli roketçinin filo renkli varyantı. Yüksekte sabitlenir, aşağıdaki Jack'e çapraz roket atar (27).
+Zemindeki uyarıdan çık. Her atıştan sonra erişilebilir platforma iner.
+
+ANA BOSS · ATTACK HELICOPTER
+Etap 6-5 • 5 hareket • 3700 can • 5× genişlik
+
+Pilotsuz taarruz helikopteri. Koyu petrol mavisi zırh, cam yerine kırmızı optik bant, sarı motor
+kapakları, bağımsız dönen ana ve kuyruk rotorları. Yalnız kısa sağ sol kayışlar, temas hasarı yok.
+
+1. Minigun. Namlu döner, yatay çizgi çıkınca tek katı tarar (18 toplam). Kat değiştir.
+
+2. Roket. Yan kapak açılır, helikopter oyuncunun platformuna çapraz roket atar (21). Diğer tarafa
+atla.
+
+3. Dron çağrısı. Alt kapaktan tek İnfaz Dronu çıkar. Alt kapak 1,8 sn yakın vuruşa açıktır.
+
+4. Gök lazeri. Zeminde işaret belirir, 1,2 sn sonra tepeden dikey ışın iner (22). Yana geç.
+
+5. Takviye. Güverte kapısı yanar, tek Filo Tüfekçisi girer. Çağrı doğrudan hasar vermez.
+
+%100–50 ilk üç hareket. %50 altında yan kapaklar açılır, son ikisi eklenir. Planlanan takviye iki dron
+ve iki asker. Her iki harekette 2,3 sn alt güverteye kadar alçalır. Yenilince iniş takımları açılır, rotor
+durur.
+
+
+  Aşama 7 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+  önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                       028
+THE ARTHER           /    V16                                   AŞAMA 08      /   TEMA DOSYASI
+
+
+
+08           Yörünge İstasyonu
+  7-1   /   15              7-2    /   17        7-3   /   20      7-4   /   23       7-5   /   20
+  Hava kilidi               Beyaz halka          Laboratuvar       Savunma hattı      Deney salonu
+
+
+
+
+Sinematikler 24–38 / Mağaza 7-1, 7-3, 7-5. Cam balkon, otomatik lift ve servis katı. Beyaz teknolojik
+kasa, küçük enerji kabı, holografik bayrak ve ekranlarda yön okları. Yeşil uyku kapsülleri dekor
+olarak kalır.
+
+Etap sırasıyla ilerle. Zemini, üst rotayı, bayrağı, dükkânı ve arka planı kur. Ardından aşağıdaki
+kadroyu, tam saldırı ve mizah animasyonlarını, sesleri, ara sahneleri, bossu ve sonuç ekranını
+tamamla. Etapları ayrı girişle çalıştır.
+
+
+  Kabul testi • 7-1 ağır düşman içermez. Kapsüller etkileşimsiz. Varron yedi saldırı ve
+  üç evre. Dört seçimin her birinde tek aktif kahraman. %100’de deney kendiliğinden
+  başlamaz. Jenerikten menüye dön.
+
+
+Etap toplamları • 15 / 17 / 20 / 23 / 20 = 95
+
+Görsel referans yalnız laboratuvar atmosferi. Beyaz modüler duvar, camlı gözlem katı, yeşil kapsül ve
+derinde servis koridorları. Alt hat → bakım iskelesi → üst galeri. 7-1 tüfek ve yer roketi, 7-2 köpek ve
+dron, 7-3 kalkan ve uçan tüfek, 7-4 uçan roket ve ağır birlik, 7-5 karma savunma.
+
+Birliklerde özgün fildişi zırh, siyah eklemler, asimetrik omuz işaretleri ve tek parça üçgen vizör. Beyaz
+seramik paneller, siyah derzler ve ince mavi ışıklar. İki yanda yeşil sıvı dolu cam tüplerde uyuyan
+birlikler. Tüpler arka plan süsü. Çarpışma, kırılma, ödül veya uyanma yok. Tek ortak kabarcık
+döngüsü. Son bayrak sonrası yardımcılar yalnız Varron çağırırsa gelir.
+
+N21 · İstasyon Tüfekçisi
+33 adet • 11 / 7 / 5 / 5 / 5 • Grup G • 50 can • 1× • yerde yakalanır
+
+Fildişi göğüslük, mavi prizma vizör, namlu yerine iki ışık rayı.
+
+Raylar yaklaşır ve aynı hattan 0,35 sn süren mavi ışın çıkar (23). Çizgi daralınca zıpla. Filo tüfeğinin
+omuz pozunu paylaşır.
+
+N22 · Mekanik Köpek
+15 adet • 0 / 4 / 4 / 4 / 3 • Grup I • 48 can • 0,65× • yakalanmaz
+
+Beyaz seramik sırt, siyah oynar çene, mavi kulak ışıkları.
+
+Başını kaldırır, çenesi açılıp tek sert ısırık yapar (27). Iskalayınca çene 1 sn açık kalır. Normal yumruk
+başına yetişir.
+
+
+
+
+UMUT TAŞCI       /       ANDROID   •   2D PIXEL ART                                                  029
+THE ARTHER        /    V16                                   AŞAMA 08     /   TEMA DOSYASI
+
+
+
+08           Yörünge İstasyonu
+N23 · Kalkanlı Deparcı
+7 adet • 0 / 0 / 2 / 3 / 2 • Grup C • 94 can • 1,5× • yakalanmaz
+
+Çift kat beyaz omuzluk, enerji kalkanı, koyu botlar.
+
+Üç Jack boyu sabit hat deparı (26). Ön kalkan koşarken açık. Atlayıp arkasına geç. Fren sırasında 1,2
+sn kalkan söner. Bruss ile aynı fizik, dost hasarı yok.
+
+N24 · Yörünge Dronu
+10 adet • 0 / 2 / 3 / 3 / 2 • Grup J • 45 can • 0,65× • yakalanmaz
+
+Beyaz dış halka, iki küçük itici ve kırmızı mercek.
+
+Kırmızı kesikli hat sabitlenir, tek lazer atar (22). Hattan çık. Ardından yumruk hizasına iner.
+Helikopterin çağırdığı İnfaz Dronu bu hareketin koyu gövdeli zayıf varyantıdır (76 can, 16 hasar).
+
+N25 · Jetli Roketçi
+6 adet • 0 / 0 / 0 / 3 / 3 • Grup H • 38 can • 1× • yerde yakalanır
+
+Turuncu vizör, beyaz jetler ve kalın omuz tüpü.
+
+Yüksekte asılı kalıp aşağıya çapraz roket atar (29). Üst platformdaki hedefe yukarı çapraz da ateş
+edebilir. Her atışta iner.
+
+N26 · Jetli Tüfekçi
+8 adet • 0 / 0 / 3 / 3 / 2 • Grup H • 54 can • 1× • yerde yakalanır
+
+İnce kanatçıklar, camgöbeği omuz çizgileri, ince ışık tüfeği.
+
+Havada yana kayıp hedefin katına göre yatay veya çapraz üç enerji atışı yapar (25 toplam). Sabit
+çizginin altına gir. İki seride bir iner.
+
+N27 · Yer Roketçisi
+13 adet • 4 / 4 / 3 / 1 / 1 • Grup G • 36 can • 1× • yerde yakalanır
+
+Turuncu omuzluk, iki kalın taban ve kare beyaz fırlatıcı. Jet yok.
+
+Yere sabitlenir, yatay uyarıdan sonra tek roket yollar (31). Üzerinden atla. Üst kat da ateş altındaysa
+alt siperden çık.
+
+ANA BOSS · VARRON
+Etap 7-5 • 7 hareket • 5200 can • 5×
+
+Varron'un kullandığı dev robot. Mat beyaz dev omuzların altında grafit pistonlar, göğüste kırmızı
+halka, halkada küçücük kokpit. Beş Jack yüksekliği ayak tabanından başa ölçülür. Kollar bağımsız
+hareket eder. Arka camda Dünya.
+
+1. Küçük roketler. Omuz ışıkları sırayla yanar, işaretli konumlara üç çapraz roket atılır (21 toplam).
+Kat değiştir.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                 030
+THE ARTHER        /    V16                                    AŞAMA 08      /   TEMA DOSYASI
+
+
+
+08           Yörünge İstasyonu
+2. Ağır tüfek. Sağ önkol açılır, kesikli çizgide tek uzun seri ilerler (22 toplam). Yan basamağa çık veya
+ışıklı hattın altına geç.
+
+3. Titan yumruğu. Sol piston yükselir, taralı dikdörtgene iner (24). Dışarı çık ve yerdeki ele vur.
+
+4. Birlik çağrısı. Kokpit yanında iki kare simgesi yanar. Bir İstasyon Tüfekçisi ve bir Kalkanlı Deparcı iki
+yandan 1,5 sn arayla girer.
+
+5. Dron çağrısı. Sırt yuvası tek Yörünge Dronu bırakır.
+
+6. Sismik adım. Diz pistonları sıkışır, ayağın iki yanından alçak dalga çıkar (23). Zemindeki beyaz
+çizgiye bakıp zıpla.
+
+7. Son Protokol. Göğüs halkasında üç çentik sırayla söner. Her çentikte yukarıdan ayrı bir ışın sütunu
+yanar (28 toplam). Bir şerit daima serbest. Sonunda robot 3 sn eğilir.
+
+%100–70 ilk üç hareket. %70–30 ilk beş. %30 altında yedisinin tümü. İki ekip ve iki dron ayrı
+çağrılarla gelir. Son Protokol öncesi güvenli kat gösterilir. Ayak bilekleri, inen el ve eğilen çekirdek tek
+can havuzuna bağlı. Bir vuruş tek kez sayılır. Robot diz çöker, kokpit açılır. Varron ile ikinci dövüş yok.
+
+N28 · İstasyon Miniguncusu
+3 adet • 0 / 0 / 0 / 1 / 2 • Grup D • 100 can • 1,5× • yakalanmaz
+
+Beyaz seramik göğüslük, arkada turuncu soğutma ızgarası. Yavaş yürür, depar yok. Önden hasarın
+%85’ini alır, arkadan tamamını. Kesirleri biriktir. 1 sn hazırlık, 1,4 sn yatay tarama (36 toplam), 1,8 sn
+soğuma. Hazırlık başında yön kilitli, soğuma bitmeden dönemez. Gövdesinin içinden yürünmez. İki
+basamakla arkasındaki sahanlığa geçip aşağı in. İlk karşılaşmada yolu öğren, sonrakilerde üst
+korumayı aş.
+
+
+  Aşama 8 • Etap adetlerini, tüm animasyonları, kayıt dönüşünü, boss tekrarını ve
+  önceki temel testleri doğrula. Hataları düzelt, yeniden test et, raporla ve onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                   031
+THE ARTHER        /    V16                                  AŞAMA 09     /   BİRLEŞTİRME
+
+
+
+09           Tam oynanabilir demo
+  Sekiz onaydan sonra başla. Hedef, yeni kayıt ile son jenerik arasındaki bütün rotanın
+  geliştirici komutu veya hile olmadan tamamlanabilmesi.
+
+
+
+Rota
+Tema girişlerini tek dünya haritasına bağla. 29 düğümün önkoşul ve son durumlarını say. Yedi sonuç
+ekranını ve altı tema geçişini dene. Tema tamamlanınca haritadan yeni temaya giriş ver.
+
+Kesintisiz tur
+Boş profille tüm kampanyayı oyna. Her etapta son güvenli nokta, süre, altın, ölümler, mağaza
+harcaması, sağlık ve kare süresini kaydet. Haritayı ve toplam oyun süresini sonuçlara göre
+değerlendir.
+
+Sahne sürekliliği
+38 sahneyi bir turda normal, bir turda atlayarak dene. 09, 16 ve 20 sonundaki kilitler ile 28’de öne
+çıkan oyuncuyu kontrol et. İki yolda aynı kalıcı durum. 29–34 arasında istemsiz menü veya kararma
+yok.
+
+Kalıcı durum
+Bayrak öncesi, iksir tüketimi, mağazada satın alma ve boss sonrası uygulamayı sonlandırıp yeniden
+aç. Teklif ve ödül bir kez işlenir. Ana kayıt ve hileli kopyayı karşılaştır.
+
+Savaş dengesi
+Tüm kahramanlarla erişilebilir bossları ve son arenayı dene. Jet şartı, mühimmat kilidi, ekran dışı
+saldırı, platformda sıkışma veya sonsuz takviye varsa düzelt.
+
+Teslim
+Ağ kapalı test et. Programı temiz bir klasörden yeniden derle. Hata listesini kapatıp oynanabilir demo
+paketini, kayıt örneğini ve test özetini teslim et. Aşama 10 için onay bekle.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                032
+THE ARTHER          /    V16                                         AŞAMA 10      /   DAĞITIM
+
+
+
+10           Son testler ve APK
+ Alan                      İşlem ve geçme ölçütü
+
+ Görüntü                   16:9, 20:9 ve tablet. Güvenli alan, okunur Türkçe, uzayan altyazı, doğru piksel ölçeği.
+                           Siyah şeritlerde gizlenen düğme olmamalı.
+
+ Girdi                     Yön, zıplama ve ateşi üç parmakla kullan. Uygulama odak kaybında tuş takılmasın.
+                           249/250 ve 1199/1200 ms sınırlarını dene.
+
+ Yük                       Yoğun 6-5 ve 7-5 için düşük ve orta cihazda tekrarlı savaş. Hedef 60 FPS, kare bütçesi
+                           16,67 ms. Medyan, p95, bellek ve ısınma raporu. Düşman sayısını gizlice kısma.
+
+ Ses                       Hoparlör ve kulaklık. Ağız kapanışı, diyalog atlama, üst üste roket uyarıları ve müzik
+                           döngüleri. Üç ses ayarını bağımsız dene.
+
+ Dayanıklılık              Arka plan, geri dönüş, kayıt sürümü, uçak modu, düşük boş alan ve güncellemeyle
+                           kurulum. Önceki oynanabilir kayıt kaybolmamalı.
+
+ İçerik                    Eksik varlık, yer tutucu, boş buton, lisanssız dosya ve test menüsü kalmasın. Kullanıcı
+                           hileleri ayrı profilde korunur.
+
+
+
+Android teslim hattı
+Godot sürümüyle eşleşen Android şablonu, desteklenen JDK ve Android SDK sürümlerini kaydet.
+Paket kimliği ve sürüm kodunu sabitle. Yatay yön ve ARM64 desteğini doğrula. Gereksiz izinleri çıkar.
+Önce test APK’sı oluştur.
+
+Yayın APK’sını kullanıcının yetkili imzalama anahtarıyla üret. Parolayı ve anahtarı Git’e, PDF’ye veya
+loga yazma. Anahtar yoksa test paketini açıkça etiketle ve yayın imzası eksikliğini bildir. apksigner
+verify ile doğrula. ADB ile temiz kurulum ve aynı imzalı güncelleme dene.
+
+
+   Son teslim • İmzalı APK, SHA-256 özeti, kaynaklar, sürüm bilgisi, cihaz ve test
+   raporu, bilinen kusurlar. Test edilmeyen cihazı belirt. Hata düzeltmelerinden sonra
+   ilgili testi ve tam turu tekrarla.
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •   2D PIXEL ART                                                           033
+THE ARTHER         /    V16                                      EK A    /   ANİMASYON
+
+
+
+Hareketlerin zamanlaması
+Tablolar milisaniye cinsindendir. H / E / D hazırlık, etki ve dönüş süreleridir. Hız / adım sütununda
+saniyedeki kare hızı ve zaman adımı sayısı yer alır. Aynı pozu tekrar kullan. Sayacın sıfır kare olması
+çizim gerektirmediğini gösterir. İlk ve son adımda süreyi fizik saatine eşleştir.
+
+Jack • 1.200 ms kombo
+Sol                     Sağ                 Tekme                       Aparkat
+
+
+
+
+Açık mavi hazırlık, turuncu etki, lacivert dönüş. İlk temas fırsatları 70, 300, 570 ve 910 ms. Vurgu
+gerçek isabet anında başlar. Sayacın dünya saatini durdurmasına izin verme.
+
+Hazırlık bitince ilk isabet veya mermi çıkışı mümkün. Etki, yakın temasta hasar alanının açık kaldığı süre,
+menzillide atışın veya serinin süresi, çağrıda destek çıkışıdır. Uçuş ve zeminde kalan etkiler ayrıca işler.
+Dönüş bitince aynı aktör yeni saldırı seçebilir. Toplam süre diğer aktörleri durdurmaz. Her hamlede hedef
+başına tek hasar bütçesi. Çift darbede ayrı pozlar var, 0,65 sn korunma içinde ikinci hasar yazılmaz.
+
+60 Hz fizik hedefi. Süreleri başlangıçtan itibaren birikimli eşiklerle uygula. Poz karelerini tekrar kullan.
+Düşük görüntü hızında fizik ve saldırı hızı değişmesin. Oyun durunca sayaçlar da durur.
+
+Jack basıldığı karede gard hareketine başlar. Normal süre tuş bırakıldığında başlar. 0,25 sn tutulunca enerji
+görünür, ilk basıştan 1,20 sn sonra dolar. Erken bırakma tek normal vuruştur. Tam dolumda bırakınca 0,08
+sn sonra temas, 0,44 sn sonra yeni hamle. Ek bekleme yok. Mena dönüşü için 0,55 sn tutup bırak. Rossa
+havada zıplamayı tutunca jet anında başlar ve en çok 1,5 sn sürer.
+
+Sıradaki tek kombo girişini son 0,12 sn içinde sakla. Dönüşten sonra 0,30 sn daha kombo sürer. Önceki tuş
+basılı kalırsa kendiliğinden yeni yumruk üretme. Dönüşün son yarısında yürüyüş ve zıplamaya izin ver.
+Ateş sırasında hareket serbest. Track her 0,18 sn bir atar, son mermiden itibaren 1,5 sn yenilenir.
+
+Silah seçimi anında. Son gerçek atıştan 1 sn sonra silah gizlenir. Yumruk, silah görselini anında kapatır.
+Silah değiştirerek saldırı aralığı sıfırlanamaz.
+
+Sıçrama anında başlar. Tepe ve iniş pozları fiziğe bağlıdır. Hafif darbede 0–60 ms diş sıkma, 60–120 ms
+omuz çekme, 120–180 ms gard. 120 ms’de yön kontrolü, 180 ms’de saldırı. Ağır darbede 0,10 sn tepki +
+0,18 sn düşüş + 0,20 sn kalkış. Havadaysa düşüş pozu yere kadar uzar, koruma süresi uzamaz. Vurgu
+yalnız isabet eden sprite pozunu tutar, dünya ve kombo saati işlemeye devam eder.
+
+Hedef 0,35 sn sonunda kilitlenir. Yönü bırakıp tekrar basmayı kaldırma sırasında da kaydet. 2 sn sınırı
+kilitten başlar. Atışta 0,12 sn sonra hedef elden çıkar, 0,28 sn sonra kahraman serbest. Uçuşlar aynı seviye
+içindir, duvar ve tehlike anında keser.
+
+İlk hareket tam 5 sn boşta kalınca başlar. Bitince 8–12 sn ara ver. Bütün beklemeler ilk girişte kesilir.
+Kutlama sonuç ekranıyla aynı anda çalışır.
+
+Fotoğraf ve poz eşzamanlı. 0,85 sn anında küçük flaş, 1,25–2,15 sn fotoğrafa bakış, 2,15–3,20 sn gülüş. İki
+pat 0,45 ve 0,75 sn’de. Balon 0,15 sn açılır, 2 sn okunur, 0,15 sn söner. İlk temada pat ve sallama dört,
+ikinci temada iki kat ağırlıklı. Oyuncu uzaktayken kısa sataşma, yakın temas veya hasarda anında iptal.
+Devriye seçimleri arası 3–7 sn. Oyuncu kontrolü hiç kesilmez.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                        034
+THE ARTHER         /    V16                                      EK A    /   ANİMASYON
+
+
+
+Hareketlerin zamanlaması
+N12 ikinci temas ilkinden 0,45 sn sonra, koşul tutmazsa ilk 0,10 sn sonunda dönüşe geç. N14 ikinci kesiş
+varsa +0,40 sn. N15 ön kalkan hazırlıktan önce 1,2 sn. N16 ve N26 üç mermi eşit aralıklı. N17 ikinci atış
++0,35 sn. Jetliler ve dronlar en geç ikinci eylemde alçalır, iniş sonrasında en az 1,3 sn erişilebilir kalır. N19
+ve N28 hazırlık başında, diğerleri hazırlığın son üçte birinde yön kilitler. Sataşmadan sonra da tam uyarı
+verilir.
+
+Balçık oyuncuya değince 0,10 sn içinde silinir. Yere düşerse en çok 1,80 sn kalır. Gaz sırasında yeni saldırı
+başlamaz.
+
+İkinci yağış ilkinden 1 sn sonra. Her dalga için en az 0,75 sn önceden düşüş izlerini göster. Kaçış şeridi her
+zaman açık.
+
+İkinci evreye 0,70 sn içinde havada konum değiştirerek geçer. Her iki hamleden sonra üst platform
+hizasında en az 2,30 sn açık kalır. Son dönüş bu süreye dahildir. Dron kapağı açıldığında ayrıca 1,80 sn
+doğrudan vurulabilir.
+
+Varron üç evreli. İki geçiş de 0,85 sn sürer. Roket çıkışları etki başlangıcından 0 / 0,40 / 0,80 sn sonra.
+Birlikler 1,50 sn arayla gelir. Son Protokol ışınları 0 / 1 / 2 sn anlarında 0,30 sn yanar. Her sütunun izi en az
+0,90 sn görünür. Son ışından sonra 3 sn açık verir. Geçişler mevcut saldırı ve dönüş bitince başlar. İlk beş
+temada evre geçişi yok.
+
+Girişte kontrol açık, ilk hazırlık giriş bittiğinde başlar. Tekrarda giriş 0,30 sn. Yenilgide hasar anında
+kapanır. Fare doğrudan söner. Varron 0,60 sn diz çöker, 1,20 sn içinde zırh ışıkları sırayla söner, 0,80 sn
+çekirdek kararır.
+
+Bayrağa değince hemen kaydet. Toplama da ilk temasta geçerli. Kapıya dokununca 0,10 ve 0,33 sn’de iki
+vuruş duyulur. 0,80 sn’de alışveriş açık. Selamı beklemek gerekmez.
+
+Dirilişte iksir hemen tüketilir. Işık ve simge aynı anda başlar. 0,30 sn’de kalkış ve dolum başlar. 0,75 sn’de
+kontrol gelir, 1,50 sn’de can tamamlanır ve koruma biter. İksir yoksa 0,85 sn’de tekrar oyna ve ana menü
+etkin. Sayaç bekletmez. Otomatik yeniden başlatma yok.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                        035
+THE ARTHER            /    V16                                     EK A         /   209 KAYIT
+
+
+
+Hareket çizelgesi
+Kahramanlar ve silahlar
+No   Hareket                        ms       H/E/D         Hız / adım                Kontrol ve ses işareti
+
+1    Jack · sol                     220      70/70/80      18/4 · Kilit poz ·        Hareket 180 · saldırı 220 / Etki
+                                                           Tek                       70–140 · kısa hava
+
+2    Jack · sağ                     240      80/70/90      18/5 · Kilit poz ·        Hareket 195 · saldırı 240 / Etki
+                                                           Tek                       80–150 · tok hava
+
+3    Jack · tekme                   300      110/90/100    18/6 · Kilit poz ·        Hareket 250 · saldırı 300 / Etki
+                                                           Tek                       110–200 · geniş savuruş
+
+4    Jack · aparkat                 440      150/110/180   18/8 · Kilit poz ·        Hareket 350 · saldırı 440 / Etki
+                                                           Tek                       150–260 · yükselen savuruş
+
+5    Jack · uçan tekme              330      90/140/100    18/6 · Kilit poz ·        Hareket 280 · saldırı 330 / Etki
+                                                           Tek                       90–230 · hızlı rüzgâr
+
+6    Jack · dolu yumruğu            440      80/120/240    18/8 · Kilit poz ·        Hareket 320 · saldırı 440 / Etki
+     bırakma                                               Tek                       80–200 · enerji boşalması
+
+7    Track · sağ                    250      80/70/100     18/5 · Kilit poz ·        Hareket 200 · saldırı 250 / Etki
+                                                           Tek                       80–150 · kısa hava
+
+8    Track · sol                    320      100/80/140    18/6 · Kilit poz ·        Hareket 250 · saldırı 320 / Etki
+                                                           Tek                       100–180 · tok hava
+
+9    Track · enerji tüfeği          180      40/40/100     18/4 · Kilit poz ·        Hareket serbest · atış 180 / Etki
+                                                           Tek                       40–80 · çift tonlu enerji
+
+10   Mena · ilk                     260      80/80/100     18/5 · Kilit poz ·        Hareket 210 · saldırı 260 / Etki
+                                                           Tek                       80–160 · kısa hava
+
+11   Mena · ikinci                  290      100/80/110    18/6 · Kilit poz ·        Hareket 235 · saldırı 290 / Etki
+                                                           Tek                       100–180 · tok hava
+
+12   Mena · bitiriş                 400      140/100/160   18/8 · Kilit poz ·        Hareket 320 · saldırı 400 / Etki
+                                                           Tek                       140–240 · keskin vınlama
+
+13   Mena · dönüş                   700      150/360/190   18/13 · Kilit poz ·       Hareket 605 · saldırı 700 / Etki
+                                                           Tek                       150–510 · dairesel rüzgâr
+
+14   Rossa · ilk                    230      70/70/90      18/5 · Kilit poz ·        Hareket 185 · saldırı 230 / Etki
+                                                           Tek                       70–140 · kısa hava
+
+15   Rossa · ikinci                 310      100/80/130    18/6 · Kilit poz ·        Hareket 245 · saldırı 310 / Etki
+                                                           Tek                       100–180 · tok hava
+
+16   Ninja yıldızı                  280      70/50/160     15/5 · Kilit poz ·        Hareket serbest · atış 280 / Etki
+                                                           Tek                       70–120 · metalik dönüş
+
+17   Fırlatma bıçağı                320      80/50/190     15/5 · Kilit poz ·        Hareket serbest · atış 320 / Etki
+                                                           Tek                       80–130 · ince ıslık
+
+18   Tabanca                        260      40/40/180     15/4 · Kilit poz ·        Hareket serbest · atış 260 / Etki
+                                                           Tek                       40–80 · kuru pat
+
+19   Tüfek                          140      30/40/70      15/3 · Kilit poz ·        Hareket serbest · atış 140 / Etki
+                                                           Tek                       30–70 · kısa seri tıkırtısı
+
+
+
+
+UMUT TAŞCI        /       ANDROID   •    2D PIXEL ART                                                              036
+THE ARTHER           /    V16                                   EK A      /     209 KAYIT
+
+
+
+Hareket çizelgesi
+No   Hareket                       ms       H/E/D        Hız / adım              Kontrol ve ses işareti
+
+20   Bazuka                        900      160/80/660   15/14 · Kilit poz ·     Hareket serbest · atış 900 / Etki
+                                                         Tek                     160–240 · basınç çıkışı
+
+
+
+Hareket, hasar ve tutuş
+No   Hareket                       ms       H/E/D        Hız / adım              Kontrol ve ses işareti
+
+21   Yavaş nefes döngüsü           1200     —            6/8 · Poz / efekt ·     Girdide kes / sessiz
+                                                         Döngü
+
+22   Koşu döngüsü                  400      —            12/5 · Poz / efekt ·    Durunca kes / 0 / 200 ms taban
+                                                         Döngü                   temasları
+
+23   Zıplama kalkış pozu           80       —            12/1 · Poz / efekt ·    Anında yüksel / taban itişi
+                                                         Tek
+
+24   Tepe pozu                     90       —            12/2 · Poz / efekt ·    Düşüşte kes / sessiz
+                                                         Tek
+
+25   İniş pozu                     100      —            12/2 · Poz / efekt ·    Hareket serbest / zemin teması
+                                                         Tek
+
+26   Hafif darbe                   180      —            12/3 · Poz / efekt ·    Yön 120 · saldırı 180 / 0 diş · 60
+                                                         Tek                     omuz · 120 gard
+
+27   Ağır darbe ve kalkış          480      —            12/6 · Poz / efekt ·    Yerde 480 / yere temas
+                                                         Tek
+
+28   Portrede diş sıkma            280      —            12/4 · Poz / efekt ·    Bağımsız / sessiz
+                                                         Tek
+
+29   Hasar koruması                650      —            0/0 · Sayaç · Tek       Koruma biter / sessiz
+
+30   Normal isabet vurgusu         33       —            0/0 · Sayaç · Tek       Poz tut / sessiz
+
+31   Güçlü isabet vurgusu          67       —            0/0 · Sayaç · Tek       Poz tut / sessiz
+
+32   Düşman sönüşü                 160      —            12/2 · Poz / efekt ·    Hedef silinir / hafif puf
+                                                         Tek
+
+33   Uygun hedefe temas            350      —            0/0 · Sayaç · Tek       Temas koparsa sıfırla / sessiz
+     eşiği
+
+34   Yakala ve kaldır              140      —            12/2 · Poz / efekt ·    Yönü kaydet / kumaş gerilmesi
+                                                         Tek
+
+35   Çırpınma döngüsü              400      —            12/5 · Poz / efekt ·    Atışta kes / kumaş hışırtısı
+                                                         Döngü
+
+36   Azami tutuş                   2000     —            0/0 · Sayaç · Tek       Süre dolunca bırak / sessiz
+
+37   Fırlatma öncesi gövde         120      —            12/2 · Poz / efekt ·    120 anında bırak / kısa savuruş
+     dönüşü                                              Tek
+
+38   Fırlatma sonrası              160      —            12/2 · Poz / efekt ·    160 sonunda serbest / sessiz
+     kahraman toparlanması                               Tek
+
+39   Kısa uçuş                     300      —            12/4 · Poz / efekt ·    Fizik belirler / kısa hava
+                                                         Tek
+
+
+
+
+UMUT TAŞCI       /       ANDROID   •    2D PIXEL ART                                                            037
+THE ARTHER          /    V16                                 EK A         /   209 KAYIT
+
+
+
+Hareket çizelgesi
+No   Hareket                      ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+40   Orta uçuş                    380      —          12/5 · Poz / efekt ·     Fizik belirler / orta hava
+                                                      Tek
+
+41   Uzun uçuş                    460      —          12/6 · Poz / efekt ·     Fizik belirler / uzun hava
+                                                      Tek
+
+42   Düz zeminde düşüş            280      —          12/4 · Poz / efekt ·     Hedef kalkar / zemin teması
+                                                      Tek
+
+43   Tehlikede sönüş              160      —          12/2 · Poz / efekt ·     Hedef silinir / tehlikeye göre su veya
+                                                      Tek                      elektrik
+
+
+
+Bekleme, kutlama ve skeçler
+No   Hareket                      ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+44   Jack · sargı ve bandana      1600     —          10/16 · İskelet ·        Girdi veya hasarda kes / sargı
+                                                      Tek                      gerilmesi
+
+45   Track · gözlük               1250     —          10/13 · İskelet ·        Girdi veya hasarda kes / çerçeve tıkı
+                                                      Tek
+
+46   Mena · saç ve omuz           1450     —          10/15 · İskelet ·        Girdi veya hasarda kes / kumaş
+                                                      Tek
+
+47   Rossa · pilot gözlüğü ve     1550     —          10/16 · İskelet ·        Girdi veya hasarda kes / jet valfi
+     jet                                              Tek
+
+48   Jack · zafer                 900      —          10/9 · İskelet · Tek     Sonuçla eşzamanlı / eldiven
+                                                                               çarpması
+
+49   Track · zafer                750      —          10/8 · İskelet · Tek     Sonuçla eşzamanlı / çerçeve tıkı
+
+50   Mena · zafer                 800      —          10/8 · İskelet · Tek     Sonuçla eşzamanlı / kumaş
+
+51   Rossa · zafer                900      —          10/9 · İskelet · Tek     Sonuçla eşzamanlı / jet pufu
+
+52   Uyuklama                     2400     —          10/24 · İskelet ·        Tehlikede kes / burun nefesi
+                                                      Tek
+
+53   Esneme                       1550     —          10/16 · İskelet ·        Tehlikede kes / açık ağızda esneme
+                                                      Tek
+
+54   Baş kaşıma                   1150     —          10/12 · İskelet ·        Tehlikede kes / hafif sürtünme
+                                                      Tek
+
+55   Düşünce balonu               2300     —          10/23 · İskelet ·        Tehlikede kes / balon pıtı
+                                                      Tek
+
+56   Telefona bakma               2100     —          10/21 · İskelet ·        Tehlikede kes / tek dokunuş
+                                                      Tek
+
+57   Islık                        1750     —          10/18 · İskelet ·        Tehlikede kes / ıslık
+                                                      Tek
+
+58   Taş tekmeleme                850      —          10/9 · İskelet · Tek     Tehlikede kes / taş tıkı
+
+59   Omuz silkme                  650      —          10/7 · İskelet · Tek     Tehlikede kes / sessiz
+
+
+
+
+UMUT TAŞCI     /        ANDROID   •    2D PIXEL ART                                                           038
+THE ARTHER         /    V16                                 EK A         /   209 KAYIT
+
+
+
+Hareket çizelgesi
+No   Hareket                     ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+60   Ritim tutma                 1600     —          10/16 · İskelet ·        Tehlikede kes / taban vuruşu
+                                                     Tek
+
+61   İrkilerek uyanma            450      —          10/5 · İskelet · Tek     Tehlikede kes / kısa soluk
+
+62   Fotoğraf çekme              1250     —          10/13 · İskelet ·        Tehlikede kes / 850 ms deklanşör
+                                                     Tek
+
+63   Poz verme                   1250     —          10/13 · İskelet ·        Tehlikede kes / sessiz
+                                                     Tek
+
+64   Birlikte gülme              1050     —          10/11 · İskelet ·        Tehlikede kes / İki ağız ayrı · +120
+                                                     Tek                      ms gecikme
+
+65   Çak bir beşliği ıskalama    1500     —          10/15 · İskelet ·        Tehlikede kes / boşa savuruş
+                                                     Tek
+
+66   Selamlaşma                  850      —          10/9 · İskelet · Tek     Tehlikede kes / kumaş
+
+67   Taklit                      1800     —          10/18 · İskelet ·        Tehlikede kes / sessiz
+                                                     Tek
+
+68   Omza dokunma                1500     —          10/15 · İskelet ·        Tehlikede kes / iki tık
+                                                     Tek
+
+69   Fotoğrafa bakma             900      —          10/9 · İskelet · Tek     Tehlikede kes / sessiz
+
+70   Gel gel                     850      —          10/9 · İskelet · Tek     Tehlikede kes / sessiz
+
+71   Dil çıkarma                 600      —          10/6 · İskelet · Tek     Tehlikede kes / kısa pırt
+
+72   Pantolona iki pat           1100     —          10/11 · İskelet ·        Tehlikede kes / 450 ve 750 ms iki
+                                                     Tek                      pat
+
+73   Kalça sallama               1250     —          10/13 · İskelet ·        Tehlikede kes / kumaş
+                                                     Tek
+
+74   Alaycı gülüş                950      —          10/10 · İskelet ·        Tehlikede kes / ağız açıkken gülüş
+                                                     Tek
+
+75   Zafer dansı                 1450     —          10/15 · İskelet ·        Tehlikede kes / iki adım
+                                                     Tek
+
+76   Kendini övme                900      —          10/9 · İskelet · Tek     Tehlikede kes / sessiz
+
+77   Arthur · sopa kayması       1450     —          10/15 · İskelet ·        Tehlikede kes / 900 ms · tahta tıkı
+                                                     Tek
+
+78   Bruss · ters kalkan         1750     —          10/18 · İskelet ·        Tehlikede kes / 900 ms · metal
+                                                     Tek                      takırtı
+
+79   Fenerli · ışık              2400     —          10/24 · İskelet ·        Tehlikede kes / fener anahtarı
+     kovalamaca                                      Tek
+
+80   Çarkçı · son anda           1650     —          10/17 · İskelet ·        Tehlikede kes / çark dönüşü ve
+     yakalama                                        Tek                      yakalama
+
+81   Filo miniguncusu ·          2050     —          10/21 · İskelet ·        Tehlikede kes / fan yavaşlar
+     serinleme                                       Tek
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •    2D PIXEL ART                                                           039
+THE ARTHER          /    V16                                         EK A     /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                       ms       H/E/D            Hız / adım           Kontrol ve ses işareti
+
+82    N1 · Sopalı Arthur ·          1470     550/120/800      15/23 · İskelet +    Yeni hamle en erken 1470 / Hazırlık
+      Sopa                                                    poz · Tek            0 · Etki 550–670 · odun savuruşu
+
+83    N2 · Sapancı Başü ·           1580     650/80/850       15/24 · İskelet +    Yeni hamle en erken 1580 / Hazırlık
+      Sapan                                                   poz · Tek            0 · Etki 650–730 · lastik bırakma
+
+84    N3 · Kalkanlı Bruss ·         2100     700/400/1000     15/32 · İskelet +    Yeni hamle en erken 2100 / Hazırlık
+      Depar                                                   poz · Tek            0 · Etki 700–1100 · kalkan
+                                                                                   sürtünmesi
+
+85    N4 · Tesisatçı · Anahtar      1750     650/150/950      15/27 · İskelet +    Yeni hamle en erken 1750 / Hazırlık
+                                                              poz · Tek            0 · Etki 650–800 · ağır metal
+                                                                                   savuruşu
+
+86    N5 · Gaz Bombacısı ·          2800     800/900/1100     15/42 · İskelet +    Yeni hamle en erken 2800 / Hazırlık
+      Gaz                                                     poz · Tek            0 · Etki 800–1700 · valf ve gaz
+
+87    N6 · Fenerli Ağır Siklet ·    2140     850/140/1150     15/33 · İskelet +    Yeni hamle en erken 2140 / Hazırlık
+      Yumruk                                                  poz · Tek            0 · Etki 850–990 · tok hava
+
+88    N7 · Kazmalı Madenci ·        1950     750/150/1050     15/30 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+      Kazma                                                   poz · Tek            0 · Etki 750–900 · kazma ıslığı
+
+89    N8 · Yarasa · Dalış           2400     650/350/1400     15/36 · İskelet +    Yeni hamle en erken 2400 / Hazırlık
+                                                              poz · Tek            0 · Etki 650–1000 · kanat
+
+90    N9 · Ametist Taşıyıcısı ·     2100     850/100/1150     15/32 · İskelet +    Yeni hamle en erken 2100 / Hazırlık
+      Ametist                                                 poz · Tek            0 · Etki 850–950 · kristal vızıltı
+
+91    N10 · Şapkalı Haydut ·        1300     450/100/750      15/20 · İskelet +    Yeni hamle en erken 1300 / Hazırlık
+      Bıçak                                                   poz · Tek            0 · Etki 450–550 · ince kesiş
+
+92    N11 · Çark Atıcısı ·          1630     650/80/900       15/25 · İskelet +    Yeni hamle en erken 1630 / Hazırlık
+      Çakram                                                  poz · Tek            0 · Etki 650–730 · metalik dönüş
+
+93    N12 · Yumrukçu Haydut         1950     500/550/900      15/30 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+      · İkili                                                 poz · Tek            0 · Etki 500–1050 · iki kısa hava
+
+94    N13 · Buz Tüfekçisi ·         2000     750/250/1000     15/30 · İskelet +    Yeni hamle en erken 2000 / Hazırlık
+      Işın                                                    poz · Tek            0 · Etki 750–1000 · buz çıtırtısı
+
+95    N14 · Buz Kılıçlısı · Kılıç   2200     600/550/1050     15/33 · İskelet +    Yeni hamle en erken 2200 / Hazırlık
+                                                              poz · Tek            0 · Etki 600–1150 · ince kesiş
+
+96    N15 · Buz Kalkanlı Ağır       2180     800/180/1200     15/33 · İskelet +    Yeni hamle en erken 2180 / Hazırlık
+      Siklet · Sarkıt                                         poz · Tek            0 · Etki 800–980 · buz kırığı
+
+97    N16 · Filo Tüfekçisi ·        1700     550/300/850      15/26 · İskelet +    Yeni hamle en erken 1700 / Hazırlık
+      Seri                                                    poz · Tek            0 · Etki 550–850 · üç kuru atış
+
+98    N17 · Çift Tabancalı ·        1950     600/450/900      15/30 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+      Tabancalar                                              poz · Tek            0 · Etki 600–1050 · çift pat
+
+99    N18 · Güverte Roketçisi       2250     850/100/1300     15/34 · İskelet +    Yeni hamle en erken 2250 / Hazırlık
+      · Roket                                                 poz · Tek            0 · Etki 850–950 · roket çıkışı
+
+      N19 · Zırhlı Miniguncu ·      4200     1000/1400/1800   15/63 · İskelet +    Yeni hamle en erken 4200 / Hazırlık
+100   Tarama                                                  poz · Tek            0 · Etki 1000–2400 · namlu dönüşü
+                                                                                   ve seri
+
+
+
+
+UMUT TAŞCI      /       ANDROID     •    2D PIXEL ART                                                          040
+THE ARTHER          /     V16                                       EK A     /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                      ms       H/E/D            Hız / adım           Kontrol ve ses işareti
+
+      N20 · Jetli Yumrukçu ·       2450     750/400/1300     15/37 · İskelet +    Yeni hamle en erken 2450 / Hazırlık
+101   Dalış                                                  poz · Tek            0 · Etki 750–1150 · jet dalışı
+
+      N25F · Filo Jetli            2450     950/100/1400     15/37 · İskelet +    Yeni hamle en erken 2450 / Hazırlık
+102   Roketçisi · Roket                                      poz · Tek            0 · Etki 950–1050 · roket çıkışı
+
+      N21 · İstasyon Tüfekçisi     1950     650/350/950      15/30 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+103   · Işın                                                 poz · Tek            0 · Etki 650–1000 · mavi enerji atımı
+
+      N22 · Mekanik Köpek ·        1620     500/120/1000     15/25 · İskelet +    Yeni hamle en erken 1620 / Hazırlık
+104   Isırık                                                 poz · Tek            0 · Etki 500–620 · çene kilidi
+
+      N23 · Kalkanlı Deparcı ·     2400     750/450/1200     15/36 · İskelet +    Yeni hamle en erken 2400 / Hazırlık
+105   Depar                                                  poz · Tek            0 · Etki 750–1200 · elektrikli depar
+
+      N24 · Yörünge Dronu ·        2400     850/250/1300     15/36 · İskelet +    Yeni hamle en erken 2400 / Hazırlık
+106   Lazer                                                  poz · Tek            0 · Etki 850–1100 · lazer
+
+      N25 · Jetli Roketçi ·        2400     900/100/1400     15/36 · İskelet +    Yeni hamle en erken 2400 / Hazırlık
+107   Roket                                                  poz · Tek            0 · Etki 900–1000 · roket çıkışı
+
+      N26 · Jetli Tüfekçi · Seri   2400     700/400/1300     15/36 · İskelet +    Yeni hamle en erken 2400 / Hazırlık
+108                                                          poz · Tek            0 · Etki 700–1100 · üç enerji atımı
+
+      N27 · Yer Roketçisi ·        2300     850/100/1350     15/35 · İskelet +    Yeni hamle en erken 2300 / Hazırlık
+109   Roket                                                  poz · Tek            0 · Etki 850–950 · roket çıkışı
+
+      N28 · İstasyon               4200     1000/1400/1800   15/63 · İskelet +    Yeni hamle en erken 4200 / Hazırlık
+110   Miniguncusu · Tarama                                   poz · Tek            0 · Etki 1000–2400 · türbin ve seri
+
+
+
+Bosslar ve mini bosslar
+No    Hareket                      ms       H/E/D            Hız / adım           Kontrol ve ses işareti
+
+      Wooden Guardian •            1930     800/130/1000     12/24 · İskelet +    Yeni hamle en erken 1930 / Hazırlık
+111   Ayak darbesi                                           poz · Tek            0 · Etki 800–930 · tahta gıcırtı ve
+                                                                                  gümbürtü
+
+      Wooden Guardian • Çift       2980     1100/180/1700    12/36 · İskelet +    Yeni hamle en erken 2980 / Hazırlık
+112   el                                                     poz · Tek            0 · Etki 1100–1280 · çift kütük
+                                                                                  çarpması
+
+      Rat King • Pençe             1280     500/130/650      12/16 · İskelet +    Yeni hamle en erken 1280 / Hazırlık
+113                                                          poz · Tek            0 · Etki 500–630 · tırnak
+
+      Rat King • Isırık            1660     650/160/850      12/20 · İskelet +    Yeni hamle en erken 1660 / Hazırlık
+114                                                          poz · Tek            0 · Etki 650–810 · çene
+
+      Boiler Room Disaster •       1750     650/150/950      12/21 · İskelet +    Yeni hamle en erken 1750 / Hazırlık
+115   Yumruk                                                 poz · Tek            0 · Etki 650–800 · piston
+
+      Boiler Room Disaster •       3750     950/1600/1200    12/45 · İskelet +    Yeni hamle en erken 3750 / Hazırlık
+116   Zehirli gaz                                            poz · Tek            0 · Etki 950–2550 · valf ve gaz
+
+      Boiler Room Disaster •       1950     800/100/1050     12/24 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+117   Balçık                                                 poz · Tek            0 · Etki 800–900 · ıslak fırlatma
+
+      Stonebreaker • Ezme          2100     850/150/1100     12/26 · İskelet +    Yeni hamle en erken 2100 / Hazırlık
+118                                                          poz · Tek            0 · Etki 850–1000 · kaya çatlağı
+
+
+
+
+UMUT TAŞCI      /       ANDROID    •    2D PIXEL ART                                                           041
+THE ARTHER          /    V16                                       EK A     /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                     ms       H/E/D            Hız / adım           Kontrol ve ses işareti
+
+      Stonebreaker • El           1800     650/200/950      12/22 · İskelet +    Yeni hamle en erken 1800 / Hazırlık
+119   darbesi                                               poz · Tek            0 · Etki 650–850 · piston
+
+      Stonebreaker • Dev          2820     1200/120/1500    12/34 · İskelet +    Yeni hamle en erken 2820 / Hazırlık
+120   kaya                                                  poz · Tek            0 · Etki 1200–1320 · kaya
+                                                                                 sürtünmesi
+
+      Volcano Guardian •          1950     800/150/1000     12/24 · İskelet +    Yeni hamle en erken 1950 / Hazırlık
+121   Ayak darbesi                                          poz · Tek            0 · Etki 800–950 · bazalt çöküşü
+
+      Volcano Guardian • El       1890     680/260/950      12/23 · İskelet +    Yeni hamle en erken 1890 / Hazırlık
+122   savurma                                               poz · Tek            0 · Etki 680–940 · sıcak hava
+
+      Volcano Guardian •          4200     1100/1800/1300   12/51 · İskelet +    Yeni hamle en erken 4200 / Hazırlık
+123   Ateş yağmuru                                          poz · Tek            0 · Etki 1100–2900 · iki dalga kor
+
+      Polar Bear • Pençe          1450     550/150/750      12/18 · İskelet +    Yeni hamle en erken 1450 / Hazırlık
+124                                                         poz · Tek            0 · Etki 550–700 · tırnak
+
+      Polar Bear • Isırık         1590     650/140/800      12/20 · İskelet +    Yeni hamle en erken 1590 / Hazırlık
+125                                                         poz · Tek            0 · Etki 650–790 · çene
+
+      Polar Bear • Depar          2700     850/600/1250     12/33 · İskelet +    Yeni hamle en erken 2700 / Hazırlık
+126                                                         poz · Tek            0 · Etki 850–1450 · kar ezilmesi
+
+      Snow Globe • Yer            2300     900/350/1050     12/28 · İskelet +    Yeni hamle en erken 2300 / Hazırlık
+127   darbesi                                               poz · Tek            0 · Etki 900–1250 · buz yarılması
+
+      Snow Globe • Sarkıt         1930     700/180/1050     12/24 · İskelet +    Yeni hamle en erken 1930 / Hazırlık
+128                                                         poz · Tek            0 · Etki 700–880 · cam tınısı
+
+      Snow Globe • Savurma        1850     650/250/950      12/23 · İskelet +    Yeni hamle en erken 1850 / Hazırlık
+129                                                         poz · Tek            0 · Etki 650–900 · soğuk hava
+
+      Snow Globe • Buz            4350     1100/1900/1350   12/53 · İskelet +    Yeni hamle en erken 4350 / Hazırlık
+130   yağmuru                                               poz · Tek            0 · Etki 1100–3000 · iki dalga kristal
+
+      Attack Helicopter •         3200     850/1250/1100    12/39 · İskelet +    Yeni hamle en erken 3200 / Hazırlık
+131   Minigun                                               poz · Tek            0 · Etki 850–2100 · namlu ve seri
+
+      Attack Helicopter •         2050     800/100/1150     12/25 · İskelet +    Yeni hamle en erken 2050 / Hazırlık
+132   Roket                                                 poz · Tek            0 · Etki 800–900 · roket çıkışı
+
+      Attack Helicopter •         2800     700/300/1800     12/34 · İskelet +    Yeni hamle en erken 2800 / Hazırlık
+133   Dron çağrısı                                          poz · Tek            0 · Etki 700–1000 · kapak ve
+                                                                                 pervane
+
+      Attack Helicopter • Gök     2650     1200/250/1200    12/32 · İskelet +    Yeni hamle en erken 2650 / Hazırlık
+134   lazeri                                                poz · Tek            0 · Etki 1200–1450 · dikey lazer
+
+      Attack Helicopter •         2100     750/300/1050     12/26 · İskelet +    Yeni hamle en erken 2100 / Hazırlık
+135   Takviye                                               poz · Tek            0 · Etki 750–1050 · güverte kapısı
+
+      Varron • Küçük roketler     2950     900/900/1150     12/36 · İskelet +    Yeni hamle en erken 2950 / Hazırlık
+136                                                         poz · Tek            0 · Etki 900–1800 · üç roket
+
+      Varron • Ağır tüfek         3250     850/1350/1050    12/39 · İskelet +    Yeni hamle en erken 3250 / Hazırlık
+137                                                         poz · Tek            0 · Etki 850–2200 · ağır seri
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •    2D PIXEL ART                                                            042
+THE ARTHER          /     V16                                      EK A         /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                     ms       H/E/D            Hız / adım               Kontrol ve ses işareti
+
+      Varron • Titan yumruğu      3000     1000/200/1800    12/36 · İskelet +        Yeni hamle en erken 3000 / Hazırlık
+138                                                         poz · Tek                0 · Etki 1000–1200 · piston ve metal
+                                                                                     darbe
+
+      Varron • Birlik çağrısı     3450     750/1600/1100    12/42 · İskelet +        Yeni hamle en erken 3450 / Hazırlık
+139                                                         poz · Tek                0 · Etki 750–2350 · iki kapı
+
+      Varron • Dron çağrısı       2150     750/300/1100     12/26 · İskelet +        Yeni hamle en erken 2150 / Hazırlık
+140                                                         poz · Tek                0 · Etki 750–1050 · kapak ve
+                                                                                     pervane
+
+      Varron • Sismik adım        2300     850/200/1250     12/28 · İskelet +        Yeni hamle en erken 2300 / Hazırlık
+141                                                         poz · Tek                0 · Etki 850–1050 · zemin dalgası
+
+      Varron • Son Protokol       6600     1300/2300/3000   12/80 · İskelet +        Yeni hamle en erken 6600 / Hazırlık
+142                                                         poz · Tek                0 · Etki 1300–3600 · üç ışın ve güç
+                                                                                     düşüşü
+
+
+
+Arena girişleri ve yenilgiler
+No    Hareket                     ms       H/E/D            Hız / adım               Kontrol ve ses işareti
+
+      Arena girişleri •           1100     —                12/14 · İskelet ·        Giriş bitince hazırlık / ahşap
+143   Wooden Guardian                                       Tek                      menteşe
+
+      Arena girişleri • Rat       450      —                12/6 · İskelet · Tek     Giriş bitince hazırlık / tırnak
+144   King
+
+      Arena girişleri • Boiler    1250     —                12/15 · İskelet ·        Giriş bitince hazırlık / buhar valfi
+145   Room Disaster                                         Tek
+
+      Arena girişleri •           1300     —                12/16 · İskelet ·        Giriş bitince hazırlık / kaya
+146   Stonebreaker                                          Tek                      sürtünmesi
+
+      Arena girişleri • Volcano   1400     —                12/17 · İskelet ·        Giriş bitince hazırlık / kor uğultusu
+147   Guardian                                              Tek
+
+      Arena girişleri • Polar     650      —                12/8 · İskelet · Tek     Giriş bitince hazırlık / kar
+148   Bear
+
+      Arena girişleri • Snow      1450     —                12/18 · İskelet ·        Giriş bitince hazırlık / cam çınlaması
+149   Globe                                                 Tek
+
+      Arena girişleri • Attack    1700     —                12/21 · İskelet ·        Giriş bitince hazırlık / rotor
+150   Helicopter                                            Tek
+
+      Arena girişleri • Varron    2200     —                12/27 · İskelet ·        Giriş bitince hazırlık / çift röle ve
+151                                                         Tek                      motor
+
+      Yenilgi • Wooden            1250     —                12/15 · İskelet ·        Hasar 0 anında kapanır / tahta
+152   Guardian                                              Tek                      kırılması
+
+      Yenilgi • Rat King          160      —                12/2 · İskelet · Tek     Hasar 0 anında kapanır / sessiz
+153
+
+      Yenilgi • Boiler Room       1400     —                12/17 · İskelet ·        Hasar 0 anında kapanır / basınç
+154   Disaster                                              Tek                      boşalması
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •    2D PIXEL ART                                                                    043
+THE ARTHER          /     V16                                EK A         /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                     ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+      Yenilgi • Stonebreaker      1350     —          12/17 · İskelet ·        Hasar 0 anında kapanır / moloz
+155                                                   Tek
+
+      Yenilgi • Volcano           1500     —          12/18 · İskelet ·        Hasar 0 anında kapanır / sönen kor
+156   Guardian                                        Tek
+
+      Yenilgi • Polar Bear        450      —          12/6 · İskelet · Tek     Hasar 0 anında kapanır / kar
+157
+
+      Yenilgi • Snow Globe        1550     —          12/19 · İskelet ·        Hasar 0 anında kapanır / cam çatlağı
+158                                                   Tek
+
+      Yenilgi • Attack            1800     —          12/22 · İskelet ·        Hasar 0 anında kapanır / rotor
+159   Helicopter                                      Tek                      yavaşlaması
+
+      Yenilgi • Varron            2600     —          12/32 · İskelet ·        Hasar 0 anında kapanır / 100 müzik
+160                                                   Tek                      kes · 350 arıza · 600 diz · 1800
+                                                                               çekirdek · 2600 sessizlik
+
+
+
+Dünya, mağaza ve arayüz
+No    Hareket                     ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+      Bayrak yükselişi            450      —          15/7 · Efekt /           İlk temasta kaydet / kumaş
+161                                                   arayüz · Tek
+
+      Kayıt işareti               800      —          15/12 · Efekt /          Kontrol açık / kayıt onayı
+162                                                   arayüz · Tek
+
+      Kutu kırılma                220      —          15/4 · Efekt /           Kontrol açık / malzeme kırılması
+163                                                   arayüz · Tek
+
+      Para sıçrayışı              350      —          15/6 · Efekt /           Kontrol açık / metal sekme
+164                                                   arayüz · Tek
+
+      Otomatik toplama            150      —          15/3 · Efekt /           Anında envanter / para çınlaması
+165                                                   arayüz · Tek
+
+      Elma parıltısı              250      —          15/4 · Efekt /           Kontrol açık / çıtır
+166                                                   arayüz · Tek
+
+      Silah alma simgesi          350      —          15/6 · Efekt /           Kontrol açık / kilit
+167                                                   arayüz · Tek
+
+      Asansör başlama             500      —          0/0 · Sayaç · Tek        Kontrol açık / sessiz
+168   gecikmesi
+
+      Asansör tek kat             1300     —          15/20 · Efekt /          Kontrol açık / motor döngüsü
+169                                                   arayüz · Tek
+
+      Panel uçta duruş            400      —          15/6 · Efekt /           Kontrol açık / fren
+170                                                   arayüz · Tek
+
+      Elektrik ön ışığı           700      —          15/11 · Efekt /          Kontrol açık / elektrik
+171                                                   arayüz · Tek
+
+      Kapı tıklatma               550      —          15/9 · Efekt /           Girişe bağla / 100 ve 330 ms iki tık
+172                                                   arayüz · Tek
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •    2D PIXEL ART                                                           044
+THE ARTHER            /    V16                                 EK A       /   ZAMANLAMA
+
+
+
+Normal düşmanlar
+No    Hareket                       ms       H/E/D      Hız / adım             Kontrol ve ses işareti
+
+      İçeri geçiş                   250      —          15/4 · Efekt /         Bitince alışveriş / menteşe
+173                                                     arayüz · Tek
+
+      Satıcı selamı                 850      —          15/13 · Efekt /        Alışveriş serbest / ağız açıkken
+174                                                     arayüz · Tek           mırıltı
+
+      Alışveriş onayı               180      —          15/3 · Efekt /         Kontrol açık / kasa
+175                                                     arayüz · Tek
+
+      Dışarı dönüş                  250      —          15/4 · Efekt /         Bitince hareket / kapı
+176                                                     arayüz · Tek
+
+      Menü geçişi                   160      —          15/3 · Efekt /         Kontrol açık / yumuşak tık
+177                                                     arayüz · Tek
+
+      Harita kartı                  200      —          15/3 · Efekt /         Kontrol açık / kağıt
+178                                                     arayüz · Tek
+
+      Yükseltme parlaması           350      —          15/6 · Efekt /         Kontrol açık / parlak çift tık
+179                                                     arayüz · Tek
+
+      Kalp ile can dolumu           400      —          15/6 · Efekt /         Kontrol açık / kalp
+180                                                     arayüz · Tek
+
+      İksir simgesi sönüşü          150      —          15/3 · Efekt /         İksir hemen tüketilir / cam
+181                                                     arayüz · Tek
+
+      Diriliş ışığı                 300      —          15/5 · Efekt /         Kalkışa bağla / yükselen hava
+182                                                     arayüz · Tek
+
+      Ayağa kalkma                  450      —          15/7 · Efekt /         Sonunda kontrol / kumaş
+183                                                     arayüz · Tek
+
+      Dirilişte can dolumu          1200     —          15/18 · Efekt /        450 sonrası hareket / yumuşak
+184                                                     arayüz · Tek           dolum
+
+      İksirsiz düşüş                600      —          15/9 · Efekt /         Sonuç kartına bağla / zemin
+185                                                     arayüz · Tek
+
+      Sonuç kartı açılışı           250      —          15/4 · Efekt /         Düğmeleri aç / kart
+186                                                     arayüz · Tek
+
+      İstatistik sayacı             700      —          15/11 · Efekt /        Düğmeler etkin / seyrek tıklar
+187                                                     arayüz · Tek
+
+
+
+
+UMUT TAŞCI       /        ANDROID   •    2D PIXEL ART                                                           045
+THE ARTHER              /    V16                                 EK A         /   ZAMANLAMA
+
+
+
+Özel hareketler ve diyalog
+ No    Hareket                        ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+       Jack şarjı                     1200     —          12/15 · İskelet ·        Bırakınca vur · tam güçte tut / 250
+ 188                                                      Tek                      ms uğultu, 1200 ms hazır tıkı
+
+       Track yenileme                 1500     —          12/18 · İskelet ·        Yürüyüş serbest · ateş kilitli / 0 / 600
+ 189                                                      Tek                      / 1350 ms kilit, hücre, hazır
+
+       Mena dönüş hazırlığı           550      —          12/7 · İskelet · Tek     Bırakınca dön / 400 ms kumaş
+ 190
+
+       Rossa jet                      1500     —          12/18 · İskelet ·        Bırak veya in / 0 ms motor, bırakınca
+ 191                                                      Tek                      kes
+
+       Silahı gizle                   1000     —          0/0 · Sayaç · Tek        Atışta sıfırla / sessiz
+ 192
+
+       İlk bekleme eşiği              5000     —          0/0 · Sayaç · Tek        Girdide sıfırla / sessiz
+ 193
+
+       Balon aç                       120      —          12/2 · İskelet · Tek     Dokunma kuralı / sessiz
+ 194
+
+       Kısa tepki                     600      —          12/8 · 3 ağız pozu       Dokunma kuralı / ağız açılışları
+ 195                                                      · Tek
+
+       Kısa cümle                     1500     —          12/18 · 3 ağız           Dokunma kuralı / ağız açılışları
+ 196                                                      pozu · Tek
+
+       Normal cümle                   3000     —          12/36 · 3 ağız           Dokunma kuralı / ağız açılışları
+ 197                                                      pozu · Tek
+
+       Balon kapat                    100      —          12/2 · İskelet · Tek     Dokunma kuralı / sessiz
+ 198
+
+       Atla düğmesini gizle           3000     —          0/0 · Sayaç · Tek        Dokunma kuralı / sessiz
+ 199
+
+
+200–203 numaralı eski süreler yerine Ek C geçerlidir.
+
+
+Evreler ve arka plan
+ No    Hareket                        ms       H/E/D      Hız / adım               Kontrol ve ses işareti
+
+       Helikopter evre geçişi         700      —          12/9 · İskelet · Tek     Bitince hazırlık / 0 ms rotor yükselir
+ 204
+
+       Varron evre geçişi             850      —          12/11 · İskelet ·        Bitince hazırlık / 0 ve 280 ms röle
+ 205                                                      Tek
+
+       Tekrar giriş                   300      —          12/4 · İskelet · Tek     Bitince hazırlık / kısa mekanik işaret
+ 206
+
+       Köy · elmayı durdurma          2200     —          8/18 · İskelet ·         Dekor · çarpışma yok / 1200 ms
+ 207                                                      8–16 sn ara              elma sekmesi
+
+       Kanalizasyon · vana            2400     —          8/20 · İskelet ·         Dekor · çarpışma yok / 900 ms vana
+ 208   kontrolü                                           8–16 sn ara
+
+       Maden · vagon itme             3200     —          8/26 · İskelet ·         Dekor · çarpışma yok / ray döngüsü
+ 209                                                      8–16 sn ara
+
+
+
+
+UMUT TAŞCI          /       ANDROID   •    2D PIXEL ART                                                           046
+THE ARTHER          /    V16                                 EK A        /   ZAMANLAMA
+
+
+
+Özel hareketler ve diyalog
+No    Hareket                     ms       H/E/D      Hız / adım              Kontrol ve ses işareti
+
+      Yanardağ · ısı ölçümü       2000     —          8/16 · İskelet ·        Dekor · çarpışma yok / sessiz
+210                                                   8–16 sn ara
+
+      Buz · elleri ovuşturma      1800     —          8/15 · İskelet ·        Dekor · çarpışma yok / sessiz
+211                                                   8–16 sn ara
+
+      Filo · teknisyen kontrolü   2600     —          8/21 · İskelet ·        Dekor · çarpışma yok / 1200 ms alet
+212                                                   8–16 sn ara
+
+      Yörünge · cam silme ve      2800     —          8/23 · İskelet ·        Dekor · çarpışma yok / 1900 ms bez
+213   irkilme                                         8–16 sn ara             durur
+
+
+
+
+UMUT TAŞCI      /       ANDROID   •    2D PIXEL ART                                                       047
+THE ARTHER        /    V16                                   EK B    /   SES
+
+
+
+Ses bankası ve miksaj
+V12'nin ağız kapalıyken sessizlik, manuel ilerleme, ses ayarları ve sahne kuralları sürer. Aşağıdaki
+sayılar üretim hedefidir. Sesler çevrimdışı çalışacak. Sound ile özgün örnek üretilecek, oyun kodu
+olayları ve varyasyonları yönetecek.
+
+Konuşma
+Jack, Track, Rossa ve Mena gruplarının her biri 10 konuşma ve 4 tepki, Varron 12 konuşma ve 5 tepki
+kullanır. Toplam 73 örnek, çoğu 100–400 ms. Normal, şaşkın, sinirli, soru, sevinç, alay, endişe,
+düşünme, hayal kırıklığı ve kararlılık için ayrı ritimler seç. Varron derin uğultu, mekanik rezonans,
+elektronik titreşim ve kısa açılış tıkı kullanır. Konuşma katmanları kapanışta birlikte susar.
+
+İki ses arasında hedef boşluklar ms cinsinden Jack 120–180, Track 90–140, Rossa 85–135, Mena
+130–190, asker 100–170, ağır 160–230, bilim insanı 90–150, mağazacı 140–220, Varron 200–320. Her
+2–4 harfte fırsat kontrolü yap. Önceki ses bitmeden yenisini başlatma. Son iki örneği tekrarlama.
+Virgül 150 ms, üç nokta 400 ms sessizlik. Noktada alçal, soruda yüksel, ünlemde kısa vurgu, ?! için
+şaşkınlık seç. Durakları kart süresine dahil et.
+
+Dövüş ve miksaj
+Hava, yüzeye özgü darbe ve kısa vurgu katmanları. Iskada yalnız hava. Darbe başlangıcı temas
+karesine oturur. Jack sol, sağ, tekme, aparkat ve dolu yumrukta 33, 33, 50, 67 ve 67 ms görsel
+vurgu. 5 hafif, 5 ağır, 4 tekme, 3 aparkat, 3 enerji, 6 hava, 5 metal, 4 kalkan, 5 düşüş çeşidi. Küçük
+perde ve seviye farkları kullan.
+
+Başlangıçta 24 eşzamanlı efekt kanalı. Öncelik sırası tehlike, oyuncu, yakın düşman, mekanizma,
+adım, dekor. Aynı temasları 60 ms içinde grupla, ayrı uyarıları koru. Çıkışta tepe sınırlayıcı kullan.
+Ekran dışından yeni saldırı yok. Telefon hoparlöründe test et.
+
+Keşifte tema döngüsü, yoğun savaşta aynı parçanın hareketli katmanı, mağazada rahat müzik.
+Diyalogda müziği kıs, gizemde ortamı öne çıkar. Mini bossta kısa geçiş, ana bossta savaş parçası,
+Varron'a özgü final. Ölüm kısa kapanış, başarı zafer melodisi. Varron'un çift rölesi ofisten robota
+taşınır.
+
+Planlanan 282 efekt ve ortam dosyası 73 vokal, 40 yakın dövüş, 30 silah, 45 düşman ve boss, 35
+çevre ve adım, 25 mizah, 20 arayüz, 14 atmosfer. Kısa efektler mono, uzun ortam sıkıştırılmış, müzik
+akıştan. Müzik hariç 15–35 MB ilk hedef. Gerçek boyut ve performans ölçülmedi.
+
+Sound ile kelimesiz, kuru, yankısız kısa mırıltılar üret. Kod ses seçimi, kesme, seviye ve tekrarları
+yönetir. Dört ortak insan grubu ve Varron için V13 sayılarında kısa örnek hedefle. Tok ve sıcak grup
+Jack ile köylülere, kuru ve kesik grup Track ile askerlere, canlı grup Rossa ile hareketli sivillere, sakin
+grup Mena ile bilim insanlarına gider. Grupları rolle sınırlama. Aynı grupta konuşan iki kişiye ayrı ritim
+ve sabit perde ver. Bir replikte perde gezinmesin. Varron yavaş, çift katmanlı, orta frekansta da
+duyulan metalik bir rezonansa sahip. İlk sahnede mırıltı yok.
+
+Ağız kapalı, yarım ve açık olmak üzere üç poz. 12 kare/sn hızda 2–3 kare sesli, 1–2 kare sessiz diziler.
+Her açılışta son iki örneği dışla. Noktalama boşlukları 2–4 kare. Her harfe ses bağlama. Poz ve ses
+aynı zaman çizelgesini izler. Kapanmadan 5 ms önce sesi sıfıra indir. Konuşma kanalında yankı
+kuyruğu yok. Kesme, atlama ve duraklatma ses kuyruğunu temizler. Arka planda ağız oynatan
+kalabalık duyulmaz.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                   048
+THE ARTHER        /    V16                                    EK B   /   SES
+
+
+
+Ses bankası ve miksaj
+Dokunma
+En fazla iki satır. Normal kart 3 sn, kısa tepkiler 0,6–1,5 sn. Uzun metni anlamlı yerde böl. Türkçe
+harfler bütün olarak açılır. Metni baştan yerleştir, görünür karakter sayısını artır. Yazılırken dokunmak
+tamamlar ve ağzı kapatır. Tamamlandığında dokunmak ilerletir. Otomatik geçiş yok. Sağ üstteki Atla
+3 sn işlem olmazsa gizlenir. Gizliyken ilk dokunuş yalnız düğmeyi gösterir. Atla doğrudan mevcut
+sahnenin sonuna gider. Aynı dokunuş oyun alanına geçmez. Son durum tek kez uygulanır. Sahne
+sonunda bekleyen mırıltılar ve kamera hareketleri kalmaz.
+
+Ses miksajı
+Müzik, efekt, konuşma ayarları korunur. Diyalog sırasında müziği 4 dB ve ortamı 6 dB kıs. 0,1 sn giriş,
+0,3 sn dönüş. Dövüşte tehlike uyarıları, oyuncunun isabetleri, yakın düşmanlar ve dekor sırasıyla
+öncelikli. Birbirinin aynı temasları 60 ms içinde grupla. Bu kural ayrı saldırı uyarılarını kesmez.
+Telefonun tek hoparlöründe test et. Tüm uyarıların görsel işareti de olmalı.
+
+Savuruş, temas ve zemin ayrı olaylar. Boşa yumruk yalnız hava sesi verir. Aynı isabette saldıran ve
+hedef iki kez darbe çalmaz. Kumaşta tok, zırhta kısa metalik, kalkanda boş bir çınlama. Iskada temas
+yok. Jack şarjı 250 ms anında yükselmeye başlar, 1200 ms dolumda kısa klik, tutarken düşük döngü,
+bırakınca kes. Track yenileme 0 / 600 / 1350 ms anlarında kilit açma, hücre takma ve hazır sesi. 1500
+ms sonunda ateş serbest. Düşman hazırlığında hareketin kaynağı duyulur. Seri atışlar gerçek
+çıkışlara bağlanır. İptalde kalan olaylar silinir.
+
+Ortam ve oyuncular
+Köyde yaprak ve uzaktan değirmen, kanalizasyonda boru ve damla, madende ray ve kırıntı,
+yanardağda çatlayan kor, buzda rüzgâr ve buz gerginliği, filoda uzaktaki pervane, istasyonda
+havalandırma ve seyrek röleler. Aynı anda bir ana ortam ve en fazla iki yakın dekor sesi. Tehdit
+sesiyle aynı ritimde dekor kullanma.
+
+Standart insan boyu 1,00. Ayak, el, göz ve omuz bağlantıları ortak. Köylü önlük, hasır şapka ve
+sepetle, bilim insanı kısa beyaz önlük, turkuaz kart ve el terminaliyle okunur. Dekor kontrastı düşük.
+Köylü sepetten düşen elmayı ayağıyla durdurur. Bilim insanı tüp camını siler, içerideki hareketi fark
+edince bir adım geri çekilir. Tüpler etkileşimsiz. Animasyon başlangıçlarını dağıt. Konuşma sırasında
+arka planı sakinleştir.
+
+Yakın dövüşte kilit silüetler elle çizilir. Yakalama, fırlatma, ortak skeçler ve sahne oyunculuğunda
+parçalı 2D iskelet kullan. Basamaklı pozlar, tam piksel hizası, en yakın komşu örnekleme. Omuz ve
+bilek bozulursa o kareyi elle düzelt. Mevcut motorun iskelet araçlarını önce dene. Spine seçilirse
+lisans ve çalışma zamanı uyumunu doğrula. Ara sahneler oyun içi. Hikâyedeki sabit roller korunur.
+Seçili karakter ve kostüm ortak sahneye tek kez yerleşir.
+
+Pratik başlangıç ayarları
+Müzik %65, efekt %90, konuşma %80. Uyarı, savuruş, temas ve malzeme katmanlarını ayır. Kapalı
+ağız karelerinde konuşma kanalı sıfır olmalı. Varron için ilk ofis anında iki röle, dev robotta aynı çift
+tık daha tok. Finalde 100 ms müzik kesme, 350 ms arıza, 600 ms diz, 1.800 ms çekirdek, 2.600 ms
+sessizlik.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                    049
+THE ARTHER         /    V16                                        EK C    /   38 SAHNE
+
+
+
+Sinematik yönetimi
+38 sinematik • 12 kare/sn • 3.912 kare • 05:26 hareket. Kareler her sahnede 1’den başlar. İlk ve son
+kare dahildir. Okuma, kart beklemeleri ve jenerik ek süre alır. Zaman kodları yalnız hareket
+toplamıdır.
+
+V15 sinematiklerde önceliklidir. V14 satır 200–203 ve eski sahne örneklerinin yerini alır. İlk yüz 09’da
+Track'in üçüncü kontrol yanıtından sonra. Öncesinde fotoğraf, gölge, ekran veya yansımadan yüz
+okunmaz. Törende yalnız Elena. 23 dört saniyelik savunma sahnesidir.
+
+Yatay piksel sahne, 60 Hz oyun, tam piksele hizalı hareket, genelde %110–135 yakınlık. İnce şeritler,
+gizli oyun göstergeleri, kapalı hareket kontrolleri. Geçişler 3–6 kare içinde. 29–34 arası kesintisiz tek
+sekans, bölüm numaraları korunur.
+
+Dublaj yok. Üç ağız pozu, kapalıyken sessizlik. 09’daki kadraj dışı replikler yalnız altyazı. Normal kart
+3 sn içinde yazılır, uzun satırlar bölünür. Okurken kamera ve ana hareket bekler, nefes ve mimik
+sürer. Dokunma metni tamamlar, sonraki ilerletir. Atla üç saniyede gizlenir, ilk dokunuş geri getirir.
+Atla yalnız mevcut numaranın son durumunu bir kez uygular.
+
+Track 09, Mena 16, Rossa 20 sonunda açılır. Seçili kahraman buluşmada kendi işaretine gelir, ikinci
+kopya yok. Dövüşte diğerleri sırasıyla bakım terminali, enerji hattı, dağıtım, iklim merkezi, kalkış ve
+kapsül kontrolünde. Track seçiliyse önceden kurduğu otomasyon devrededir. 06 ve 28 sonunda boss
+girişini ikinci kez oynatma.
+
+Hareket süresi • diyalog beklemeleri hariç
+01–07                                                                                                    55 sn
+
+08–10                                                                                                    32 sn
+
+11–12                                                                                                    15 sn
+
+13–15                                                                                                    19 sn
+
+16–18                                                                                                    24 sn
+
+19–23                                                                                                    41 sn
+
+24–34                                                                                                    101 sn
+
+35–38                                                                                                    39 sn
+
+Yerel kareler 1’den, zaman aralıkları 0 ms’den başlar. Başlangıç dahil, bitiş hariç. 12 kare/sn için mutlak kare
+sınırını en yakın ms’ye yuvarla. Her kareyi tek tek 83 ms’ye kısaltma. Tabloda hareketlerin yerel saatleri
+bulunur.
+
+
+
+
+UMUT TAŞCI     /       ANDROID   •   2D PIXEL ART                                                          050
+THE ARTHER       /    V16                                          EK C   /   SİNEMATİK
+
+
+
+01           Bilinmeyen Adam
+Başlangıç 00:00 • 12 sn • 144 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–12      0–1000            Siyah ekran, elektronik uğultu, çift   —
+                            röle, yıldızlar.
+
+13–36     1000–3000         Solda Dünya, sağda beyaz               —
+                            istasyon. Kamera mavi ARTHER
+                            yazısına yaklaşır. Antenler döner.
+
+37–60     3000–5000         Laboratuvara kes. Yeşil tüpler,        —
+                            hareketli grafikler, masada sırtı
+                            dönük Varron.
+
+61–78     5000–6500         Sağ omza yaklaş. Fotoğraftaki          —
+                            kadının yüzü belirsiz. Varron başını
+                            eğer.
+
+79–96     6500–8000         Fotoğrafı bırakır. Monitör kırmızı.    Ekran — Enerji talebi güvenli sınırı aşıyor. •
+                                                                   Ekran — Gezegen dengesi tehlikeye girebilir.
+                                                                   • Ekran — Yönetici onayı gerekiyor.
+
+97–114    8000–9500         Eldivene yakın plan. Altı kare         —
+                            tereddüt, kapsüle bakış, enerji
+                            aktarımına onay.
+
+          9500–11000        Halkalar döner, ışıklar kızarır.       —
+115–132                     Kamera geriler.
+
+          11000–12000       Dış plan. Mavi ışıkların bir kısmı     —
+133–144                     kırmızıya döner. Karar.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                           051
+THE ARTHER        /    V16                                           EK C   /   SİNEMATİK
+
+
+
+02           Festival Sabahı
+Başlangıç 00:12 • 10 sn • 120 kare
+
+Kare      Yerel ms           Kamera ve hareket                       Altyazı ve ekran
+
+1–24      0–2000             Dünya, bulut örtüsü ve yeşil            —
+                             dağlara doğru alçal.
+
+25–48     2000–4000          Köyde sağa kay. Değirmenler,            —
+                             bayrak asan köylüler, koşan
+                             çocuklar, tezgâh. Köylü elmayı
+                             ayağıyla durdurur.
+
+49–72     4000–6000          Meydanda bekle.                         Ekran — THE ARTHER • Ekran — Bir hayat
+                                                                     uğruna bütün bir dünya.
+
+73–90     6000–7500          Logo söner. Jack'in penceresine         —
+                             yaklaş, içeri kes.
+
+91–108    7500–9000          Uyku balonu festival gürültüsüyle       —
+                             patlar. Jack gözlerini açıp doğrulur.
+
+          9000–10000         Gözleri büyür, yataktan kalkar.         Jack — Sonunda festival günü!
+109–120
+
+
+
+03 Aile Fotoğrafı
+Başlangıç 00:22 • 5 sn • 60 kare
+
+Kare      Yerel ms           Kamera ve hareket                       Altyazı ve ekran
+
+1–15      0–1250             Jack bandanasını düzeltip kapıya        —
+                             yürür.
+
+16–27     1250–2250          Durur, duvardaki fotoğrafa döner.       —
+
+28–42     2250–3500          Küçük Jack ve ailesine yaklaş.          —
+                             Gülümseme kaybolur.
+
+43–51     3500–4250          Jack tekrar gülümser.                   Jack — Bugünkü en büyük sorunum ne
+                                                                     yiyeceğime karar vermek olacak.
+
+52–60     4250–5000          Kapıyı açar. Oyun kamerası ve ilk       —
+                             kontrol.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                          052
+THE ARTHER        /    V16                                         EK C   /   SİNEMATİK
+
+
+
+04           Festival İndirimi
+Başlangıç 00:27 • 5 sn • 60 kare
+
+Kare      Yerel ms           Kamera ve hareket                     Altyazı ve ekran
+
+1–12      0–1000             Tezgâha yaklaş. Satıcı bezle siler.   Satıcı — Günaydın Jack! Her zamankinden
+                                                                   mi?
+
+13–24     1000–2000          İki parmak kalkar.                    Jack — Bugün festival. Her zamankinin iki katı
+                                                                   olsun.
+
+25–36     2000–3000          Satıcı avucunu açar.                  Satıcı — Paran var mı?
+
+37–48     3000–4000          Cepten toz çıkar. Satıcı başını       Jack — Festival indirimi var mı? • Satıcı —
+                             sallar.                               Senin için yok.
+
+49–60     4000–5000          Jack kameraya gözlerini kısar.        Jack — Dostluğumuzun geldiği noktaya bak.
+                             Kontrol döner.
+
+
+
+05 Felaketin Başlangıcı
+Başlangıç 00:32 • 12 sn • 144 kare
+
+Kare      Yerel ms           Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500             Meydanda Jack'i izle. Kuşlar aynı     —
+                             yöne kaçar.
+
+19–36     1500–3000          Rüzgâr diner, bayraklar düşer,        —
+                             değirmen yavaşlar, müzik bozulur.
+
+37–54     3000–4500          Çark durur. Tek kaşını kaldıran       Jack — Bu normal mi?
+                             Jack'e yaklaş.
+
+55–78     4500–6500          Yukarı kay. Kara bulutlar, kırmızı    —
+                             dalga, kısa sarsıntı.
+
+79–96     6500–8000          Meyve düşer, çocuk annesine           Jack — Daha öğlen bile olmadı...
+                             sarılır, Jack yumruklarını sıkar.
+
+97–120    8000–10000         Sağdan üç muhafız. Öndeki             Muhafız — Bölge ARTHER yönetiminin emriyle
+                             sopasını kaldırır.                    kontrol altına alınmıştır! • Muhafız — Herkes
+                                                                   meydanı terk etsin!
+
+          10000–11000        Jack öne çıkar.                       Jack — Festival için biraz fazla ciddi bir
+121–132                                                            güvenlik ekibi değil misiniz? • Muhafız — Geri
+                                                                   çekil!
+
+          11000–12000        Halkı arkasına alır. Kamera açılır,   Jack — Önce insanlara neler olduğunu
+133–144                      ilk savaş.                            açıklayın.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                          053
+THE ARTHER       /    V16                                         EK C   /   SİNEMATİK
+
+
+
+06           Eski Muhafız
+Başlangıç 00:44 • 5 sn • 60 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500            Jack hareketsiz Wooden Guardian'a     —
+                            rahatça yaklaşır.
+
+19–30     1500–2500         Gözler kırmızı, ahşap gıcırdar.       —
+
+31–42     2500–3500         Baş Jack'e döner.                     Jack — Yıllardır bizi koruyordun.
+
+43–54     3500–4500         Robot yumruklarını sıkar. Jack iki    Jack — Konuşarak çözemeyeceğiz anlaşılan.
+                            adım geriler.
+
+55–60     4500–5000         Geniş arena. Savaşa geç.              —
+
+
+
+07 Köyün Altında
+Başlangıç 00:49 • 6 sn • 72 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500            Değirmenci devre dışı robotun         Değirmenci — Değirmenlerin enerji
+                            yanına koşar.                         bağlantıları eski su kanallarının altından
+                                                                  geçiyor.
+
+19–36     1500–3000         Sağa kay, kapağı göster.              Jack — Sorunun kaynağı köyün altında olabilir
+                                                                  mi? • Değirmenci — Olabilir. Ama aşağıda
+                                                                  neyle karşılaşacağını bilmiyoruz.
+
+37–54     3000–4500         Jack kapağı açar. Yeşil gaz,          —
+                            büyüyen gözler, burnunu tutar.
+
+55–72     4500–6000         El sallar, atlar. Kararma ve sonuç.   Jack — Döndüğümde festival devam edecek.
+                                                                  Yemeğimi de saklayın!
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                           054
+THE ARTHER       /    V16                                        EK C   /   SİNEMATİK
+
+
+
+08           Track ile Tanışma
+Başlangıç 00:55 • 9 sn • 108 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–18      0–1500            Çamur sıçrar. Jack ayağının altına   Jack — Festivalden buraya gelmeyi nasıl
+                            bakar.                               başardım, gerçekten bilmiyorum.
+
+19–36     1500–3000         Sağa kay. Terminal ışığı Track'in    —
+                            gözlüğünde.
+
+37–48     3000–4000         Omza dokunuş. Track cihazını az      Jack — Burada mı yaşıyorsun? • Track —
+                            daha düşürür.                        Hayır.
+
+49–60     4000–5000         Ekrana döner.                        Jack — Peki ne yapıyorsun? • Track —
+                                                                 Dünyayı kurtarmaya çalışıyorum.
+
+61–78     5000–6500         Jack çevreyi süzer. Fare geçer.      Jack — Biraz daha iyi bir yer bulamadın mı? •
+                                                                 Track — Daha iyi bir fikrin varsa dinliyorum.
+
+79–90     6500–7500         Track ağır ağır döner.               Jack — Pencereleri açabiliriz. • Track —
+                                                                 Yeraltındayız.
+
+91–108    7500–9000         Sessizlik. Kayıt açılır.             Track — Gel. Sana bir şey göstereceğim.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                         055
+THE ARTHER       /    V16                                             EK C   /   SİNEMATİK
+
+
+
+09           ARTHER'in Geçmişi
+Başlangıç 01:04 • 18 sn • 216 kare
+
+Kare      Yerel ms          Kamera ve hareket                         Altyazı ve ekran
+
+1–24      0–2000            Terminale yaklaş. Dünya                   Track — ARTHER dünyanın atmosferini,
+                            üzerindeki enerji hatları.                iklimini ve enerji akışını düzenleyen bir
+                                                                      sistem. • Jack — Peki onu kim bozdu? • Track
+                                                                      — Varron.
+
+25–54     2000–4500         Soluk arşiv görüntüsü. Törende            Elena — Bugün yalnızca bir makineyi
+                            yalnız Elena var. Varron hiçbir           çalıştırmıyoruz. Gelecek nesillere
+                            açıdan görünmez.                          yaşayabilecekleri bir dünya bırakıyoruz.
+
+55–78     4500–6500         Ayrı anı. Pencerede yalnız Elena.         Varron (kadraj dışı) — Başardık. • Elena —
+                            Varron kadraj dışında, yansıma            Asıl işimiz şimdi başlıyor. Onu korumamız
+                            yok.                                      gerekiyor.
+
+79–108    6500–9000         Hastane, tutulan el, sönen monitör,       Track — Yıllar sonra Elena'yı kaybetti.
+                            boş sandalye, fotoğraf. Sessiz
+                            montaj bittiğinde Track'e dön.
+
+          9000–11500        Takvim, gece, kapsül çizimleri ve         Track — Onu geri getirebileceğine inandı.
+109–138                     enerji hesapları. Yalnız eller, sırt ve
+                            omuzlar.
+
+          11500–13500       Track yakın planda. Varron hâlâ           Track — Bu enerji miktarını gezegenden
+139–162                     kadraj dışında.                           çekerseniz doğal denge bozulacak. • Varron
+                                                                      (kadraj dışı) — Hesaplamalarını tekrar kontrol
+                                                                      et. • Track — Üç kez kontrol ettim.
+
+          13500–14500       Kamera Varron'a döner. İlk tam            Varron — O hâlde dördüncü kez kontrol et.
+163–174                     yüz, soğuk bakış.
+
+          14500–16500       Varron terminale yaklaşır. Track          Varron — Bana yardım edecek misin? • Track
+175–198                     başını sallar. Ekranda kırmızı uyarı.     — Bunu yapamam. • Varron — O hâlde artık
+                                                                      burada bir işin yok. • Ekran — MERKEZİ
+                                                                      ERİŞİM İPTAL EDİLDİ
+
+          16500–18000       Kanalizasyona dön. Jack ciddi,            Jack — Onu durdurabilir miyiz? • Track — Biz
+199–216                     sonra yumruklarını tokuşturur.            mi? • Jack — Sen neyi kapatacağımızı söyle.
+                            Track düşünür ve katılır.                 Ben de önümüze çıkanları halledeyim. •
+                                                                      Track — Bu bilimsel bir yöntem değil. • Track
+                                                                      — Pekâlâ. Birlikte çalışabiliriz.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                                 056
+THE ARTHER        /    V16                                         EK C   /   SİNEMATİK
+
+
+
+10           Kristallere Giden Yol
+Başlangıç 01:22 • 5 sn • 60 kare
+
+Kare      Yerel ms           Kamera ve hareket                     Altyazı ve ekran
+
+1–12      0–1000             Boiler Room Disaster sonrası          —
+                             terminalde buluşma.
+
+13–24     1000–2000          Track mor hatları açar.               —
+
+25–36     2000–3000          Haritaya yaklaş.                      Track — Buldum. Enerji aktarım hattı Kristal
+                                                                   Mağaraları'ndan geçiyor.
+
+37–48     3000–4000          Jack çamuru siler.                    Jack — Orası da böyle mi kokuyor? • Track —
+                                                                   Kesinlikle daha temiz.
+
+49–60     4000–5000          Maden kapısı açılır.                  Jack — O zaman neden hâlâ buradayız?
+
+
+
+11 Kristallerin Sırrı
+Başlangıç 01:27 • 7 sn • 84 kare
+
+Kare      Yerel ms           Kamera ve hareket                     Altyazı ve ekran
+
+1–24      0–2000             Mağarayı tara. Vagonların önünde      —
+                             Jack kristale yaklaşır.
+
+25–42     2000–3500          El uzanır, uyarıyla donar ve geri     Track — Dokunma, Jack. • Jack — Sadece
+                             çekilir.                              bakıyordum.
+
+43–60     3500–5000          Mor ışık düzensiz yanar.              Track — Bunlar dünyanın doğal enerjisini
+                                                                   taşıyor. Taşıyabileceklerinden fazlasına
+                                                                   zorlanıyorlar.
+
+61–84     5000–7000          İnce çatlak. Jack iki adım geriler.   Jack — Bence bu kristali burada bırakalım.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                         057
+THE ARTHER       /    V16                                          EK C   /   SİNEMATİK
+
+
+
+12           Yüzde 38
+Başlangıç 01:34 • 8 sn • 96 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–24      0–2000            Arşiv ekranına yaklaş. Varron          —
+                            kapsül önünde, yüzü görülebilir.
+
+25–42     2000–3500         Gösterge büyür.                        Ekran — ENERJİ BİRİKİMİ — %38 • Jack —
+                                                                   Yüzde otuz sekiz neyin yüzdesi? • Track —
+                                                                   Deney için gereken enerjinin.
+
+43–66     3500–5500         Dünya haritasında iki kırmızı nokta.   Track — İki ana kaynak var. Jeotermal tesis
+                                                                   ve iklim merkezi. • Jack — Hangisi daha
+                                                                   yakın? • Track — Yanardağ.
+
+67–96     5500–8000         Sıcaklık göstergesi ve asansör         Jack — Daha serin bir seçeneğimiz yok mu? •
+                            kapısı. Yolculuk Stonebreaker          Track — Buz Dağları. • Jack — İkisinin
+                            sonrasında.                            ortasında güzel bir yer yok mu?
+
+
+
+13 Eski İş Yeri
+Başlangıç 01:42 • 5 sn • 60 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–18      0–1500            Asansör yükselir, alttan lav ışığı.    —
+
+19–30     1500–2500         Kapı açılır, bandana savrulur.         —
+
+31–42     2500–3500         Track tabelaya bakar.                  Track — Varron'un asistanı olmadan önce
+                                                                   burada çalışıyordum. • Jack — İşinden neden
+                                                                   ayrıldığını tahmin edebiliyorum.
+
+43–60     3500–5000         Boruları tesise kadar izle. Jack       Track — Bu tesis binlerce eve enerji
+                            ciddileşir.                            sağlıyordu. • Track — Şimdi enerjisinin büyük
+                                                                   bölümü tek bir kişiye gidiyor.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                          058
+THE ARTHER        /    V16                                          EK C   /   SİNEMATİK
+
+
+
+14           Varron'un Uyarısı
+Başlangıç 01:47 • 8 sn • 96 kare
+
+Kare      Yerel ms           Kamera ve hareket                      Altyazı ve ekran
+
+1–18      0–1500             Track panele yaklaşır. Ekranlar        —
+                             kapanır, çift röle.
+
+19–36     1500–3000          Varron monitörde yüzü açıkça           Varron — Track. Seni yeterince açık biçimde
+                             görünerek belirir.                     uyarmıştım.
+
+37–54     3000–4500          Track gözlüğünü düzeltir.              Track — Bu tesisi normale döndüreceğim. •
+                                                                    Varron — Bir zamanlar iyi bir asistandın.
+
+55–72     4500–6000          Jack ekrana sokulur. Sessiz bakış.     Jack — Benim için de söyleyecek bir şeyin var
+                             Track gözlerini kapatır.               mı? • Varron — Kim bu?
+
+73–96     6000–8000          Düğme, kapanan ekran, uzakta           Varron — Bu tesisi size bırakmayacağım.
+                             kırmızı gözler. Volcano Guardian
+                             savaşı.
+
+
+
+15 Yüzde 61
+Başlangıç 01:55 • 6 sn • 72 kare
+
+Kare      Yerel ms           Kamera ve hareket                      Altyazı ve ekran
+
+1–18      0–1500             Track olağan dışı aktarımı keser.      —
+
+19–30     1500–2500          Borular normale döner.                 —
+
+31–42     2500–3500          Uzak evler aydınlanır.                 —
+
+43–54     3500–4500          Laboratuvara kes. Varron'un            Ekran — ENERJİ BİRİKİMİ — %61
+                             yüzünde kararlılık.
+
+55–72     4500–6000          Alternatif kaynağı onaylar. Sıcaklık   Track — Buz Dağları'nın sıcaklık değerlerini
+                             düşer. Lavlara bakan Jack'e dön.       görmek ister misin? • Jack — Şu anda kulağa
+                                                                    harika geliyor.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                          059
+THE ARTHER       /    V16                                          EK C   /   SİNEMATİK
+
+
+
+16           Buz Dağları ve Mena
+Başlangıç 02:01 • 11 sn • 132 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–24      0–2000            Fırtınada Jack kollarını ovuşturur,    Jack — Fikrimi değiştirdim. • Track — Henüz
+                            Track rahat.                           beş dakika oldu.
+
+25–48     2000–4000         Kulübeye sığınırlar. Jack kapıyı       —
+                            kapatır. Arkada bir ses.
+
+49–66     4000–5500         Sağa kay. Kızıl saçlı Mena             Mena — Seni tanıyorum.
+                            karanlıktan çıkıp Track'e bakar.
+
+67–84     5500–7000         Track geriler.                         Mena — Varron'un asistanısın. • Track —
+                                                                   Eskiden.
+
+85–108    7000–9000         Mena yakın plan. Kayıptan önce         Mena — Sizin birlikleriniz yüzünden insanlar
+                            durakla.                               evlerini kaybetti. • Mena — Kız kardeşimi de
+                                                                   onlar öldürdü. • Track — Bunu bilmiyordum. •
+                                                                   Mena — Bilmeniz onu geri getirmeyecek.
+
+          9000–11000        Track kayıtları uzatır. Mena inceler   Track — Varron'un planına karşı çıktığım için
+109–132                     ve hafifçe gülümser. Ekibe katılır.    kovuldum. • Jack — Ben Jack. Bu da Track.
+                                                                   Bilmediğin bir şeyi sorarsan cevabı yaklaşık
+                                                                   yarım saat sürüyor. • Track — Açıklamalarım
+                                                                   genellikle iki dakikadan kısa. • Mena — Yolda
+                                                                   birbirinizi yemeyecekseniz anlaşabiliriz.
+
+
+
+17 Kutup Ayısı
+Başlangıç 02:12 • 4 sn • 48 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–12      0–1000            Yorgun ayı geri çekilir.               —
+
+13–24     1000–2000         Mena dur işareti verir.                —
+
+25–36     2000–3000         Ayı sağ salim mağarasına gider.        —
+
+37–48     3000–4000         Jack ve Mena bakışır.                  Mena — Ona zarar vermeden yolu açtık. •
+                                                                   Jack — Onun da yeterince kötü bir günü
+                                                                   vardı.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                          060
+THE ARTHER       /    V16                                        EK C   /   SİNEMATİK
+
+
+
+18           Yüzde 79
+Başlangıç 02:16 • 9 sn • 108 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–24      0–2000            Snow Globe sonrası Track iklimi      —
+                            düzeltir. Fırtına hafifler.
+
+25–42     2000–3500         Mena telsize uzanır, evler           —
+                            aydınlanır.
+
+43–60     3500–5000         Mena Track'e gelir.                  Mena — Sana karşı söylediklerim için
+                                                                 üzgünüm. • Track — Endişelenmekte
+                                                                 haklıydın. • Mena — Yardım ettiğin için
+                                                                 teşekkür ederim.
+
+61–84     5000–7000         Terminal kızarır.                    Ekran — ENERJİ BİRİKİMİ — %79 • Track —
+                                                                 İstasyondaki rezervleri kullanıyor. Kaynakları
+                                                                 kapatmamız artık yeterli olmayacak.
+
+85–108    7000–9000         Mena filoyu gösterir, yumruğunu      Mena — Gökyüzü Filosu. Orada bizi istasyona
+                            sıkar. Üçlü yük platformuna çıkar.   götürebilecek araçlar var. • Mena — Kız
+                                                                 kardeşimin ölümünden sorumlu kişi hesap
+                                                                 verecek. • Jack — Önce dünyayı kurtaralım.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                         061
+THE ARTHER        /    V16                                          EK C   /   SİNEMATİK
+
+
+
+19           Rossa ile İlk Karşılaşma
+Başlangıç 02:25 • 14 sn • 168 kare
+
+Kare      Yerel ms           Kamera ve hareket                      Altyazı ve ekran
+
+1–24      0–2000             Gemiler arasından güverteye kay.       Track — Yükseklikten mi korkuyorsun? • Jack
+                             Jack aşağı bakıp geri sıçrar.          — Hayır. Yere çok değer veriyorum.
+
+25–48     2000–4000          Beyaz aracın altında iki ayak.         —
+                             Anahtar sesi, Rossa kayarak çıkar.
+
+49–66     4000–5500          Gözlük alna kalkar. Jack'e kes.        —
+                             Gözleri büyür, ağzı açılır, iki kalp
+                             belirip söner.
+
+67–84     5500–7000          Rossa yere bakıp elini uzatır.         Jack — Merhaba... Ben... Şey... • Rossa — Şu
+                                                                    yerdeki anahtarı uzatır mısın?
+
+85–102    7000–8500          Jack tornavida verir.                  Jack — Buyur. • Rossa — O tornavida.
+
+          8500–10000         Çekiç uzatır.                          Jack — Pardon. Bu? • Rossa — O da çekiç.
+103–120
+
+          10000–11500        Track yüzünü, Mena gülüşünü            Track — Jack, sen biraz otur istersen.
+121–138                      gizler.
+
+          11500–13000        Jack göğsünü gerer.                    Jack — Ben Jack. Oldukça iyi bir dövüşçüyüm.
+139–156                                                             • Rossa — Dövüşçü olduğun belli. Tamirci
+                                                                    olmadığın da.
+
+          13000–14000        Jack başını kaşır. Rossa gülüp işe     Jack — Normalde böyle değilim. • Track —
+157–168                      döner.                                 Normalde de böyle.
+
+
+
+20 Pilotla Anlaşma
+Başlangıç 02:39 • 5 sn • 60 kare
+
+Kare      Yerel ms           Kamera ve hareket                      Altyazı ve ekran
+
+1–18      0–1500             Track istasyonu gösterir.              —
+
+19–30     1500–2500          Rossa kilitli terminali işaret eder.   —
+
+31–42     2500–3500          Uzakta Attack Helicopter.              Rossa — O helikopter havadayken kalkış izni
+                                                                    alamayız.
+
+43–60     3500–5000          Jack yumruklarını tokuşturur.          Jack — Senin için o helikopteri halledebilirim.
+                             Rossa katılır.                         • Rossa — Dünya için halletsen daha iyi olur.
+                                                                    • Jack — Evet. Dünya. Zaten onu
+                                                                    kastetmiştim. • Mena — Elbette.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                             062
+THE ARTHER        /    V16                                        EK C   /   SİNEMATİK
+
+
+
+21           Kalkışa Hazır
+Başlangıç 02:44 • 8 sn • 96 kare
+
+Kare      Yerel ms           Kamera ve hareket                    Altyazı ve ekran
+
+1–24      0–2000             Helikopter sonrası yeşil terminal.   Rossa — Fena değil, sarışın. • Jack — Adımı
+                             Rossa kapıyı açar. Jack gururla      hatırlıyor musun? • Rossa — Jack. • Track —
+                             Track'e döner.                       Hayır. Bu bir başarı değil.
+
+25–48     2000–4000          Jack yardımcı pilot koltuğuna        Rossa — Orası yardımcı pilotun yeri. • Jack —
+                             oturur.                              Yardımcı olabilirim. • Rossa — Uçuş tecrüben
+                                                                  var mı? • Jack — Çok yükseğe
+                                                                  zıplayabiliyorum.
+
+49–72     4000–6000          Rossa arkayı gösterir. Jack başı     Rossa — Arkaya geç. • Jack — Pencere kenarı
+                             önde kalkar.                         benim olsun bari.
+
+73–96     6000–8000          Motorlar çalışır. Dış planda araç    —
+                             bulutlara yükselir.
+
+
+
+22 Dünyanın Ötesinde
+Başlangıç 02:52 • 10 sn • 120 kare
+
+Kare      Yerel ms           Kamera ve hareket                    Altyazı ve ekran
+
+1–30      0–2500             Atmosfer geçilir, mavi siyaha        —
+                             döner.
+
+31–54     2500–4500          Pencerede Jack ve gezegendeki        Jack — Köyümden çıktığımda sadece oradaki
+                             kırmızı dalgalar.                    insanlara yardım etmek istiyordum.
+
+55–78     4500–6500          Mena yanına oturur, Jack başını      Mena — Şimdi çok daha fazla insan için
+                             eğer.                                buradayız. • Jack — Başka çocukların benim
+                                                                  gibi boş bir eve dönmesini istemiyorum.
+
+79–96     6500–8000          Kokpitten bakan Rossa hafifçe        —
+                             gülümser.
+
+97–120    8000–10000         Mena omzuna dokunur. Rossa öne       Mena — O zaman elimizden geleni yapacağız.
+                             döner.                               • Rossa — İstasyona yaklaşıyoruz. Hazırlanın.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                        063
+THE ARTHER       /    V16                                         EK C   /   SİNEMATİK
+
+
+
+23           İstasyon Savunması
+Başlangıç 03:02 • 4 sn • 48 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–12      0–1000            Laboratuvar ekranında yaklaşan        Ekran — ENERJİ BİRİKİMİ — %91
+                            araç.
+
+13–24     1000–2000         Çift tık. Yüzü açık Varron araca      Varron — Demek gerçekten buraya kadar
+                            bakar.                                geldin, Track.
+
+25–36     2000–3000         Eldivene kes. Savunmayı               Varron — Bütün girişleri kapatın.
+                            etkinleştirir.
+
+37–48     3000–4000         Beyaz koridorlar kırmızıya döner.     —
+                            Kokpit alarmına bağla.
+
+
+
+24 Bakım Hangarı
+Başlangıç 03:06 • 7 sn • 84 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500            Kokpit kırmızı yanar.                 —
+
+19–30     1500–2500         Rossa kumandaları çevirir.            —
+
+31–42     2500–3500         Track haritayı gösterir.              Track — Ana hangarlar kilitlendi. Eski bakım
+                                                                  girişini kullanabiliriz. • Rossa — Tutunun.
+
+43–66     3500–5500         Aracı istasyonun altına doğru izle.   —
+
+67–84     5500–7000         Takımlar açılır, hafif sarsıntı.      Jack — İşte bu yüzden bir pilota ihtiyacımız
+                            Kapının ardında beyaz hangar,         vardı. • Rossa — Bunu nihayet anlamana
+                            yeşil tüpler, bilim insanları.        sevindim.
+
+
+
+25 Yüzde 98
+Başlangıç 03:13 • 6 sn • 72 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500            Araştırma odasında ekip terminale     Ekran — ENERJİ BİRİKİMİ — %98
+                            yaklaşır.
+
+19–36     1500–3000         Mena kapsül verilerini inceler.       Mena — Gerçekten başarılı olabilir mi? •
+                                                                  Track — Teorik olarak evet. Ama sonucu
+                                                                  bilmiyoruz.
+
+37–54     3000–4500         Jack ekrana yaklaşır.                 Jack — Yüzde yüze ulaştığında ne olacak? •
+                                                                  Track — Deney hazır olacak. Varron'un son
+                                                                  onayı gerekecek.
+
+55–72     4500–6000         Geri aktarım görünür. Alarm ve        Track — Enerji tüketilmeden geri aktarabiliriz.
+                            kontrol odası kapısı.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                          064
+THE ARTHER       /    V16                                         EK C   /   SİNEMATİK
+
+
+
+26           Söz
+Başlangıç 03:19 • 6 sn • 72 kare
+
+Kare      Yerel ms          Kamera ve hareket                     Altyazı ve ekran
+
+1–18      0–1500            Büyük kapı önünde Rossa seslenir.     Rossa — Jack.
+                            Jack döner.
+
+19–36     1500–3000         Ciddi bakış. Yanıttan önce durakla.   Rossa — İçeride dikkatli ol. • Jack — Benim
+                                                                  için endişeleniyor musun? • Rossa — Evet.
+                                                                  Senin için.
+
+37–54     3000–4500         Jack gözlerini açar, Track'e döner.   Jack — Track, bunu duydun mu? • Track —
+                                                                  Duydum. • Jack — Mena? • Mena — Hepimiz
+                                                                  duyduk Jack.
+
+55–72     4500–6000         Rossa gülümser. Jack başını sallar.   Rossa — Dünyaya sağ salim dön. Sonra
+                            Kapı açılır.                          konuşuruz. • Jack — Söz.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                         065
+THE ARTHER       /    V16                                          EK C   /   SİNEMATİK
+
+
+
+27           Varron ile Yüzleşme
+Başlangıç 03:25 • 18 sn • 216 kare
+
+Kare      Yerel ms          Kamera ve hareket                      Altyazı ve ekran
+
+1–24      0–2000            Kapılar ayrılır. Geniş planda enerji   —
+                            sistemi, Elena'nın kapsülü ve
+                            Varron.
+
+25–48     2000–4000         Dört kahraman girer. Varron            Varron — Track... Bütün uyarılarıma rağmen
+                            döner.                                 buraya kadar geldin. • Track — Bana
+                                                                   öğrettiğiniz her şey ARTHER'i korumak içindi.
+                                                                   Şimdi görevimi yapıyorum.
+
+49–72     4000–6000         Track'e yaklaşır.                      Varron — Artık burada bir görevin yok. •
+                                                                   Track — Dünyayı korumak için sizin izninize
+                                                                   ihtiyacım yok.
+
+73–96     6000–8000         Mena yumrukları sıkılı öne çıkar.      Mena — Buz Dağları'ndaki birlikler sizin
+                            Varron gözünü kaçırır.                 emirlerinizi yerine getiriyordu. • Mena — Kız
+                                                                   kardeşimi öldürdüler. • Varron — Yaşananlar
+                                                                   planımın bir parçası değildi. • Mena — Ama
+                                                                   sizin kararlarınızın sonucuydu.
+
+97–126    8000–10500        Kapsüle yaklaş.                        Varron — Bunun için aylarca çalıştım. Elena
+                                                                   geri döndüğünde her şeyi düzelteceğim. •
+                                                                   Track — Başarılı olacağından bile emin
+                                                                   değilsiniz.
+
+          10500–12500       Jack öne çıkar. Varron ona bakar.      Jack — Ya Elena geri dönerse? • Jack —
+127–150                                                            Korumak için yıllarını verdiği dünyanın ne
+                                                                   hâle geldiğini ona nasıl açıklayacaksın?
+
+          12500–14000       Varron yakın plan. Kaşları çatılır,    Varron — Yeter!
+151–168                     eli titrer.
+
+          14000–16000       Metal kapılar açılır. Ayaklardan       —
+169–192                     gövdeye, silahlara, roketlere ve
+                            kollara yüksel.
+
+          16000–18000       Platform kokpite çıkar. Kapak          Varron — Bütün savunmalarımı geçmeyi
+193–216                     kapanır, gözler kızarır.               başardınız. • Varron — Ama burada
+                                                                   duracaksınız.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                           066
+THE ARTHER       /    V16                                        EK C   /   SİNEMATİK
+
+
+
+28           Son Savaş
+Başlangıç 03:43 • 5 sn • 60 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–18      0–1500            Robot adım atar. Kamera beş katlık   —
+                            boy farkını gösterecek kadar
+                            geriler.
+
+19–36     1500–3000         Ekip bakışır.                        Track — Birimizin onu oyalaması gerekiyor.
+                                                                 Diğer üç kişi kontrol sistemlerine ulaşmalı.
+
+37–48     3000–4000         Seçili kahraman öne, diğer üçü       —
+                            bakım kapısına gider.
+
+49–60     4000–5000         Savaş pozu, boss barı ve oyun        —
+                            kamerası. Kontrol açılır.
+
+
+
+29 Yüzde 100
+Başlangıç 03:48 • 10 sn • 120 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–24      0–2000            2,60 sn yenilgi bittikten sonra      —
+                            kokpit açılır. Varron iner, gözler
+                            söner.
+
+25–42     2000–3500         Üç arkadaş döner. Alarm.             Ekran — ENERJİ BİRİKİMİ — %100 • Ekran —
+                                                                 DENEY BAŞLATILMAYA HAZIR
+
+43–60     3500–5000         Jack endişelenir.                    Jack — Geç mi kaldık? • Track — Hayır.
+                                                                 Deney henüz başlamadı.
+
+61–78     5000–6500         Track iptali dener. Kırmızı kilit.   Track — Güvenli iptal yalnızca Varron'un
+                                                                 onayıyla mümkün.
+
+79–102    6500–8500         Varron fotoğrafı kaldırır.           Varron — Onu bir kez kaybettim. • Varron —
+                                                                 Şimdi onu geri getirme ihtimalini de
+                                                                 kaybetmek istemiyorum.
+
+          8500–10000        Jack yaklaşır. Varron'un öfkesi      Jack — Ben de ailemi kaybettim. • Jack —
+103–120                     diner.                               Ama başka çocukların ailelerini kaybetmesi
+                                                                 benim ailemi geri getirmez.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                         067
+THE ARTHER        /    V16                                       EK C   /   SİNEMATİK
+
+
+
+30           Elena'nın Hatırası
+Başlangıç 03:58 • 12 sn • 144 kare
+
+Kare      Yerel ms           Kamera ve hareket                   Altyazı ve ekran
+
+1–24      0–2000             Track eski töreni açar. Kürsüde     —
+                             yalnız Elena.
+
+25–48     2000–4000          Elena yakın plan.                   Elena — Gelecek nesillere yaşayabilecekleri
+                                                                 bir dünya bırakıyoruz.
+
+49–72     4000–6000          Törenden ayrı pencere anısı. Genç   Elena — Asıl işimiz şimdi başlıyor. Onu
+                             Varron'un yüzü bu kez görünür.      korumamız gerekiyor.
+
+73–96     6000–8000          Günümüz. Fotoğraf ve dönen          Varron — Onun hayalini gerçekleştirmek için
+                             halkalar.                           ARTHER'i kurmuştuk.
+
+97–120    8000–10000         Hasarlı dünyaya bakar.              Varron — Şimdi o hayali kendi ellerimle yok
+                                                                 ediyorum.
+
+          10000–12000        Panel yakın plan. El seçenekler     Ekran — Kırmızı • YAŞAM YENİLEME DENEYİNİ
+121–144                      arasında. Karar Varron'a ait.       BAŞLAT • Ekran — Mavi • DENEYİ İPTAL ET VE
+                                                                 ENERJİYİ GERİ AKTAR
+
+
+
+31 Son Karar
+Başlangıç 04:10 • 8 sn • 96 kare
+
+Kare      Yerel ms           Kamera ve hareket                   Altyazı ve ekran
+
+1–18      0–1500             Yakın planda gözlerini kapatır.     —
+
+19–36     1500–3000          Ele kes. Mavi düğme basılır.        —
+
+37–54     3000–4500          Halkalar yavaşlar, kırmızı söner.   Ekran — DENEY İPTAL EDİLDİ
+
+55–72     4500–6000          Elini kapsül camına koyar.          Varron — Özür dilerim Elena.
+
+73–96     6000–8000          Geri çekil. Kahramanlar sessiz,     Varron — Senin korumak istediğin şeyi
+                             müzik kesilir.                      unutmuşum.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                           068
+THE ARTHER       /    V16                                       EK C   /   SİNEMATİK
+
+
+
+32           Mena'nın Kararı
+Başlangıç 04:18 • 6 sn • 72 kare
+
+Kare      Yerel ms          Kamera ve hareket                   Altyazı ve ekran
+
+1–18      0–1500            Varron Mena'ya döner.               Varron — Kız kardeşin için üzgünüm.
+
+19–36     1500–3000         Mena yumruğunu sıkar.               Mena — Bir özür onu geri getirmeyecek.
+
+37–54     3000–4500         Elini yavaşça açar.                 Mena — Buraya gelirken tek istediğim
+                                                                yaptıklarının karşılığını görmendi. • Varron —
+                                                                Biliyorum.
+
+55–72     4500–6000         Telsiz çıkar. Varron başını eğer.   Mena — Yaptıklarının hesabını vereceksin. •
+                                                                Mena — Ama bu kararı öfkem değil, adalet
+                                                                belirleyecek.
+
+
+
+33 Dünyanın Yeniden Doğuşu
+Başlangıç 04:24 • 15 sn • 180 kare
+
+Kare      Yerel ms          Kamera ve hareket                   Altyazı ve ekran
+
+1–24      0–2000            Varron kısıtlamaları kaldırır.      Varron — Enerji dağıtım protokolünü benden
+                                                                sonra en iyi sen biliyorsun. • Track — Birlikte
+                                                                geliştirmiştik. • Varron — Şimdi onu olması
+                                                                gerektiği gibi çalıştır.
+
+25–42     2000–3500         Track ve Rossa dağıtımı başlatır.   —
+
+43–60     3500–5000         İstasyon kırmızıdan maviye döner.   —
+
+61–78     5000–6500         Değirmen yeniden döner.             —
+
+79–90     6500–7500         Kanalizasyon sızıntısı durur.       —
+
+91–102    7500–8500         Kristaller ışıldar.                 —
+
+          8500–9500         Jeotermal tesis dengelenir.         —
+103–114
+
+          9500–10500        Fırtına hafifler.                   —
+115–126
+
+          10500–11500       Filo hangarları açılır.             —
+127–138
+
+          11500–13000       Uzaydan kırmızı dalgalar azalır.    —
+139–156                     Yıkımlar henüz onarılmamıştır.
+
+          13000–15000       Dört kahramana dön.                 —
+157–180
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                         069
+THE ARTHER       /    V16                                        EK C   /   SİNEMATİK
+
+
+
+34           Eve Dönüş
+Başlangıç 04:39 • 8 sn • 96 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–18      0–1500            Güvenlik ve onarım ekipleri gelir.   —
+
+19–36     1500–3000         Varron kartını teslim eder.          —
+
+37–48     3000–4000         Track ile son bakış.                 —
+
+49–60     4000–5000         Güvenlik eşliğinde uzaklaşır.        —
+
+61–78     5000–6500         Dörtlü hangara yürür.                Rossa — Başardık, sarışın. • Jack — Bu sefer
+                                                                 adımı unuttun galiba. • Rossa — Jack. • Jack
+                                                                 — İşte şimdi gerçekten başardık.
+
+79–96     6500–8000         Beyaz araç istasyondan ayrılır.      —
+
+
+
+35 Birkaç Ay Sonra
+Başlangıç 04:47 • 9 sn • 108 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–24      0–2000            Siyah açılış kartından kurul ve      Ekran — BİRKAÇ AY SONRA
+                            Track'e geç. Çoklu yönetici onayı
+                            gösterilir.
+
+25–42     2000–3500         Mena evlerin onarımında. Çocuk el    —
+                            sallar.
+
+43–60     3500–5000         Rossa yeni aracın kontrollerinde.    —
+
+61–78     5000–6500         Duruşma salonunda Varron.            —
+
+79–108    6500–9000         Açılıştaki köy hareketi. Onarılmış   —
+                            evler, çarklar, süsler.
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                        070
+THE ARTHER        /    V16                                       EK C   /   SİNEMATİK
+
+
+
+36           Yarım Kalan Festival
+Başlangıç 04:56 • 9 sn • 108 kare
+
+Kare      Yerel ms           Kamera ve hareket                   Altyazı ve ekran
+
+1–24      0–2000             Aynı tezgâh. Jack'in arkasında üç   Satıcı — Her zamankinden mi, Jack?
+                             arkadaşı.
+
+25–42     2000–3500          Jack dört parmak kaldırır.          Jack — Bu kez dört kişilik. • Jack — Dünyayı
+                                                                 kurtaranlara indirim yapmıyor musun?
+
+43–54     3500–4500          Aynı ifadesiz bakış.                Satıcı — Hayır.
+
+55–72     4500–6000          Jack kameraya döner.                Jack — Dünya kurtarmanın hiçbir avantajı
+                                                                 yokmuş.
+
+73–90     6000–7500          Dördü masada.                       Track — Burada enerji terminali olmadığına
+                                                                 emin miyiz? • Mena — Bugün çalışmak yasak.
+
+91–108    7500–9000          Jack tabağı uzatır, Track cihazı    Jack — İstersen yemeklerin enerji değerlerini
+                             çıkarır, Mena masaya indirir.       hesaplayabilirsin. • Track — Aslında
+                                                                 hesaplayabilirim. • Mena — Hayır, Track.
+
+
+
+37 İlk Buluşma
+Başlangıç 05:05 • 12 sn • 144 kare
+
+Kare      Yerel ms           Kamera ve hareket                   Altyazı ve ekran
+
+1–24      0–2000             Akşam ışıklarında çit başı. Jack    Rossa — Bir şey mi söyleyeceksin? • Jack —
+                             ellerini arkasına alır.             Evet. Yani... Aslında...
+
+25–48     2000–4000          Rossa başını eğer. Jack güler.      Rossa — Yine yanlış aleti mi getirdin?
+
+49–72     4000–6000          Derin nefes. İkinci cümleden önce   Jack — Yarın boş musun? Birlikte yemek
+                             kısa ara.                           yiyebiliriz. • Jack — Sadece ikimiz. Bir
+                                                                 buluşma olarak.
+
+73–90     6000–7500          Gülümseme, büyüyen gözler.          Rossa — Olur. • Jack — Gerçekten mi?
+
+91–108    7500–9000          Rossa takılır.                      Rossa — Fikrimi değiştirmemi mi istiyorsun? •
+                                                                 Jack — Hayır! Kesinlikle hayır. • Rossa —
+                                                                 Birkaç aydır bunun için bekliyorum zaten.
+
+          9000–10500         Rossa bandanayı düzeltir.           Jack — O zaman... Sevgili olabilir miyiz? •
+109–126                                                          Rossa — Olabiliriz, sarışın.
+
+          10500–12000        Sağa kay. Track ve Mena gülmeye     Track — Bir uzay istasyonundaki bütün
+127–144                      başlar.                             güvenlik sistemlerini geçti ama bunu
+                                                                 söylemesi aylar sürdü. • Mena — Herkesin bir
+                                                                 zayıf noktası vardır.
+
+
+
+
+UMUT TAŞCI    /       ANDROID   •   2D PIXEL ART                                                          071
+THE ARTHER       /    V16                                        EK C   /   SİNEMATİK
+
+
+
+38           Gelecek Henüz Yazılmadı
+Başlangıç 05:17 • 9 sn • 108 kare
+
+Kare      Yerel ms          Kamera ve hareket                    Altyazı ve ekran
+
+1–18      0–1500            Jack evinde aile fotoğrafının        —
+                            önünde.
+
+19–36     1500–3000         Yaklaş. Hemen yanında gülen dört     —
+                            arkadaşın fotoğrafı.
+
+37–54     3000–4500         Dışarıdan arkadaşlarını duyar.       —
+                            Kapıya dönüp gülümser.
+
+55–72     4500–6000         Arkadaşlarına koşar. Meydana         —
+                            yürürler.
+
+73–90     6000–7500         Açılışı tersine izle. Köy, dağlar,   —
+                            bulutlar.
+
+91–102    7500–8500         Dünya ve mavi ARTHER.                —
+
+          8500–9000         Kararma. Ardından son kart ve        Ekran — Geçmiş değiştirilemez. Gelecek ise
+103–108                     jenerik.                             henüz yazılmadı. • Ekran — THE ARTHER
+
+
+
+
+UMUT TAŞCI   /       ANDROID   •   2D PIXEL ART                                                       072
+

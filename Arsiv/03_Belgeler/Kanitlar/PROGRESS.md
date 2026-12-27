@@ -1,0 +1,71 @@
+# The Arther · V16 · 0.1.1
+**Aşama 1 oynanabilir prototipi teslim edildi.** Güncel durum en alttaki 16. kayıtta. Önceki kayıtlar geliştirme geçmişidir. 2. aşama için onay yok.
+
+- Arşivin 72 sayfası, 209 hareket ve 214 sinematik satırı incelendi. Oyun kaynakları arşivde yoktu. Özgün belgeler değiştirilmedi.
+- Kullanıcı kararı gereği görsel örnekler bağlayıcı değil. Özgün piksel tasarımı, Türkçe yatay çevrimdışı arayüz ve Godot 4.7.2 kullanılacak.
+- 1–81 ve 161–199 numaralı ortak hareketler alındı. Hikâye varlıkları ve iptal edilen 200–203 yok.
+- Sound ile üretilen özgün müzik, efekt ve hece kayıtları yerelde dinlendi. Varyasyonlar oyunla dağıtılacak.
+- Normal, test ve hile kayıtları ayrı dosyalarda. Doğrulanmış geçici yazım ve önceki sağlam kopya kullanılıyor.
+- Karakter iskeleti, ortak mizah, savaş denetleyicisi, ses kanalları ve diyalog altyapısı eklendi. İlk ayrıştırma kontrolünde bağımsız betikler yüklendi.
+- İlk görsel turda 14 PNG alındı. Godot’un yalıtılmış Xorg ekranında Mesa llvmpipe ile menü, hedef, kapı, Bob, diyalog ve kartlar incelendi. Sonuç kartına bu turda doğrudan gidildi. Oynanış testi ayrıca yapılacak.
+- İlk oyun testinde 90 denetimden 27’si başarısız oldu. Fizik kökü ile çizim ölçeği ayrıldı, kuru zemin ve kombo testlerinin başlangıç koşulları düzeltildi. Sonraki turda Rossa’nın yükselişi ve panel teması düzeltildi. Son v0.1.0 turunda 90 denetim ve ayrı süreçte 2 kayıt kontrolü geçti.
+- Yeni karar V16 Ek A. Yalnız görsel düzeltmeler ve bunların etkilediği davranışlar ele alınıyor. İlk 14 ekran önce/ klasöründe korundu. Jack için sohbet pozu ve son sayfadaki kabul ölçütü, V16 kapağından öncelikli. Diğer oyunların kareleri kompozisyon örneği. 2. aşama kapalı.
+- Yeni yönlendirme üzerine 1. aşama sunumu köy olarak değiştirildi. Önceki şehir silüeti yerine dağlar, katmanlı orman ve çimenli taş zemin kullanılacak. Hikâye etapları kilitli kalır.
+- Her iki referans ZIP’i açıldı. 1000137197.jpg aslında WebP, içeriği değiştirilmeden art/Jack_original.webp adıyla saklandı. Klasik gardda bu doku, hareketlerde ve başlıkta ayrı katmanlar kullanılıyor. Spor üstü çizimden farklıdır.
+
+## Devam noktası 01
+- Depo /workspace/The-Arther. sürüm 0.1.1 geliştirme. Her yeni adımda bu dosyaya sonuç ve sonraki işi ekle. Çalışan kaynakları, sesleri, çizimleri ve kullanıcı kayıtlarını baştan üretme.
+- Ek A için Jack, kartlar, harita, kadro ve erişilebilir tuş adları üzerinde çalışıldı. Önceki ekranlar /workspace/kanit/once altında. Geliştirici seçenekleri başlık altına alındı.
+- Sırada köy görünümü, güncel HUD, Bob, diyalog, tutuş, görsel kabul, yeniden test ve paketleme var. Ek A henüz kabul edilmedi.
+- Araçlar /workspace/scratch/g ve /workspace/scratch/xrun. Eşleşen Godot şablonları /workspace/scratch/templates içine indirildi ve arşiv CRC’leri geçti. Test girişleri tests/suite.gd. Eski kayıt sonuçlarını yeni sürüme taşıma.
+
+## Devam noktası 02
+Köy için katmanlı dağ ve orman, çit, meşe, çimenli taş zemin, ahşap platform ve dükkân cephesi eklendi. Eski gün batımının renkleri ve logo korunuyor. Testte dört adımlık tutuş tabelası var. Kalan işler arayüz, mağaza, görsel denetim, test ve paketleme.
+
+## Devam noktası 03
+HUD, küçültülmüş ateş simgesi, ürün rafları, Bob’un iki pozu ve portreli diyalog arayüzü tamamlandı. Sırada ekran denetimi ve regresyon var.
+
+## Devam noktası 04
+16 güncel ekran kaydı alındı. İlk incelemede kavrama eli hedefin arkasında kalıyordu. El artık hedef yakasının önünde ayrı çiziliyor. Yetenek önizlemesindeki parlama diğer ekranlara taşınmıyor. Etap kartından geliştirme aşaması bilgisi çıkarıldı. Başlıkta da Ek A son sayfasındaki klasik gard kaynağı kullanılıyor. Sırada gerçek çıkış ve hareket kanıtları var.
+
+## Devam noktası 05
+3. görsel paketindeki 4 kare incelendi. Kullanıcı düşmanlarda iri pikseller istemiyor. Sadece test hedeflerinin çizimi yenileniyor. Referanslarda görünen diğer temaların düşmanlarını ve bosslarını 1. aşamaya ekleme. Mevcut iskelet, temas ve hasar kurallarını koru. 04’teki test ve paketleme sırası geçerli.
+
+## Devam noktası 06
+- art/watch.svg ve actors/watch.gd hafif muhafız, miğferli muhafız ve ağır muhafızı çiziyor. Hedef tepkileri, skeçler ve yetenek gösterimi aynı iskeleti kullanıyor.
+- Godot kaynak koşusu ../scratch/v4.log içinde 97/97. Yeni akış yürüyüp çukurun üzerinden atladı, tüfeği aldı, üç hedefi temizledi ve x=1641,5 konumunda kazandı. Önizleme ve kostüm değişimi, yükseltmede çift dokunma ve ana kayıt ayrımı test edildi. Sırada yeni muhafızların render denetimi ve iki yönlü hareket kanıtı var.
+
+## Devam noktası 07
+Toplu arşiv 30 görsel içeriyor, 11’i yeni. CRC kontrolü geçti. 23, 24 ve 27 numaralı örneklere öncelik verildi. Kullanıcı anime hatları istemiyor ve paylaştığı askerlerin doğrudan uyarlanmasını istedi. Ara vektör sürümü Git geçmişinde. Sırada bu kaynakların oyun iskeletine bağlanması var. 06’dan sonra ayrı süreçte 3/3, ekran koşusunda 18 PNG + 3 kontrol geçti. İlk APK SDK eksiklerinden sonra yerel araçlarla dışa aktarıldı, bu bir ara sürüm. Son görsel değişikliklerden sonra yeniden derlenip doğrulanacak.
+
+## Devam noktası 08
+23/24/26/27 kaynak WebP dosyaları değiştirilmeden art/ içine alındı. Önceki vektör muhafızları yerine doğrudan bu dokular kullanılıyor. İlk 4 kare incelemesinde siperlik beyaz zemine karıştı ve tutuş eli yüzü örttü. Doku örneklemesinde siperliği koruyan alan tanımlandı, tutuş yaka hizasına indirildi. Sırada tekrar görsel kontrol ve son paketleme var.
+
+## Devam noktası 09
+- İlk muhafız düzeltmesi sonrası 4/4 görüntü üretildi ve siperlik içinde yüz doğrulandı. Kullanılmayan önceki vektör atlası çalışma paketinden çıkarıldı. Git geçmişinde duruyor. Görsel testler user://qa/visual altına taşındı.
+- Yeni denetimde Track yumruktan önce kontrol edilmeliydi. V16 yumruğun silahı anında saklamasını istiyor. Sonraki ölçüm 1033/1533 ms’ye sarktı. Testin örnekleme anını 3 fizik karesi geri aldım. Görsel koşuda aparkat girişinin iki yönde de tampon öncesine düştüğü görüldü. Yazılımın 120 ms girdi tamponunu değiştirmeden vuruşu doğru aralığa aldım. Yeniden çalıştırılacak.
+
+## Devam noktası 10 • Güncel sanat kararı
+- 8 yeni görüntü incelendi. Güncel kullanıcı talimatı önceki doğrudan görsel kullanımını değiştiriyor. Referans yalnız oran ve görünüm için. Askerlerin ve Jack’in kaynak fotoğraflarını oyunda kullanma. V16 kimliği ve ortak stil, daha büyük baş, kısa gövde, hareketli parçalar, sade bakış. Kaynak fotoğrafla piksel eşleme ölçütü artık geçerli değil.
+- Ara test 102/102 ve 3/3 geçti. Bu sürümün derlemelerini teslim etme. Nihai yeni çizim ve testler bekleniyor.
+
+## Devam noktası 11
+Yeni ortak karakter atlası art/cast.svg ve rig.gd kullanılıyor. 6 karede kontrol edildi. Önceki fotoğraf, kopya muhafız, eski gövde çizimi ve bunları kullanan kodlar dağıtımdan çıkarıldı. Son iki 8’li arşiv aynı SHA-256 değerinde. Tüfek tutuşu için 1000137341.jpg detayı da incelendi. Sırada tutuş çizimi, ışık ve oran testi var.
+
+## Devam noktası 12
+- Son yönlendirmeler uygulandı. Tüfek dipçiği omuza dayalı, iki el silahla birlikte dönüyor. Silahlar yerde kutusuz ve hareketli. Yüzler açık, ağır hedefte ağız ve göz görünür. İşaretler ahşap direkli, öğretici levhada karakterli dört adım var.
+- Bob’un vitrinli cephesi levels/storefront.gd içinde. 1280×720 incelemesinde gard genişliği 98 piksel, bina 392 piksel. Raflar genişletildi. Ön kontrol 18/18. Son test koşusu ve paketler sırada.
+
+## Devam noktası 13
+Önceki geçişte hem kaynak hem Linux paketi 102/102 ve 3/3, görsel koşular 32/32 ve 31/31 geçti. Yeni Paket 4 içinden 3 görsel incelendi. Hareket atlası referans olarak kullanıldı. Jack için 5 adımlı koşu, ayrı kalkış, tepe ve iniş, garddan hazırlığa ve darbeye geçen yumruklar, tekme izleri, fırlatma, irkilme, düşüş ve toparlanma eklendi. Geliştirici menüsünde 28 poz grubu var. Yeni koşular ayrıca doğrulanacak.
+
+## Devam noktası 14
+Paket 5 içindeki dükkân referansı incelendi. art/merchant.svg ve art/counter.svg özgün çizimleri eklendi. Bob eline yaslanıyor, nefes alıyor, göz kırpıyor ve uyukluyor. Tezgâhta buharlı fincan, kayıp ilanı ve paralar var. Yedi ürün, dolu yuva ve çıkış alanı güncellendi. Dokunma ile iksir, mükerrer ödeme engeli ve çıkış dahil ilk sahne koşusu 35/35. İlk anda göz kırpması karşılamadan 620 ms sonrasına alındı. Yeni sürümün kapsamlı test ve paketleri bekleniyor.
+
+## Devam noktası 15
+- Oyun kodu bf9281a. Godot kaynak ve Linux dağıtımında ayrı ayrı 104/104, yeniden başlatma 3/3. Sahne ve etkileşim koşusu 35/35, hareket ve ekran koşusu 40/40. Son gard görüntüsünde 99 piksel, cephe 392 piksel. Hedef genişliği 98×4, pozun dış sınırı hareketle değişiyor.
+- Win64, Linux x64 ve Android test çıktıları üretildi. APK v2/v3 imzası doğrulandı. Windows ve Android cihazda çalıştırılmadı. Oyun motorundan 290 karelik sessiz örnek kaydı alındı. TESTLER.md ve OYNA.md eklendi. Ek A raporu ve teslim arşivleri sırada.
+
+## Devam noktası 16 • 0.1.1 prototip teslimi
+- Oynanabilir ilk sürüm, kaynak ve test kanıtları /workspace/output altında. Başlangıç yolu Yeni Oyun → Test odası → Oyna. Çalıştırma OYNA.md, son sonuçlar TESTLER.md, madde incelemesi EK_A.md içinde. Linux, Windows ve APK arşiv bütünlüğü geçti. Yazılım sürümü bf9281a, test belgesi 4ec5624.
+- Kaldığın yerden devam etmek için /workspace/The-Arther içinde git status ve git log -3 komutlarını kontrol et. Mevcut çizimleri, sesleri ve kayıtları koru. Önceki ara sürümlere dönme. Windows çalışma testi, gerçek Android ekranı, ses ve dokunma deneyimi henüz doğrulanmadı. Kullanıcı geri bildirimini bekle. Açık izin olmadan 2. aşamayı başlatma.

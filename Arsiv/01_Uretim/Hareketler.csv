@@ -1,0 +1,210 @@
+﻿No;Grup;Hareket;Toplam ms;Hazırlık;Etki;Dönüş;Yöntem;Kare/sn;Adım;Tekrar;Kontrol;Ses / işaret
+1;Kahramanlar;Jack · sol;220;70;70;80;Kilit poz;18;4;Tek;Hareket 180 · saldırı 220;Etki 70–140 · kısa hava
+2;Kahramanlar;Jack · sağ;240;80;70;90;Kilit poz;18;5;Tek;Hareket 195 · saldırı 240;Etki 80–150 · tok hava
+3;Kahramanlar;Jack · tekme;300;110;90;100;Kilit poz;18;6;Tek;Hareket 250 · saldırı 300;Etki 110–200 · geniş savuruş
+4;Kahramanlar;Jack · aparkat;440;150;110;180;Kilit poz;18;8;Tek;Hareket 350 · saldırı 440;Etki 150–260 · yükselen savuruş
+5;Kahramanlar;Jack · uçan tekme;330;90;140;100;Kilit poz;18;6;Tek;Hareket 280 · saldırı 330;Etki 90–230 · hızlı rüzgâr
+6;Kahramanlar;Jack · dolu yumruğu bırakma;440;80;120;240;Kilit poz;18;8;Tek;Hareket 320 · saldırı 440;Etki 80–200 · enerji boşalması
+7;Kahramanlar;Track · sağ;250;80;70;100;Kilit poz;18;5;Tek;Hareket 200 · saldırı 250;Etki 80–150 · kısa hava
+8;Kahramanlar;Track · sol;320;100;80;140;Kilit poz;18;6;Tek;Hareket 250 · saldırı 320;Etki 100–180 · tok hava
+9;Kahramanlar;Track · enerji tüfeği;180;40;40;100;Kilit poz;18;4;Tek;Hareket serbest · atış 180;Etki 40–80 · çift tonlu enerji
+10;Kahramanlar;Mena · ilk;260;80;80;100;Kilit poz;18;5;Tek;Hareket 210 · saldırı 260;Etki 80–160 · kısa hava
+11;Kahramanlar;Mena · ikinci;290;100;80;110;Kilit poz;18;6;Tek;Hareket 235 · saldırı 290;Etki 100–180 · tok hava
+12;Kahramanlar;Mena · bitiriş;400;140;100;160;Kilit poz;18;8;Tek;Hareket 320 · saldırı 400;Etki 140–240 · keskin vınlama
+13;Kahramanlar;Mena · dönüş;700;150;360;190;Kilit poz;18;13;Tek;Hareket 605 · saldırı 700;Etki 150–510 · dairesel rüzgâr
+14;Kahramanlar;Rossa · ilk;230;70;70;90;Kilit poz;18;5;Tek;Hareket 185 · saldırı 230;Etki 70–140 · kısa hava
+15;Kahramanlar;Rossa · ikinci;310;100;80;130;Kilit poz;18;6;Tek;Hareket 245 · saldırı 310;Etki 100–180 · tok hava
+16;Taşınabilir silahlar;Ninja yıldızı;280;70;50;160;Kilit poz;15;5;Tek;Hareket serbest · atış 280;Etki 70–120 · metalik dönüş
+17;Taşınabilir silahlar;Fırlatma bıçağı;320;80;50;190;Kilit poz;15;5;Tek;Hareket serbest · atış 320;Etki 80–130 · ince ıslık
+18;Taşınabilir silahlar;Tabanca;260;40;40;180;Kilit poz;15;4;Tek;Hareket serbest · atış 260;Etki 40–80 · kuru pat
+19;Taşınabilir silahlar;Tüfek;140;30;40;70;Kilit poz;15;3;Tek;Hareket serbest · atış 140;Etki 30–70 · kısa seri tıkırtısı
+20;Taşınabilir silahlar;Bazuka;900;160;80;660;Kilit poz;15;14;Tek;Hareket serbest · atış 900;Etki 160–240 · basınç çıkışı
+21;Hareket ve hasar;Yavaş nefes döngüsü;1200;;;;Poz / efekt;6;8;Döngü;Girdide kes;sessiz
+22;Hareket ve hasar;Koşu döngüsü;400;;;;Poz / efekt;12;5;Döngü;Durunca kes;0 / 200 ms taban temasları
+23;Hareket ve hasar;Zıplama kalkış pozu;80;;;;Poz / efekt;12;1;Tek;Anında yüksel;taban itişi
+24;Hareket ve hasar;Tepe pozu;90;;;;Poz / efekt;12;2;Tek;Düşüşte kes;sessiz
+25;Hareket ve hasar;İniş pozu;100;;;;Poz / efekt;12;2;Tek;Hareket serbest;zemin teması
+26;Hareket ve hasar;Hafif darbe;180;;;;Poz / efekt;12;3;Tek;Yön 120 · saldırı 180;0 diş · 60 omuz · 120 gard
+27;Hareket ve hasar;Ağır darbe ve kalkış;480;;;;Poz / efekt;12;6;Tek;Yerde 480;yere temas
+28;Hareket ve hasar;Portrede diş sıkma;280;;;;Poz / efekt;12;4;Tek;Bağımsız;sessiz
+29;Hareket ve hasar;Hasar koruması;650;;;;Sayaç;0;0;Tek;Koruma biter;sessiz
+30;Hareket ve hasar;Normal isabet vurgusu;33;;;;Sayaç;0;0;Tek;Poz tut;sessiz
+31;Hareket ve hasar;Güçlü isabet vurgusu;67;;;;Sayaç;0;0;Tek;Poz tut;sessiz
+32;Hareket ve hasar;Düşman sönüşü;160;;;;Poz / efekt;12;2;Tek;Hedef silinir;hafif puf
+33;Yakalama ve atış;Uygun hedefe temas eşiği;350;;;;Sayaç;0;0;Tek;Temas koparsa sıfırla;sessiz
+34;Yakalama ve atış;Yakala ve kaldır;140;;;;Poz / efekt;12;2;Tek;Yönü kaydet;kumaş gerilmesi
+35;Yakalama ve atış;Çırpınma döngüsü;400;;;;Poz / efekt;12;5;Döngü;Atışta kes;kumaş hışırtısı
+36;Yakalama ve atış;Azami tutuş;2000;;;;Sayaç;0;0;Tek;Süre dolunca bırak;sessiz
+37;Yakalama ve atış;Fırlatma öncesi gövde dönüşü;120;;;;Poz / efekt;12;2;Tek;120 anında bırak;kısa savuruş
+38;Yakalama ve atış;Fırlatma sonrası kahraman toparlanması;160;;;;Poz / efekt;12;2;Tek;160 sonunda serbest;sessiz
+39;Yakalama ve atış;Kısa uçuş;300;;;;Poz / efekt;12;4;Tek;Fizik belirler;kısa hava
+40;Yakalama ve atış;Orta uçuş;380;;;;Poz / efekt;12;5;Tek;Fizik belirler;orta hava
+41;Yakalama ve atış;Uzun uçuş;460;;;;Poz / efekt;12;6;Tek;Fizik belirler;uzun hava
+42;Yakalama ve atış;Düz zeminde düşüş;280;;;;Poz / efekt;12;4;Tek;Hedef kalkar;zemin teması
+43;Yakalama ve atış;Tehlikede sönüş;160;;;;Poz / efekt;12;2;Tek;Hedef silinir;tehlikeye göre su veya elektrik
+44;Kahraman bekleme ve kutlama;Jack · sargı ve bandana;1600;;;;İskelet;10;16;Tek;Girdi veya hasarda kes;sargı gerilmesi
+45;Kahraman bekleme ve kutlama;Track · gözlük;1250;;;;İskelet;10;13;Tek;Girdi veya hasarda kes;çerçeve tıkı
+46;Kahraman bekleme ve kutlama;Mena · saç ve omuz;1450;;;;İskelet;10;15;Tek;Girdi veya hasarda kes;kumaş
+47;Kahraman bekleme ve kutlama;Rossa · pilot gözlüğü ve jet;1550;;;;İskelet;10;16;Tek;Girdi veya hasarda kes;jet valfi
+48;Kahraman bekleme ve kutlama;Jack · zafer;900;;;;İskelet;10;9;Tek;Sonuçla eşzamanlı;eldiven çarpması
+49;Kahraman bekleme ve kutlama;Track · zafer;750;;;;İskelet;10;8;Tek;Sonuçla eşzamanlı;çerçeve tıkı
+50;Kahraman bekleme ve kutlama;Mena · zafer;800;;;;İskelet;10;8;Tek;Sonuçla eşzamanlı;kumaş
+51;Kahraman bekleme ve kutlama;Rossa · zafer;900;;;;İskelet;10;9;Tek;Sonuçla eşzamanlı;jet pufu
+52;25 ortak komik hareket;Uyuklama;2400;;;;İskelet;10;24;Tek;Tehlikede kes;burun nefesi
+53;25 ortak komik hareket;Esneme;1550;;;;İskelet;10;16;Tek;Tehlikede kes;açık ağızda esneme
+54;25 ortak komik hareket;Baş kaşıma;1150;;;;İskelet;10;12;Tek;Tehlikede kes;hafif sürtünme
+55;25 ortak komik hareket;Düşünce balonu;2300;;;;İskelet;10;23;Tek;Tehlikede kes;balon pıtı
+56;25 ortak komik hareket;Telefona bakma;2100;;;;İskelet;10;21;Tek;Tehlikede kes;tek dokunuş
+57;25 ortak komik hareket;Islık;1750;;;;İskelet;10;18;Tek;Tehlikede kes;ıslık
+58;25 ortak komik hareket;Taş tekmeleme;850;;;;İskelet;10;9;Tek;Tehlikede kes;taş tıkı
+59;25 ortak komik hareket;Omuz silkme;650;;;;İskelet;10;7;Tek;Tehlikede kes;sessiz
+60;25 ortak komik hareket;Ritim tutma;1600;;;;İskelet;10;16;Tek;Tehlikede kes;taban vuruşu
+61;25 ortak komik hareket;İrkilerek uyanma;450;;;;İskelet;10;5;Tek;Tehlikede kes;kısa soluk
+62;25 ortak komik hareket;Fotoğraf çekme;1250;;;;İskelet;10;13;Tek;Tehlikede kes;850 ms deklanşör
+63;25 ortak komik hareket;Poz verme;1250;;;;İskelet;10;13;Tek;Tehlikede kes;sessiz
+64;25 ortak komik hareket;Birlikte gülme;1050;;;;İskelet;10;11;Tek;Tehlikede kes;İki ağız ayrı · +120 ms gecikme
+65;25 ortak komik hareket;Çak bir beşliği ıskalama;1500;;;;İskelet;10;15;Tek;Tehlikede kes;boşa savuruş
+66;25 ortak komik hareket;Selamlaşma;850;;;;İskelet;10;9;Tek;Tehlikede kes;kumaş
+67;25 ortak komik hareket;Taklit;1800;;;;İskelet;10;18;Tek;Tehlikede kes;sessiz
+68;25 ortak komik hareket;Omza dokunma;1500;;;;İskelet;10;15;Tek;Tehlikede kes;iki tık
+69;25 ortak komik hareket;Fotoğrafa bakma;900;;;;İskelet;10;9;Tek;Tehlikede kes;sessiz
+70;25 ortak komik hareket;Gel gel;850;;;;İskelet;10;9;Tek;Tehlikede kes;sessiz
+71;25 ortak komik hareket;Dil çıkarma;600;;;;İskelet;10;6;Tek;Tehlikede kes;kısa pırt
+72;25 ortak komik hareket;Pantolona iki pat;1100;;;;İskelet;10;11;Tek;Tehlikede kes;450 ve 750 ms iki pat
+73;25 ortak komik hareket;Kalça sallama;1250;;;;İskelet;10;13;Tek;Tehlikede kes;kumaş
+74;25 ortak komik hareket;Alaycı gülüş;950;;;;İskelet;10;10;Tek;Tehlikede kes;ağız açıkken gülüş
+75;25 ortak komik hareket;Zafer dansı;1450;;;;İskelet;10;15;Tek;Tehlikede kes;iki adım
+76;25 ortak komik hareket;Kendini övme;900;;;;İskelet;10;9;Tek;Tehlikede kes;sessiz
+77;Beş özel skeç;Arthur · sopa kayması;1450;;;;İskelet;10;15;Tek;Tehlikede kes;900 ms · tahta tıkı
+78;Beş özel skeç;Bruss · ters kalkan;1750;;;;İskelet;10;18;Tek;Tehlikede kes;900 ms · metal takırtı
+79;Beş özel skeç;Fenerli · ışık kovalamaca;2400;;;;İskelet;10;24;Tek;Tehlikede kes;fener anahtarı
+80;Beş özel skeç;Çarkçı · son anda yakalama;1650;;;;İskelet;10;17;Tek;Tehlikede kes;çark dönüşü ve yakalama
+81;Beş özel skeç;Filo miniguncusu · serinleme;2050;;;;İskelet;10;21;Tek;Tehlikede kes;fan yavaşlar
+82;29 normal düşman • V10 sırası;N1 · Sopalı Arthur · Sopa;1470;550;120;800;İskelet + poz;15;23;Tek;Yeni hamle en erken 1470;Hazırlık 0 · Etki 550–670 · odun savuruşu
+83;29 normal düşman • V10 sırası;N2 · Sapancı Başü · Sapan;1580;650;80;850;İskelet + poz;15;24;Tek;Yeni hamle en erken 1580;Hazırlık 0 · Etki 650–730 · lastik bırakma
+84;29 normal düşman • V10 sırası;N3 · Kalkanlı Bruss · Depar;2100;700;400;1000;İskelet + poz;15;32;Tek;Yeni hamle en erken 2100;Hazırlık 0 · Etki 700–1100 · kalkan sürtünmesi
+85;29 normal düşman • V10 sırası;N4 · Tesisatçı · Anahtar;1750;650;150;950;İskelet + poz;15;27;Tek;Yeni hamle en erken 1750;Hazırlık 0 · Etki 650–800 · ağır metal savuruşu
+86;29 normal düşman • V10 sırası;N5 · Gaz Bombacısı · Gaz;2800;800;900;1100;İskelet + poz;15;42;Tek;Yeni hamle en erken 2800;Hazırlık 0 · Etki 800–1700 · valf ve gaz
+87;29 normal düşman • V10 sırası;N6 · Fenerli Ağır Siklet · Yumruk;2140;850;140;1150;İskelet + poz;15;33;Tek;Yeni hamle en erken 2140;Hazırlık 0 · Etki 850–990 · tok hava
+88;29 normal düşman • V10 sırası;N7 · Kazmalı Madenci · Kazma;1950;750;150;1050;İskelet + poz;15;30;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 750–900 · kazma ıslığı
+89;29 normal düşman • V10 sırası;N8 · Yarasa · Dalış;2400;650;350;1400;İskelet + poz;15;36;Tek;Yeni hamle en erken 2400;Hazırlık 0 · Etki 650–1000 · kanat
+90;29 normal düşman • V10 sırası;N9 · Ametist Taşıyıcısı · Ametist;2100;850;100;1150;İskelet + poz;15;32;Tek;Yeni hamle en erken 2100;Hazırlık 0 · Etki 850–950 · kristal vızıltı
+91;29 normal düşman • V10 sırası;N10 · Şapkalı Haydut · Bıçak;1300;450;100;750;İskelet + poz;15;20;Tek;Yeni hamle en erken 1300;Hazırlık 0 · Etki 450–550 · ince kesiş
+92;29 normal düşman • V10 sırası;N11 · Çark Atıcısı · Çakram;1630;650;80;900;İskelet + poz;15;25;Tek;Yeni hamle en erken 1630;Hazırlık 0 · Etki 650–730 · metalik dönüş
+93;29 normal düşman • V10 sırası;N12 · Yumrukçu Haydut · İkili;1950;500;550;900;İskelet + poz;15;30;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 500–1050 · iki kısa hava
+94;29 normal düşman • V10 sırası;N13 · Buz Tüfekçisi · Işın;2000;750;250;1000;İskelet + poz;15;30;Tek;Yeni hamle en erken 2000;Hazırlık 0 · Etki 750–1000 · buz çıtırtısı
+95;29 normal düşman • V10 sırası;N14 · Buz Kılıçlısı · Kılıç;2200;600;550;1050;İskelet + poz;15;33;Tek;Yeni hamle en erken 2200;Hazırlık 0 · Etki 600–1150 · ince kesiş
+96;29 normal düşman • V10 sırası;N15 · Buz Kalkanlı Ağır Siklet · Sarkıt;2180;800;180;1200;İskelet + poz;15;33;Tek;Yeni hamle en erken 2180;Hazırlık 0 · Etki 800–980 · buz kırığı
+97;29 normal düşman • V10 sırası;N16 · Filo Tüfekçisi · Seri;1700;550;300;850;İskelet + poz;15;26;Tek;Yeni hamle en erken 1700;Hazırlık 0 · Etki 550–850 · üç kuru atış
+98;29 normal düşman • V10 sırası;N17 · Çift Tabancalı · Tabancalar;1950;600;450;900;İskelet + poz;15;30;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 600–1050 · çift pat
+99;29 normal düşman • V10 sırası;N18 · Güverte Roketçisi · Roket;2250;850;100;1300;İskelet + poz;15;34;Tek;Yeni hamle en erken 2250;Hazırlık 0 · Etki 850–950 · roket çıkışı
+100;29 normal düşman • V10 sırası;N19 · Zırhlı Miniguncu · Tarama;4200;1000;1400;1800;İskelet + poz;15;63;Tek;Yeni hamle en erken 4200;Hazırlık 0 · Etki 1000–2400 · namlu dönüşü ve seri
+101;29 normal düşman • V10 sırası;N20 · Jetli Yumrukçu · Dalış;2450;750;400;1300;İskelet + poz;15;37;Tek;Yeni hamle en erken 2450;Hazırlık 0 · Etki 750–1150 · jet dalışı
+102;29 normal düşman • V10 sırası;N25F · Filo Jetli Roketçisi · Roket;2450;950;100;1400;İskelet + poz;15;37;Tek;Yeni hamle en erken 2450;Hazırlık 0 · Etki 950–1050 · roket çıkışı
+103;29 normal düşman • V10 sırası;N21 · İstasyon Tüfekçisi · Işın;1950;650;350;950;İskelet + poz;15;30;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 650–1000 · mavi enerji atımı
+104;29 normal düşman • V10 sırası;N22 · Mekanik Köpek · Isırık;1620;500;120;1000;İskelet + poz;15;25;Tek;Yeni hamle en erken 1620;Hazırlık 0 · Etki 500–620 · çene kilidi
+105;29 normal düşman • V10 sırası;N23 · Kalkanlı Deparcı · Depar;2400;750;450;1200;İskelet + poz;15;36;Tek;Yeni hamle en erken 2400;Hazırlık 0 · Etki 750–1200 · elektrikli depar
+106;29 normal düşman • V10 sırası;N24 · Yörünge Dronu · Lazer;2400;850;250;1300;İskelet + poz;15;36;Tek;Yeni hamle en erken 2400;Hazırlık 0 · Etki 850–1100 · lazer
+107;29 normal düşman • V10 sırası;N25 · Jetli Roketçi · Roket;2400;900;100;1400;İskelet + poz;15;36;Tek;Yeni hamle en erken 2400;Hazırlık 0 · Etki 900–1000 · roket çıkışı
+108;29 normal düşman • V10 sırası;N26 · Jetli Tüfekçi · Seri;2400;700;400;1300;İskelet + poz;15;36;Tek;Yeni hamle en erken 2400;Hazırlık 0 · Etki 700–1100 · üç enerji atımı
+109;29 normal düşman • V10 sırası;N27 · Yer Roketçisi · Roket;2300;850;100;1350;İskelet + poz;15;35;Tek;Yeni hamle en erken 2300;Hazırlık 0 · Etki 850–950 · roket çıkışı
+110;29 normal düşman • V10 sırası;N28 · İstasyon Miniguncusu · Tarama;4200;1000;1400;1800;İskelet + poz;15;63;Tek;Yeni hamle en erken 4200;Hazırlık 0 · Etki 1000–2400 · türbin ve seri
+111;Wooden Guardian;Ayak darbesi;1930;800;130;1000;İskelet + poz;12;24;Tek;Yeni hamle en erken 1930;Hazırlık 0 · Etki 800–930 · tahta gıcırtı ve gümbürtü
+112;Wooden Guardian;Çift el;2980;1100;180;1700;İskelet + poz;12;36;Tek;Yeni hamle en erken 2980;Hazırlık 0 · Etki 1100–1280 · çift kütük çarpması
+113;Rat King;Pençe;1280;500;130;650;İskelet + poz;12;16;Tek;Yeni hamle en erken 1280;Hazırlık 0 · Etki 500–630 · tırnak
+114;Rat King;Isırık;1660;650;160;850;İskelet + poz;12;20;Tek;Yeni hamle en erken 1660;Hazırlık 0 · Etki 650–810 · çene
+115;Boiler Room Disaster;Yumruk;1750;650;150;950;İskelet + poz;12;21;Tek;Yeni hamle en erken 1750;Hazırlık 0 · Etki 650–800 · piston
+116;Boiler Room Disaster;Zehirli gaz;3750;950;1600;1200;İskelet + poz;12;45;Tek;Yeni hamle en erken 3750;Hazırlık 0 · Etki 950–2550 · valf ve gaz
+117;Boiler Room Disaster;Balçık;1950;800;100;1050;İskelet + poz;12;24;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 800–900 · ıslak fırlatma
+118;Stonebreaker;Ezme;2100;850;150;1100;İskelet + poz;12;26;Tek;Yeni hamle en erken 2100;Hazırlık 0 · Etki 850–1000 · kaya çatlağı
+119;Stonebreaker;El darbesi;1800;650;200;950;İskelet + poz;12;22;Tek;Yeni hamle en erken 1800;Hazırlık 0 · Etki 650–850 · piston
+120;Stonebreaker;Dev kaya;2820;1200;120;1500;İskelet + poz;12;34;Tek;Yeni hamle en erken 2820;Hazırlık 0 · Etki 1200–1320 · kaya sürtünmesi
+121;Volcano Guardian;Ayak darbesi;1950;800;150;1000;İskelet + poz;12;24;Tek;Yeni hamle en erken 1950;Hazırlık 0 · Etki 800–950 · bazalt çöküşü
+122;Volcano Guardian;El savurma;1890;680;260;950;İskelet + poz;12;23;Tek;Yeni hamle en erken 1890;Hazırlık 0 · Etki 680–940 · sıcak hava
+123;Volcano Guardian;Ateş yağmuru;4200;1100;1800;1300;İskelet + poz;12;51;Tek;Yeni hamle en erken 4200;Hazırlık 0 · Etki 1100–2900 · iki dalga kor
+124;Polar Bear;Pençe;1450;550;150;750;İskelet + poz;12;18;Tek;Yeni hamle en erken 1450;Hazırlık 0 · Etki 550–700 · tırnak
+125;Polar Bear;Isırık;1590;650;140;800;İskelet + poz;12;20;Tek;Yeni hamle en erken 1590;Hazırlık 0 · Etki 650–790 · çene
+126;Polar Bear;Depar;2700;850;600;1250;İskelet + poz;12;33;Tek;Yeni hamle en erken 2700;Hazırlık 0 · Etki 850–1450 · kar ezilmesi
+127;Snow Globe;Yer darbesi;2300;900;350;1050;İskelet + poz;12;28;Tek;Yeni hamle en erken 2300;Hazırlık 0 · Etki 900–1250 · buz yarılması
+128;Snow Globe;Sarkıt;1930;700;180;1050;İskelet + poz;12;24;Tek;Yeni hamle en erken 1930;Hazırlık 0 · Etki 700–880 · cam tınısı
+129;Snow Globe;Savurma;1850;650;250;950;İskelet + poz;12;23;Tek;Yeni hamle en erken 1850;Hazırlık 0 · Etki 650–900 · soğuk hava
+130;Snow Globe;Buz yağmuru;4350;1100;1900;1350;İskelet + poz;12;53;Tek;Yeni hamle en erken 4350;Hazırlık 0 · Etki 1100–3000 · iki dalga kristal
+131;Attack Helicopter;Minigun;3200;850;1250;1100;İskelet + poz;12;39;Tek;Yeni hamle en erken 3200;Hazırlık 0 · Etki 850–2100 · namlu ve seri
+132;Attack Helicopter;Roket;2050;800;100;1150;İskelet + poz;12;25;Tek;Yeni hamle en erken 2050;Hazırlık 0 · Etki 800–900 · roket çıkışı
+133;Attack Helicopter;Dron çağrısı;2800;700;300;1800;İskelet + poz;12;34;Tek;Yeni hamle en erken 2800;Hazırlık 0 · Etki 700–1000 · kapak ve pervane
+134;Attack Helicopter;Gök lazeri;2650;1200;250;1200;İskelet + poz;12;32;Tek;Yeni hamle en erken 2650;Hazırlık 0 · Etki 1200–1450 · dikey lazer
+135;Attack Helicopter;Takviye;2100;750;300;1050;İskelet + poz;12;26;Tek;Yeni hamle en erken 2100;Hazırlık 0 · Etki 750–1050 · güverte kapısı
+136;Varron;Küçük roketler;2950;900;900;1150;İskelet + poz;12;36;Tek;Yeni hamle en erken 2950;Hazırlık 0 · Etki 900–1800 · üç roket
+137;Varron;Ağır tüfek;3250;850;1350;1050;İskelet + poz;12;39;Tek;Yeni hamle en erken 3250;Hazırlık 0 · Etki 850–2200 · ağır seri
+138;Varron;Titan yumruğu;3000;1000;200;1800;İskelet + poz;12;36;Tek;Yeni hamle en erken 3000;Hazırlık 0 · Etki 1000–1200 · piston ve metal darbe
+139;Varron;Birlik çağrısı;3450;750;1600;1100;İskelet + poz;12;42;Tek;Yeni hamle en erken 3450;Hazırlık 0 · Etki 750–2350 · iki kapı
+140;Varron;Dron çağrısı;2150;750;300;1100;İskelet + poz;12;26;Tek;Yeni hamle en erken 2150;Hazırlık 0 · Etki 750–1050 · kapak ve pervane
+141;Varron;Sismik adım;2300;850;200;1250;İskelet + poz;12;28;Tek;Yeni hamle en erken 2300;Hazırlık 0 · Etki 850–1050 · zemin dalgası
+142;Varron;Son Protokol;6600;1300;2300;3000;İskelet + poz;12;80;Tek;Yeni hamle en erken 6600;Hazırlık 0 · Etki 1300–3600 · üç ışın ve güç düşüşü
+143;Arena girişleri;Wooden Guardian;1100;;;;İskelet;12;14;Tek;Giriş bitince hazırlık;ahşap menteşe
+144;Arena girişleri;Rat King;450;;;;İskelet;12;6;Tek;Giriş bitince hazırlık;tırnak
+145;Arena girişleri;Boiler Room Disaster;1250;;;;İskelet;12;15;Tek;Giriş bitince hazırlık;buhar valfi
+146;Arena girişleri;Stonebreaker;1300;;;;İskelet;12;16;Tek;Giriş bitince hazırlık;kaya sürtünmesi
+147;Arena girişleri;Volcano Guardian;1400;;;;İskelet;12;17;Tek;Giriş bitince hazırlık;kor uğultusu
+148;Arena girişleri;Polar Bear;650;;;;İskelet;12;8;Tek;Giriş bitince hazırlık;kar
+149;Arena girişleri;Snow Globe;1450;;;;İskelet;12;18;Tek;Giriş bitince hazırlık;cam çınlaması
+150;Arena girişleri;Attack Helicopter;1700;;;;İskelet;12;21;Tek;Giriş bitince hazırlık;rotor
+151;Arena girişleri;Varron;2200;;;;İskelet;12;27;Tek;Giriş bitince hazırlık;çift röle ve motor
+152;Yenilgi;Wooden Guardian;1250;;;;İskelet;12;15;Tek;Hasar 0 anında kapanır;tahta kırılması
+153;Yenilgi;Rat King;160;;;;İskelet;12;2;Tek;Hasar 0 anında kapanır;sessiz
+154;Yenilgi;Boiler Room Disaster;1400;;;;İskelet;12;17;Tek;Hasar 0 anında kapanır;basınç boşalması
+155;Yenilgi;Stonebreaker;1350;;;;İskelet;12;17;Tek;Hasar 0 anında kapanır;moloz
+156;Yenilgi;Volcano Guardian;1500;;;;İskelet;12;18;Tek;Hasar 0 anında kapanır;sönen kor
+157;Yenilgi;Polar Bear;450;;;;İskelet;12;6;Tek;Hasar 0 anında kapanır;kar
+158;Yenilgi;Snow Globe;1550;;;;İskelet;12;19;Tek;Hasar 0 anında kapanır;cam çatlağı
+159;Yenilgi;Attack Helicopter;1800;;;;İskelet;12;22;Tek;Hasar 0 anında kapanır;rotor yavaşlaması
+160;Yenilgi;Varron;2600;;;;İskelet;12;32;Tek;Hasar 0 anında kapanır;100 müzik kes · 350 arıza · 600 diz · 1800 çekirdek · 2600 sessizlik
+161;Dünya ve mağaza;Bayrak yükselişi;450;;;;Efekt / arayüz;15;7;Tek;İlk temasta kaydet;kumaş
+162;Dünya ve mağaza;Kayıt işareti;800;;;;Efekt / arayüz;15;12;Tek;Kontrol açık;kayıt onayı
+163;Dünya ve mağaza;Kutu kırılma;220;;;;Efekt / arayüz;15;4;Tek;Kontrol açık;malzeme kırılması
+164;Dünya ve mağaza;Para sıçrayışı;350;;;;Efekt / arayüz;15;6;Tek;Kontrol açık;metal sekme
+165;Dünya ve mağaza;Otomatik toplama;150;;;;Efekt / arayüz;15;3;Tek;Anında envanter;para çınlaması
+166;Dünya ve mağaza;Elma parıltısı;250;;;;Efekt / arayüz;15;4;Tek;Kontrol açık;çıtır
+167;Dünya ve mağaza;Silah alma simgesi;350;;;;Efekt / arayüz;15;6;Tek;Kontrol açık;kilit
+168;Dünya ve mağaza;Asansör başlama gecikmesi;500;;;;Sayaç;0;0;Tek;Kontrol açık;sessiz
+169;Dünya ve mağaza;Asansör tek kat;1300;;;;Efekt / arayüz;15;20;Tek;Kontrol açık;motor döngüsü
+170;Dünya ve mağaza;Panel uçta duruş;400;;;;Efekt / arayüz;15;6;Tek;Kontrol açık;fren
+171;Dünya ve mağaza;Elektrik ön ışığı;700;;;;Efekt / arayüz;15;11;Tek;Kontrol açık;elektrik
+172;Dünya ve mağaza;Kapı tıklatma;550;;;;Efekt / arayüz;15;9;Tek;Girişe bağla;100 ve 330 ms iki tık
+173;Dünya ve mağaza;İçeri geçiş;250;;;;Efekt / arayüz;15;4;Tek;Bitince alışveriş;menteşe
+174;Dünya ve mağaza;Satıcı selamı;850;;;;Efekt / arayüz;15;13;Tek;Alışveriş serbest;ağız açıkken mırıltı
+175;Dünya ve mağaza;Alışveriş onayı;180;;;;Efekt / arayüz;15;3;Tek;Kontrol açık;kasa
+176;Dünya ve mağaza;Dışarı dönüş;250;;;;Efekt / arayüz;15;4;Tek;Bitince hareket;kapı
+177;Arayüz ve can;Menü geçişi;160;;;;Efekt / arayüz;15;3;Tek;Kontrol açık;yumuşak tık
+178;Arayüz ve can;Harita kartı;200;;;;Efekt / arayüz;15;3;Tek;Kontrol açık;kağıt
+179;Arayüz ve can;Yükseltme parlaması;350;;;;Efekt / arayüz;15;6;Tek;Kontrol açık;parlak çift tık
+180;Arayüz ve can;Kalp ile can dolumu;400;;;;Efekt / arayüz;15;6;Tek;Kontrol açık;kalp
+181;Arayüz ve can;İksir simgesi sönüşü;150;;;;Efekt / arayüz;15;3;Tek;İksir hemen tüketilir;cam
+182;Arayüz ve can;Diriliş ışığı;300;;;;Efekt / arayüz;15;5;Tek;Kalkışa bağla;yükselen hava
+183;Arayüz ve can;Ayağa kalkma;450;;;;Efekt / arayüz;15;7;Tek;Sonunda kontrol;kumaş
+184;Arayüz ve can;Dirilişte can dolumu;1200;;;;Efekt / arayüz;15;18;Tek;450 sonrası hareket;yumuşak dolum
+185;Arayüz ve can;İksirsiz düşüş;600;;;;Efekt / arayüz;15;9;Tek;Sonuç kartına bağla;zemin
+186;Arayüz ve can;Sonuç kartı açılışı;250;;;;Efekt / arayüz;15;4;Tek;Düğmeleri aç;kart
+187;Arayüz ve can;İstatistik sayacı;700;;;;Efekt / arayüz;15;11;Tek;Düğmeler etkin;seyrek tıklar
+188;Özel hareketler;Jack şarjı;1200;;;;İskelet;12;15;Tek;Bırakınca vur · tam güçte tut;250 ms uğultu, 1200 ms hazır tıkı
+189;Özel hareketler;Track yenileme;1500;;;;İskelet;12;18;Tek;Yürüyüş serbest · ateş kilitli;0 / 600 / 1350 ms kilit, hücre, hazır
+190;Özel hareketler;Mena dönüş hazırlığı;550;;;;İskelet;12;7;Tek;Bırakınca dön;400 ms kumaş
+191;Özel hareketler;Rossa jet;1500;;;;İskelet;12;18;Tek;Bırak veya in;0 ms motor, bırakınca kes
+192;Özel hareketler;Silahı gizle;1000;;;;Sayaç;0;0;Tek;Atışta sıfırla;sessiz
+193;Özel hareketler;İlk bekleme eşiği;5000;;;;Sayaç;0;0;Tek;Girdide sıfırla;sessiz
+194;Diyalog ve hikâye;Balon aç;120;;;;İskelet;12;2;Tek;Dokunma kuralı;sessiz
+195;Diyalog ve hikâye;Kısa tepki;600;;;;3 ağız pozu;12;8;Tek;Dokunma kuralı;ağız açılışları
+196;Diyalog ve hikâye;Kısa cümle;1500;;;;3 ağız pozu;12;18;Tek;Dokunma kuralı;ağız açılışları
+197;Diyalog ve hikâye;Normal cümle;3000;;;;3 ağız pozu;12;36;Tek;Dokunma kuralı;ağız açılışları
+198;Diyalog ve hikâye;Balon kapat;100;;;;İskelet;12;2;Tek;Dokunma kuralı;sessiz
+199;Diyalog ve hikâye;Atla düğmesini gizle;3000;;;;Sayaç;0;0;Tek;Dokunma kuralı;sessiz
+204;Diyalog ve hikâye;Helikopter evre geçişi;700;;;;İskelet;12;9;Tek;Bitince hazırlık;0 ms rotor yükselir
+205;Diyalog ve hikâye;Varron evre geçişi;850;;;;İskelet;12;11;Tek;Bitince hazırlık;0 ve 280 ms röle
+206;Diyalog ve hikâye;Tekrar giriş;300;;;;İskelet;12;4;Tek;Bitince hazırlık;kısa mekanik işaret
+207;Arka plan;Köy · elmayı durdurma;2200;;;;İskelet;8;18;8–16 sn ara;Dekor · çarpışma yok;1200 ms elma sekmesi
+208;Arka plan;Kanalizasyon · vana kontrolü;2400;;;;İskelet;8;20;8–16 sn ara;Dekor · çarpışma yok;900 ms vana
+209;Arka plan;Maden · vagon itme;3200;;;;İskelet;8;26;8–16 sn ara;Dekor · çarpışma yok;ray döngüsü
+210;Arka plan;Yanardağ · ısı ölçümü;2000;;;;İskelet;8;16;8–16 sn ara;Dekor · çarpışma yok;sessiz
+211;Arka plan;Buz · elleri ovuşturma;1800;;;;İskelet;8;15;8–16 sn ara;Dekor · çarpışma yok;sessiz
+212;Arka plan;Filo · teknisyen kontrolü;2600;;;;İskelet;8;21;8–16 sn ara;Dekor · çarpışma yok;1200 ms alet
+213;Arka plan;Yörünge · cam silme ve irkilme;2800;;;;İskelet;8;23;8–16 sn ara;Dekor · çarpışma yok;1900 ms bez durur

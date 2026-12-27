@@ -1,0 +1,482 @@
+THE ARTHER         /   V16 EKİ                                        01    •      GÖRSEL İNCELEME
+
+
+
+
+1. aşama için düzeltme emri
+Codex, mevcut projede yalnız bu ekteki görsel farkları ve bunların etkilediği davranışları ele al. V16’nın
+diğer kararları geçerli. Onay gelmeden 2. aşamaya geçme.
+
+
+
+
+  Önce Jack’i gerçek oyun boyunda düzelt. Aynı pozun başlıkta büyütülmesini
+  durdur. Ardından dört karakteri, savaş ekranını ve menüleri kontrol et.
+  Kayıtları, fiziği ve çalışan mekanikleri koru.
+
+
+
+
+İnceleme sırası
+
+  02     Jack                       Saç, yüz, anatomi, sargı ve duruş
+
+
+  03     Kadro                      Dört ayrı silüet ve düşman ayrımı
+
+
+  04     Savaş                      Görüş alanı, tuşlar, portre, tutuş ve tabela
+
+
+  05     Menüler                    Harita, giriş, Bob ve mağaza
+
+
+  06     Bilgi ekranları            Yükseltme, seçim, diyalog ve test etiketleri
+
+
+  07     Kabul                      Önce / sonra kanıtı, hareket ve kayıt testleri
+
+
+
+
+Kanıt sınırı
+İnceleme, gönderilen v0.1.0 başlık, karakter, tutuş, mağaza önü ve ekran kolajına dayanıyor. Jack
+çizimi ana karakter referansı. Orman, eğitim tabelası, yetenek penceresi ve ağır düşman kareleri
+okunurluk örnekleri. Sohbetteki görseller arşivde ayrı dosya olarak bulunmadığı için bu ekte metinle
+tarif edildi.
+
+
+Gözlem satırları görüntüde görüleni, öneriler tasarım tercihlerini, testler henüz doğrulanmamış
+davranışları anlatır. P1 önce çözülmeli, P2 ikinci geçişte incelenmeli. Her maddeyi kanıtla kapat.
+
+
+
+
+Korunacaklar / Logo, gün batımı katmanları, beş giriş, tek parça can, seçili kart işareti ve
+eski → yeni değer gösterimi.
+
+
+
+
+v0.1.0   /   Görsel inceleme   •   Uygulama ve test bekliyor                                      01 / 07
+THE ARTHER          /   V16 EKİ                                                01     •    GÖRSEL İNCELEME
+
+
+
+
+Jack’in kimliğini geri getir
+P1 / Başlık, karakter kartı, diyalog ve test odasında aynı Jack tanınmalı. V16’daki şematik kapak
+çizimini sanat kaynağı olarak kullanma.
+
+
+
+
+  01         Saç, şapka gibi okunuyor
+  Gözlem        Sarı üst parça yatay tek bir çıkıntıya dönüşmüş. Geniş kırmızı şerit saç çizgisini düzleştiriyor.
+  Düzelt        Öne ve aşağı bakan farklı uzunlukta altın tutamlar çiz. Alın bandını saçın arasından geçir.
+                Arkada iki ayrı kumaş ucu bırak.
+  Kabul         Küçük portrede bile alın bandı ile saçın uçları ayrılıyor.
+
+
+
+
+  02         Yüz ve bakış kaybolmuş
+  Gözlem        Uzun tek göz çizgisi, düz burun ve yatay ağız Jack’in kararlı ifadesini zayıflatıyor.
+  Düzelt        Kaşı göze yaklaştır, çene ve elmacık gölgesini belirginleştir. Gard, diş sıkma ve gülümseme için
+                aynı yüze üç ifade ver.
+  Kabul         Portre ve diyalogdaki Jack aynı kişiye benziyor.
+
+
+
+
+  03         Omuz ve gövde oranı değişmiş
+  Gözlem        Başlıkta turkuaz parça göğsün merkezini kaplıyor. Omuzlar, göğüs ve bel ayrımı zayıf.
+  Düzelt        Turkuaz alanın el mi göğüs katmanı mı olduğunu sahnede kontrol et. Eli yana al veya fazladan
+                plakayı kaldır. Geniş omuz, dar bel ve kas gölgesini geri getir.
+  Kabul         Gardda göğsün merkezi açık, yumruklar iki ayrı biçim.
+
+
+
+
+  04         Beyaz sargılar seçilmiyor
+  Gözlem        Öndeki el mavi bir blok, diğer el çıplak yumruk gibi görünüyor.
+  Düzelt        İki ele de açık renkli sargı ve aralıklı gri kat izi ekle. Enerji ışığını şarjla sınırla. Sağ ve sol yönü
+                ayrı denetle.
+  Kabul         Şarjsız iki elde de beyaz sargı okunuyor.
+
+
+
+
+  05         Kuşak ve pantolon tek kütle
+  Gözlem        Kırmızı alan ve koyu bacaklar aynı sert köşelerle bitiyor. Ayaklar taban şeridine benziyor.
+  Düzelt        Kırmızı kuşağı bele oturt. Yanda düğüm, lacivert bol paça, diz kıvrımı ve yıpranmış uçlar çiz.
+                Çıplak ayak silüetini tabandan ayır.
+  Kabul         Koşu ve gardda ayak zemine oturuyor, gövde kaymıyor.
+
+
+
+
+v0.1.0   /    Görsel inceleme    •   Uygulama ve test bekliyor                                                     02 / 07
+THE ARTHER          /   V16 EKİ                                              01     •   GÖRSEL İNCELEME
+
+
+
+
+Dört karakter, dört ayrı silüet
+P1 / Aynı iskelet üretimi kolaylaştırır. Ortak ayak, yaka ve el noktalarını korurken gövde çizimleri ile
+bekleme pozlarını ayır.
+
+
+
+
+  06         Aynı gard dört kez tekrarlanıyor
+  Gözlem        Kartlarda dirsek, ayak, göğüs ve baş neredeyse aynı konumda. Ayrımı renk ve saç taşıyor.
+  Düzelt        Jack’e geniş boks gardı, Track’e daha dik duruş, Mena’ya dengeli ağır duruş, Rossa’ya hafif öne
+                eğilen pilot pozu ver.
+  Kabul         İsimler gizli ve renkler kapalıyken dört kart eşleştirilebiliyor.
+
+
+
+
+  07         Track’in ekipmanı okunmuyor
+  Gözlem        Gözlük ayırt ediliyor. İleri uzatılmış yumruk ve gövde, Jack ile aynı rolü çağrıştırıyor.
+  Düzelt        Enerji hücresini yanda göster. Kartta kısa bir gözlük düzeltme pozu kullan. Oynanışta tüfeğin
+                gizlenme kuralını koru.
+  Kabul         Gözlük ve hücre ekipmanı küçük ölçekte seçiliyor.
+
+
+
+
+  08         Mena’nın saçı üst sınıra dayanıyor
+  Gözlem        Topuz kartın üst çizgisine değiyor. Dağ muhafızı oluşu yumruk pozunda belirsiz.
+  Düzelt        Topuz için üst boşluk bırak. Koyu omuz koruması, kızıl saç bağı ve kartta balta sapını göster.
+                Seçim işareti için ayrı köşe ayır.
+  Kabul         Tüm bekleme karelerinde saç ve işaret kart içinde kalıyor.
+
+
+
+
+  09         Rossa’nın jeti çantaya benziyor
+  Gözlem        Turuncu arka parça gövdeyle birleşiyor. Jet çıkışı ve pilot ceketi zor ayırt ediliyor.
+  Düzelt        Jetin altına iki kısa çıkış, cekete belirgin yaka ekle. Gözlüğü saç çizgisinden ayır. Alevi yalnız
+                uçuşta göster.
+  Kabul         Karakter iki yöne baktığında jetin yeri anlaşılır.
+
+
+
+
+  10         Test düşmanları birbirine karışıyor
+  Gözlem        Yakalama karesinde düşmanların başlıkları ve gardları benzer. Test hedefleri nihai kadroyu
+                kanıtlamıyor.
+  Düzelt        Standart hedefe ince omuz, ağır hedefe geniş zırh ve sağlam ayak basışı ver. Aynı türün
+                tekrarını koru. Sonraki tema kadrosunu üretme.
+  Kabul         Oyuncu yaklaşmadan hangi gövdenin tutulabildiğini ayırt eder.
+
+
+
+
+v0.1.0   /    Görsel inceleme   •   Uygulama ve test bekliyor                                                 03 / 07
+THE ARTHER          /   V16 EKİ                                              01    •    GÖRSEL İNCELEME
+
+
+
+
+Savaş alanını okunur tut
+P1 / Tutuş ve mağaza önü karelerini aynı çözünürlükte yeniden çek. Referanstaki açık görüş alanını
+hedefle. V16’daki beş eylemi koru.
+
+
+
+
+  11         Ateş düğmesi düşmanın üstünde
+  Gözlem        Tutuş karesinde sağdaki iri hedefin gövdesi nişangâhın arkasında. Pasif tuş bile silüeti kesiyor.
+  Düzelt        Sağ kontrol kümesini güvenli alt alana yaklaştır. Görsel daireyi küçültürken dokunma alanını
+                koru. Kamera sınırında hedefin gövdesini denetle.
+  Kabul         İri hedef ve elindeki nesne tuşun altında kaybolmuyor.
+
+
+
+
+  12         Ok ve metin aynı işi yapıyor
+  Gözlem        SOL, SAĞ, VUR, ZIPLA ve ATEŞ simgelerin altında tekrar ediyor. Daire kenarları da yüksek
+                kontrastlı.
+  Düzelt        Öneri • Oyun görünümünde yalnız ok, yumruk, zıplama ve nişan simgesi göster. Basışta kısa
+                vurgu ver. Erişilebilir adları koru.
+  Kabul         Üç eşzamanlı giriş çalışır, komşu tuş tetiklenmez.
+
+
+
+
+  13         Üst şerit çok yer kaplıyor
+  Gözlem        Portre küçükken JACK, 100 / 100 ve ayrı kutular öne çıkıyor. Test profili ikinci satır kaplıyor.
+  Düzelt        Portreyi can çubuğuyla birleştir. Kesintisiz barı koru. Kalp, iksir ve varsa silahı altında tut. Test
+                işaretini küçült.
+  Kabul         Köşeler çentikte kesilmez. Kalp ile silah ayrı seçilir.
+
+
+
+
+  14         Yakalama teması belirsiz
+  Gözlem        Jack ve tutulan düşmanın başları birleşiyor. Elin yakayı kavradığı nokta gizleniyor.
+  Düzelt        Yaka bağlantısını görünür omza taşı. Çizim sırasını arka kol, hedef, öndeki el olarak kontrol et.
+                Fizik kutularını büyütme.
+  Kabul         İki yönde gard eli, hedef yüzü ve çırpınan ayaklar ayrılıyor.
+
+
+
+
+  15         Yön öğretimi havada asılı
+  Gözlem        “Bırak, yön seç” metni çatışmanın üstünde. İlk basışın hangi aşamada bırakılacağı açıklanmıyor.
+  Düzelt        Testte küçük görsel sıra kullan. Basılı yön → kavrama → bırak → yeni yön. İlk tema için bunu
+                ahşap levhaya ayır. İleri temalara taşıma.
+  Kabul         Eski basış atış yapmaz. Yeni sağ veya sol dokunuş bir kez atar.
+
+
+
+
+v0.1.0   /    Görsel inceleme   •   Uygulama ve test bekliyor                                                  04 / 07
+THE ARTHER          /   V16 EKİ                                          01     •   GÖRSEL İNCELEME
+
+
+
+
+Harita ve mağazayı ayır
+P1–P2 / Gün batımı test odasında kalabilir. Sahne çeşitliliğini arka planı her ekrana yaymadan sağla.
+İkinci aşamanın oynanabilir köyünü burada üretme.
+
+
+
+
+  16         Dünya haritası bir seçim şeridi gibi
+  Gözlem        Değirmen ve dağ simgeleri aynı şehir manzarasının önünde asılı duruyor. Temaların coğrafi
+                ilişkisi okunmuyor.
+  Düzelt        Yedi temaya özgü küçük kara parçaları ve bağlanan rota çiz. Geçerli, tamamlanmış ve kilitli
+                durumları şekille de ayır.
+  Kabul         Renkler kapalıyken oyuncu açık noktayı ve sonraki yolu buluyor.
+
+
+
+
+  17         Etap kartı ile rota bağlantısı zayıf
+  Gözlem        Yörünge ekranında kilitler baskın. Seçilen Hava kilidi düğümü alt bilgi kartından kopuk
+                görünüyor.
+  Düzelt        Seçimi belirgin çerçeve ve numarayla karta bağla. Açılma koşulunu oyuncu dilinde yaz. Üretim
+                aşaması bilgisi testte kalsın.
+  Kabul         7-1 seçiliyken kart, durum ve eylem 7-1’e ait.
+
+
+
+
+  18         Başlıkta büyütülmüş oyun pozu
+  Gözlem        Logo okunaklı. Jack’in büyük ölçekte basamaklanan eli ve düz saç hattı ekranın solunda çok
+                belirgin.
+  Düzelt        Logoyu koru. Düzeltilmiş Jack için büyük ölçekte yeniden düzenlenmiş ayrı başlık pozu çiz.
+                Sadece oyun karesini büyütme.
+  Kabul         Başlık, kart ve dövüşte saç, gard ve kuşak tutarlı.
+
+
+
+
+  19         Bob dövüşçü gibi duruyor
+  Gözlem        Mağaza karesinde Bob dimdik ve yumrukları havada. Tezgâh, saat ve takvim var ama rahat
+                satıcı tavrı okunmuyor.
+  Düzelt        Dirseği tezgâha daya, başını avucuna bırak. Göz kapakları ve uyuklama pozunu iki belirgin
+                kareyle ayır. Saati ve takvimi koru.
+  Kabul         Tek karede bile mesleği ve gevşek oturuşu anlaşılıyor.
+
+
+
+
+  20         Ürünler küçük, fiyatlar baskın
+  Gözlem        Silah ikonları ürün kutusunda kaybolurken altın düğmeleri daha fazla yer tutuyor.
+  Düzelt        Silüetleri büyüt. Adet, fiyat ve satın alma durumunu ayır. Çıkışı sağda koru. Bob’un cephesini
+                test şehriyle aynı ışıkta gölgele.
+  Kabul         Yıldız ile bıçak küçük ekranda karışmaz. Dolu yuva açıklanır.
+
+
+
+
+v0.1.0   /    Görsel inceleme   •   Uygulama ve test bekliyor                                             05 / 07
+THE ARTHER          /   V16 EKİ                                            01    •    GÖRSEL İNCELEME
+
+
+
+
+Kartlar, diyalog ve test görünümü
+P2 / Arayüzde çalışan sayısal bilgileri koru. Gösterilmeyen bir pencerenin uygulamada eksik olduğunu
+varsaymadan, önce mevcut ekran akışını incele.
+
+
+
+
+  21         “Normal” yükseltmesi belirsiz
+  Gözlem        Mena seçiliyken “Normal” yazıyor. Bunun hasar, hız veya başka bir değer olduğu anlaşılmıyor.
+  Düzelt        “Normal hasar” gibi açık ad ve küçük simge kullan. Can, hasar ve zırh değerlerini doğru birimle
+                göster.
+  Kabul         Can 110 → 125 ve fiyat 150 altın görünür kalır. Zırh yüzdeyle okunur.
+
+
+
+
+  22         Yetenek karşılığı belirsiz
+  Gözlem        Paylaşılan seçim ekranında balta dönüşünün nasıl tetiklendiği görünmüyor. Ayrı önizleme olup
+                olmadığı bilinmiyor.
+  Düzelt        Varsa tanıtımı görünür kıl. Yoksa mevcut animasyonla küçük önizleme öner. Örnek metin
+                “Yumruğu 0,55 sn tutup bırak.” Yeni mekanik ekleme.
+  Kabul         Önizleme oynatmak satın alma yapmaz. Kapatınca seçim korunur.
+
+
+
+
+  23         Kostüm seçiminin durumu belirsiz
+  Gözlem        “Klasik” tek düğme gibi. Alternatiflerin görüntüde görünmemesi eksik olduklarını kanıtlamıyor.
+  Düzelt        Varsa önceki ve sonraki görünüm oklarını, sıra bilgisini veya kilit nedenini göster. Seçili
+                kahramanı değiştirme.
+  Kabul         Kostüm değişince hasar, can, kademe ve fiyat sabit.
+
+
+
+
+  24         Diyalogda yüz yerine gövde baskın
+  Gözlem        Kolajdaki büyük Jack küçük metinle yarışıyor. “Sargılar sıkı. Bakalım hedefl” gibi yarım metin
+                yazım anına ait olabilir.
+  Düzelt        Portre ve konuşma alanını ayır. Satırı baştan yerleştir. Metin tamamlandığında taşma olup
+                olmadığını kayıtla kontrol et.
+  Kabul         Tam kartta son kelime okunur. Atla düğmesi harflere binmez.
+
+
+
+
+  25         Test girişleri ana akışta baskın
+  Gözlem        Başlıkta Test profili, haritada Skeçler ve Diyalog görünüyor. Test sürümünde yararlı olan araçlar
+                normal menüyle karışıyor.
+  Düzelt        Araçları geliştirici görünümünde tut. Normal profilde kayıt varsa Devam’ı göster. Hile menüsü
+                ayrı kalmalı.
+  Kabul         Testten çıkınca 12.000 test altını ve açık karakterler ana kayda geçmez.
+
+
+
+
+v0.1.0   /    Görsel inceleme   •   Uygulama ve test bekliyor                                                 06 / 07
+THE ARTHER         /   V16 EKİ                                     01    •   GÖRSEL İNCELEME
+
+
+
+
+Kabul testleri ve teslim
+Bu kontroller oyun çalıştırıldığında yapılacak. Sabit ekran görüntüleri animasyon kalitesi, fizik, gecikme,
+ses veya kayıt hatası hakkında kesin sonuç vermiyor.
+
+
+01   Aynı koşullarda karşılaştır
+Başlık, dört karakter kartı, tutuş, mağaza önü, Bob, dünya haritası ve diyalogu önce ve sonra aynı
+açıdan kaydet. 1280 × 720 ve geniş bir Android ekranında gerçek boyutta karşılaştır.
+
+
+
+
+02   Karakter ve animasyon
+Jack’in gard, yürüyüş, zıplama, dörtlü kombo, hasar ve şarjını iki yönde kaydet. V16 hedefleri kombo
+için 1.200 ms, tam şarj için 1.200 ms. Silüet düzeltmesi zamanlamayı değiştirmemeli.
+
+
+
+
+03   Yakalama ve görüş alanı
+Temastan önceki yürüyüşü sayma. 350 ms yakın temas, yönü bırakma ve yeniden dokunmayı dene.
+Ağır hedef tutulmamalı. Hedefi ekranın iki kenarına getir. Uyarı ve eller görünür kalmalı.
+
+
+
+
+04   Silah, arayüz ve ses
+Track’in son atışından 1.000 ms sonra silahı gizle. Yenileme 1.500 ms tamamlanana kadar sürsün.
+Normal diyalog yaklaşık 3.000 ms’de yazılsın. Ağız kapandığında uğultu kesilsin.
+
+
+
+
+05   Koruma testi
+Kayıt kopyasıyla yükseltme ve mağaza alımı yap. Hızlı çift dokunma tek ödeme üretmeli. Kapat ve aç.
+Bakiye, bayrak, kostüm ve kalıcı harcamaları doğrula. Test ve ana profili ayrı dene.
+
+
+
+
+06   Kanıtı teslim et
+01–25 numaralarını koru. Her satıra düzeltildi, açık, uygulanmadı veya doğrulanamadı yaz. Dosya
+yolunu, kanıtı ve gerçek test sonucunu ekle. Önerileri ayrı göster. Çalıştırılmayan kontrolü geçti sayma.
+
+
+
+
+  Durma koşulu / Görsel düzeltmeleri ve test kanıtlarını kullanıcıya sun. Bu rapor
+  1. aşamanın onayı değildir. İkinci aşamayı başlatma.
+
+
+
+
+v0.1.0   /   Görsel inceleme   •   Uygulama ve test bekliyor                                      07 / 07
+THE ARTHER       /   EK A   •   GÖRSEL KABUL KRİTERLERİ
+
+
+
+
+Jack’in klasik görünümü
+Kullanıcının beyaz zeminli tam boy gard çizimi birebir tasarım hedefidir. V16
+kapağındaki şema ve v0.1.0 karakteri model alınmayacak. Bu karar önceki
+stil önerilerine göre önceliklidir.
+
+
+
+01     Kaynak ve karşılaştırma
+
+Orijinal görseli değiştirmeden sakla. Başlıkta aynı gardı ve oranları koru. Oyundaki görünümü
+kaynakla aynı boya getirip yan yana ve yarı saydam üst üste kontrol et. Saç ucu, çene,
+omuzlar, yumruklar, kuşak ve ayak tabanlarını karşılaştır.
+
+
+
+
+02     Korunacak ayrıntılar
+
+Sağa doğru sivrilen altın saç tutamları, sola uzanan kırmızı bandana, kararlı bakış, geniş
+omuzlar, açık gövde, iki beyaz sargılı yumruk, düğümlü kırmızı kuşak, bol lacivert pantolon,
+yıpranmış paçalar ve çıplak ayaklar. Turkuaz göğüs plakası ekleme.
+
+
+
+
+03     Diğer karelerin kullanım amacı
+
+Kontrol ve parkur           Şeffaf simgeler, güvenli iniş alanı, net tehlike sınırı.
+
+
+Dünya haritası              Araziye oturan yollar, etap düğümleri ve ayrı bölgeler.
+
+
+Animasyon atlası            Hazırlık, temas ve toparlanmada okunur poz değişimi.
+
+
+Mağaza                      Rahat satıcı pozu, raflar ve ürünle birlikte görünen fiyat.
+
+
+Dev robot                   Ölçek, kamera boşluğu ve sivillerin tepki pozları.
+
+
+Eğitim ve yetenek           Resimli komut sırası ve kısa hareket önizlemesi.
+
+
+
+
+04     Teslim sınırı
+
+Orijinal görseller bu metin ekine gömülü değildir. Jack’in kaynak dosyası yoksa birebir
+eşleşme onayı verme. Diğer kareler kompozisyon örneğidir. Beş kontrol ve özgün The Arther
+tasarımları korunur.
+
+
+
+
+AŞAMA 01    /   EK A
+

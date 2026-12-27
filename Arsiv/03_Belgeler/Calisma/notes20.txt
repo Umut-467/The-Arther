@@ -1,0 +1,33 @@
+# The Arther 0.2.0 • Android test sürümü
+
+Godot 4.7.2. Android release şablonu, önceki geliştirme paketiyle aynı test sertifikası. com.umut.thearther, sürüm kodu 3. API 24+, arm64-v8a ve x86_64. APK arşivi ve v2/v3 imzaları doğrulandı. İndirme sayfasındaki iki dosya yerel ağ üzerinden okunarak karşılaştırıldı. APK SHA-256 değeri e62ded5613c8b9e702e3b08b8a56f743d29c04a57097500c9c2995cd5a67ab40.
+
+| Son koşu | Sonuç | Günlük |
+|---|---|---|
+| Temel mekanik ve kayıt | 104/104 | v20b.log |
+| Yeni süreçte kayıt | 3/3 | r20b.log |
+| Yeşil Krallık kontrollü senaryo | 81/81 | k20b.log |
+| Temanın ekranlı tekrarı | 108/108, 27 görüntü dahil | vis20.log |
+| Ortak arayüz ve test odası | 35/35 | shots20.log |
+| Yön, poz ve ekran boyutu | 40/40 | poses20.log |
+| Girdiyle otomatik geçiş | 3/3 etap | t20b.log |
+
+Sayılarda örtüşme vardır. Kaynak proje Linux üzerinde çalıştırıldı. Görüntülü koşular Xorg ve llvmpipe ile yapıldı. tests/kingdom.gd sahne, savaş ve kayıt sınamalarında konum ve hasarı doğrudan ayarlar. tests/traverse.gd temiz ana profil kullanır, diyalogları atlayıp klavye eylemleriyle oynar. Can, mühimmat, koordinat veya hasarı değiştirmez. Bu koşuda 12, 18 ve 21 normal düşman yenildi, son boss geçildi. Önceki bot denemesinde üst platformdan iniş kararı yanlıştı, düzeltildi.
+
+Kaynakta önce alttaki 0.1.1 bölümünde verilen headless komutları kullan. Ardından ek koşuları çalıştır.
+
+```sh
+godot --headless --fixed-fps 60 --script tests/kingdom.gd
+godot --headless --fixed-fps 60 --script tests/traverse.gd
+mkdir -p /tmp/arther/green
+KINGDOM_SHOTS=/tmp/arther/green godot --audio-driver Dummy --fixed-fps 60 --resolution 1280x720 --script tests/kingdom.gd
+```
+
+Atışın kendi yol sınırları mantıksal piksel olarak yıldız 246, bıçak 212, tabanca 286, tüfek 410, roket 344, Track 384. Ekrandan çıkan atış silinir. Aşama 1 deneme alanındaki üç sabit hedef test için kaldı. Dalgalar hikâyede çalışır.
+
+V16 sinematik 01–07 için 12 kare/sn çizelge ve replikler alındı. Sahne çizimleri ve oyunculuk sadeleştirilmiş, tüm kamera ve aksesuar ayrıntıları birebir uygulanmadı. Gönderilen durağan Dan görüntülerindeki pozlar Jack’in eklemlerine uyarlandı. Her karenin veya sürenin aynı olduğu doğrulanmadı. Kaynak ses arşivlerinden 32 efekt paketlendi. Hak ve dağıtım izni denetlenmedi.
+
+Android cihazda kurulum, yükseltme, FPS, ısınma ve hoparlör denemesi yapılmadı. Dışa aktarmada ortam soket kısıtlaması ile ADB uyarısı görüldü. Paket imzalandı. Önceki optimizasyon ölçümü görüntüsüz ara sürüm içindir, bu APK’nın telefon performansını göstermez.
+
+---
+
