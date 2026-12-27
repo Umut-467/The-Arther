@@ -38,6 +38,13 @@ func setup(r):
 	# A low step, an awning and two distinct landing heights per route.
 	r.grounds.append_array([[225,218,85,12],[311,159,174,12],[755,170,92,12],
 		[1070,221,74,12],[1424,162,160,12],[1700,222,80,12],[1820,166,134,12]])
+	if level==2:
+		r.grounds.append([290,185,50,12])
+		for box in r.grounds:
+			if box[0]==311:box[1]=142
+		roof_loot=roof_loot.duplicate(true)
+		for item in roof_loot:
+			if item[0]<500:item[1]-=17
 	if level>=2:
 		r.grounds.append_array([[1980,128,105,12],[2085,184,130,12],[2320,211,86,12]])
 	if level==3:r.grounds.append_array([[2580,203,125,12],[2710,149,128,12]])
@@ -198,7 +205,7 @@ func advance():
 		room.mix.cue("done",3)
 		return
 	var dirty=next*100+stones.size()
-	if room.n/66!=int((room.n-17)/66) or dirty!=last_draw or stones.size() or level==3 and room.n%100<18 or room.targets.any(func(e):return e.state in ["drop","wind"]):
+	if room.n/66!=int((room.n-17)/66) or dirty!=last_draw or stones.size() or room.targets.any(func(e):return e.state=="drop"):
 		last_draw=dirty
 		queue_redraw()
 

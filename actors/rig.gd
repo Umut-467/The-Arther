@@ -253,12 +253,17 @@ func thought(x,y):
 			tile(-6,-6,13,13,skin);r(-6,-5,14,3,cloth);r(-4,2,10,2,INK)
 	draw_set_transform(Vector2.ZERO)
 
+const STRIKES=preload("res://art/strikes.png")
 const JACK_STEPS=preload("res://art/jackSteps.png")
 const MARCH=preload("res://art/march.png")
 func _draw():
 	if kind==0 and not alt and not portrait and not title_pose and acting=="" and not mood and not mouth and not flash and not mode and not air and gun<0 and not turn and clock%3300>=95:
 		var col=(walk/80)%5 if walk>=0 else (clock/100)%12
 		draw_texture_rect_region(JACK_STEPS,Rect2(-32,-58,72,62),Rect2(col*288,248 if walk>=0 else 0,288,248))
+		return
+	if not mouth and village!="" and not flash and (mode in [82,83] or lower):
+		var col=11 if lower else (roundi(8*draw_back) if mode==83 else 9+(t/90)%2)
+		draw_texture_rect_region(STRIKES,Rect2(-33,-61,86,68),Rect2(col*258,"ABC".find(village)*204,258,204))
 		return
 	if mouth==0 and village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
 		var col=4+(walk/80)%8 if walk>=0 else (clock/136)%4
@@ -621,6 +626,12 @@ func _draw():
 	if mode==55:thought(5,-70)
 	if mode==62 and t>=850 and t<965:
 		r(17,-49,3,26,WHITE);r(5,-38,28,3,WHITE)
+	if mode==188 and t>=1200:
+		var u=1.-minf(1.,(t-1200.)/190.)
+		draw_arc(a,7+3*u,0,TAU,20,Color(.65,1.,1.,.45+.55*u),1.6)
+		if u>0:
+			band(a-Vector2(0,11)*u,a+Vector2(0,11)*u,2,WHITE)
+			band(a-Vector2(11,0)*u,a+Vector2(11,0)*u,2,WHITE)
 	if mode in [188,190,6]:
 		for j in 6:
 			var p=a+Vector2.from_angle(j*TAU/6+now*.63)*(7+(now+j)%4)

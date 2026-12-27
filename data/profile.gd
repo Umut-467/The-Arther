@@ -7,6 +7,43 @@ var folder := "user://"
 var options := {"music":65,"effects":90,"voice":80,"range":1}
 var error := false
 var busy_until := 0
+var batching=false
+var dirty=false
+var job=-1
+var writer
+
+# Snapshot ownership passes to a separate profile. Only one job may touch a slot.
+func join_write():
+	if job<0:return
+	WorkerThreadPool.wait_for_task_completion(job)
+	job=-1
+	if writer.error:
+		error=true
+		dirty=true
+	writer=null
+
+func queue_save():
+	if not batching:return save()
+	dirty=true
+	return true
+
+func flush_frame():
+	batching=false
+	if job>=0:
+		if not WorkerThreadPool.is_task_completed(job):return
+		join_write()
+	if not dirty or error:return
+	dirty=false
+	d.rev+=1
+	writer=get_script().new()
+	writer.folder=folder
+	writer.slot=slot
+	writer.d=d.duplicate(true)
+	job=WorkerThreadPool.add_task(writer.commit_snapshot,false,"The Arther save")
+
+func commit_snapshot():
+	error=not write_record(slot,d)
+
 
 func path(key):
 	return folder+key+".sav"
@@ -24,6 +61,7 @@ func verified(file:String)->Dictionary:
 	return obj
 
 func read_slot(key:String)->Dictionary:
+	join_write()
 	var best = {}
 	for suffix in ["",".tmp",".bak"]:
 		var a = verified(path(key)+suffix)
@@ -61,6 +99,8 @@ func write_record(key:String,obj:Dictionary)->bool:
 	return true
 
 func save()->bool:
+	join_write()
+	dirty=false
 	d.rev+=1
 	error=not write_record(slot,d)
 	if error:
@@ -126,6 +166,7 @@ func select_level(key):
 	d.sessions.erase(key)
 
 func begin():
+	select_weapon()
 	if d.won:
 		d.attempt+=1
 		d.ledger.clear()
@@ -154,7 +195,7 @@ func stat(i:int)->int:
 func weapons()->Array:
 	var a=[]
 	for i in 5:
-		if d.ammo[i]>0: a.append(i)
+		if d.ammo[i]>0 and stocked(i): a.append(i)
 	if d.hero==1: a.append(5)
 	return a
 
@@ -214,7 +255,7 @@ func claim(id:String,amount=0,counter=-1)->bool:
 			for goal in R.GOALS[i]:
 				var tag="%d-%d"%[i,goal]
 				if d.counts[i]>=goal and not tag in d.badges: d.badges.append(tag)
-	return save()
+	return queue_save()
 
 func consume(i:int)->bool:
 	if i<5:
@@ -226,5 +267,5 @@ func consume(i:int)->bool:
 	elif i==6 and d.potion: d.potion=false
 	else: return false
 	d.used[i]+=1
-	return save()
+	return queue_save()
 

@@ -6,6 +6,7 @@ var last_jump=-1200
 var last_dodge=-5000
 var cooldown=3000
 var observed=-5000
+var scan_at=0
 var start_pos=Vector2.ZERO
 var goal_pos=Vector2.ZERO
 func travel(mode,destination):
@@ -20,30 +21,58 @@ func travel(mode,destination):
 	else:last_jump=n
 
 func evade():
-	if type=="C" or n-last_dodge<cooldown or state!="idle":return false
+	if type not in ["A","B"] or n-last_dodge<cooldown or state!="idle":return false
 	var x=position.x+dir*78
 	if x<room.green.left_edge+19 or x>room.green.limit-1 or (x>915 and x<993):return false
-	if ground<259 and not room.green.has_floor(x,ground):return false
+	if not room.green.has_floor(x,ground):return false
 	travel("roll",Vector2(x,ground))
 	return true
 
 func pursue(h):
-	if n-last_jump<760 or not h.is_on_floor():return false
-	var dy=h.position.y-ground
-	if abs(dy)<31:return false
-	var x=h.position.x-dir*26
-	if not room.green.has_floor(x,h.position.y):x=h.position.x
-	if abs(x-position.x)>147 or not room.green.has_floor(x,h.position.y):return false
-	if dy< -83:
-		for box in room.grounds:
-			if box[1]>=ground or ground-box[1]>81:continue
-			var step=clampf(x,box[0]+6,box[0]+box[2]-6)
-			if abs(step-position.x)<145:
-				travel("hop",Vector2(step,box[1]))
-				return true
+	if n<scan_at or n-last_jump<760 or not h.is_on_floor():return false
+	var y=round(h.position.y)
+	if abs(y-ground)<30:return false
+	scan_at=n+110
+	var left=room.green.left_edge+19
+	var right=room.green.limit-1
+	var x=clampf(h.position.x-dir*29,left,right)
+	if not room.green.has_floor(x,y):x=h.position.x
+	if not room.green.has_floor(x,y):return false
+	if ground-y<=83 and abs(x-position.x)<=147:
+		travel("hop",Vector2(x,y))
+		return true
+	if ground-y<=83:return false
+	# Choose a step with a reachable ascent and a landing inside this arena.
+	var cost=INF
+	var goal=Vector2.ZERO
+	for box in room.grounds:
+		if box[1]>=ground or ground-box[1]>83 or box[1]<=y:continue
+		var a=maxf(box[0]+6,left)
+		var b=minf(box[0]+box[2]-6,right)
+		if a>b:continue
+		var step=clampf(x,a,b)
+		var approach=absf(step-position.x)
+		var remaining=absf(x-step)
+		if remaining>147 or box[1]-y>83:continue
+		var score=approach+remaining
+		if score<cost:
+			cost=score
+			goal=Vector2(step,box[1])
+	if cost==INF:return false
+	if abs(goal.x-position.x)>147:
+		# Walk towards the jump point even when the player is directly overhead.
+		dir=sign(goal.x-position.x)
+		var ahead=position.x+dir*.96
+		if room.green.has_floor(ahead,ground):
+			position.x=ahead
+			walked=n
+			scan_at=n
+			sync()
+			return true
 		return false
-	travel("hop",Vector2(x,round(h.position.y)))
+	travel("hop",goal)
 	return true
+
 func arrive(y):
 	n=room.n
 	ground=y
@@ -84,13 +113,13 @@ func tick(now):
 		var rolling=state=="roll"
 		var t=clampf(state_age/(380. if rolling else 520.),0,1)
 		position=start_pos.lerp(goal_pos,t)
-		position.y-=sin(t*PI)*(1 if rolling else 50)
+		position.y-=sin(t*PI)*(11 if rolling else 50)
 		if rolling:
 			rig.rotation=dir*TAU*t
-			rig.position.y=20*(cos(TAU*t)-1)
+			rig.position=Vector2(-dir*sin(TAU*t)*19,19*(cos(TAU*t)-1))
 		if t>=1:
 			rig.rotation=0
-			rig.position.y=0
+			rig.position=Vector2.ZERO
 			ground=goal_pos.y
 			set_state("idle")
 		sync()
@@ -139,6 +168,8 @@ func tick(now):
 	elif state=="wind":
 		if not visible_now or not h.alive():
 			set_state("idle")
+		elif not line and state_age>=100 and state_age<conf.wind*.55 and h.is_on_floor() and pursue(h):
+			return
 		elif state_age<conf.wind*2/3:
 			if dx!=0:dir=1 if dx>0 else -1
 		elif state_age>=conf.wind:
@@ -178,3 +209,4 @@ func sync():
 	rig.lower=state=="rest" and type=="C"
 	rig.draw_back=clampf(state_age/float(R.TARGETS[type].wind),0,1) if state=="wind" and not damage_done else 0.
 	super.sync()
+	if state=="roll":rig.position.x=-sin(rig.rotation)*19

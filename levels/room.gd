@@ -1,6 +1,7 @@
 extends "res://levels/scenery.gd"
 var shop_state=-1
 var lesson_state=-1
+var last_render=-1
 var instruction=preload("res://levels/instruction.gd").new()
 const Hero=preload("res://combat/hero.gd")
 const Target=preload("res://actors/target.gd")
@@ -82,6 +83,11 @@ func setup(owner_node):
 	instruction.z_index=-1
 	add_child(instruction)
 	if stage_no<=1:lesson_art()
+	if green:
+		var details=preload("res://levels/life.gd").new()
+		details.room=self
+		details.z_index=-1
+		add_child(details)
 	else:instruction.hide()
 	hero=Hero.new()
 	add_child(hero)
@@ -117,7 +123,7 @@ func snap_camera():
 		lift_y=lerpf(lift_y,desired_y,.14)
 		camera=roundi(focus_x)
 		god.world_layer.scale=Vector2(2.2,2.2)
-		god.world_layer.offset=Vector2(-camera*2.2,round(-96+lift_y*1.45))
+		god.world_layer.offset=god.inset+Vector2(-camera*2.2,round(-96+lift_y*1.45))
 		return
 	god.world_layer.scale=Vector2(2,2)
 	god.world_layer.offset.y=0
@@ -327,7 +333,10 @@ func tick(dt,keys):
 			god.go("won")
 	for i in range(fx.size()-1,-1,-1):
 		if n-fx[i][2]>=fx[i][3]:fx.remove_at(i)
-	queue_redraw()
+	# Static terrain, signs and pickups retain their commands between animation steps.
+	if camera!=last_render or shots.size() or fx.size() or n/33!=(n-dt)/33 or hero.revive>=0:
+		last_render=camera
+		queue_redraw()
 
 func cleared():
 	if green:return green.finished()

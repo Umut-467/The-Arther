@@ -5,6 +5,8 @@ var stage_no=0
 func _draw():
 	# Backdrop is rendered by the stage canvas in screen coordinates.
 	if stage_no:
+		deck(-336,260,336)
+		deck(tiles[1][0]+tiles[1][2],260,336)
 		if stage_no!=2:cut(3,299,101,198,160)
 		cut(4,1400,83,199,179)
 		if stage_no==3:cut(4,2702,81,145,180)
@@ -16,6 +18,7 @@ func _draw():
 		stroke(1819,140,1950,140,"562b24",4)
 		for x in range(1824,1949,18):stroke(x,141,x,166,"926145",2)
 	for g in tiles:
+		if stage_no==2 and g[0]==311:continue
 		if g[3]>12:
 			deck(g[0],g[1],g[2],g[3])
 			rect(g[0],g[1]+g[3],g[2],32,"3f261e")

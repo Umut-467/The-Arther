@@ -22,6 +22,8 @@ func player(bus):
 	return a
 
 func _ready():
+	for file in ResourceLoader.list_directory("res://audio/"):
+		if file.ends_with(".wav"):sound(file.get_basename())
 	for name in ResourceLoader.list_directory("res://audio/field/"):
 		if name.ends_with(".ogg"):bank[name.get_basename()]=load("res://audio/field/"+name)
 	for label in ["music","effects","voice","ambience"]:

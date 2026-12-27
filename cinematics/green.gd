@@ -117,6 +117,7 @@ func tick(dt):
 func person(index,k,x,y,s,dir=1,action=0):
 	var a=figures[index]
 	a.show()
+	a.mood=3 if id==2 and frame in range(91,102) else 0
 	a.scale=Vector2(s*dir,s)
 	a.position=Vector2(x,y)
 	a.village="A" if k==4 else ""
@@ -134,14 +135,14 @@ func update_cast():
 		2:
 			if frame>=91:
 				var t=smoothstep(97,111,frame)
-				person(0,0,151+70*t,222+55*t,2.12)
+				person(0,0,151+83*t,222+20*t,2.12)
 				figures[0].rotation=(t-1)*1.53
 			elif frame>24:
 				for j in 3:
 					person(j,6,390+j*55-frame,235,1.16)
 					figures[j].walk=elapsed
 		3:
-			person(0,0,221+minf(325,frame*5),268,2.2)
+			person(0,0,234+minf(325,frame*5),243,2.2)
 			figures[0].walk=elapsed
 		4:person(0,0,245,244,2.12)
 		5:
@@ -199,7 +200,7 @@ func _draw():
 			var x=29+j*34
 			draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x+22,y+4),Vector2(x+12+5*sin(f*.2+j),y+23)]),Color([GOLD,RED,MINT][j%3]))
 		if id==5:
-			cut(5,65,136,64,99)
+			cut(5,44+smoothstep(42,76,f)*40,136+sin(f*.4)*float(f>42 and f<76)*2,64,99)
 			if f>40:
 				draw_rect(Rect2(0,0,640,360),Color(.08,.03,.19,.55*smoothstep(40,83,f)))
 				for j in 3:draw_arc(Vector2(331,-60),posmod((f-40)*6+j*145,435),0,PI,55,Color("fe335579"),4)
@@ -214,7 +215,11 @@ func _draw():
 	rect(0,0,640,22,DEEP)
 	rect(0,327,640,33,DEEP)
 	
-	if line!="":
+	if line!="" and who=="Ekran":
+		plate(97,258,446,55,"0c1f34",RED if id==1 else GOLD)
+		mid(line.left(shown),102,270,436,16,MINT if id==1 else TEXT)
+		if shown==line.length():mid("Devam  ›",430,292,103,11,GOLD)
+	elif line!="":
 		plate(39,245,562,81,DARK,"ffd16b")
 		if who!="Ekran":label(who,57,251,13,GOLD)
 		var words=line.left(shown)
@@ -233,7 +238,7 @@ func lab(f):
 	var t=smoothstep(42,62,f)-smoothstep(79,96,f)
 	var push=smoothstep(96,109,f)-smoothstep(115,126,f)
 	var zoom=1.+.55*t+.32*push
-	var focus=Vector2(363+push*83,165)
+	var focus=Vector2(320+t*43+push*69,170)
 	draw_set_transform(Vector2(320,170)-focus*zoom,0,Vector2.ONE*zoom)
 	setting(0)
 	for side in [51,582]:
@@ -243,6 +248,14 @@ func lab(f):
 	var elbow=Vector2(303,279-18*t)
 	for layer in [[45,"111424"],[38,"484059"],[22,"787286"],[6,"52e5f3"]]:
 		draw_line(elbow,hand,Color(layer[1]),layer[0])
+	for j in range(1,6):
+		var joint=elbow.lerp(hand,j/6.)
+		draw_set_transform(Vector2(320,170)+(joint-focus)*zoom,(hand-elbow).angle(),Vector2.ONE*zoom)
+		rect(-3,-22,6,44,"191831")
+		rect(-1,-20,3,40,"a496a8")
+		rect(-2,-6,5,12,"409abc")
+		rect(-1,-5,3,10,"79ffff")
+	draw_set_transform(Vector2(320,170)-focus*zoom,0,Vector2.ONE*zoom)
 	if f<96:cut(1,hand.x-26,hand.y-80,86,84)
 	for j in 4:
 		var p=hand+Vector2(-13+j*8,0)
@@ -257,7 +270,9 @@ func market(f):
 	setting(2)
 	var nod=sin(g.now*.012)*2
 	cut(2,383,117+nod,149,138)
-	if who=="Satıcı" and shown<line.length():disc(442,168+nod,4,"622433")
+	if who=="Satıcı" and shown<line.length() and line!="":
+		disc(437,170+nod,3+(g.now/80)%2,"622433")
+		rect(435,171+nod,5,2,"ec8460")
 	for i in 14:
 		rect(328+i*20,229,20,72,"55291f")
 		rect(329+i*20,232,18,66,["af5a26","c67734"][i%2])

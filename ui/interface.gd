@@ -25,8 +25,9 @@ func setup(game):
 		var hint=Control.new()
 		hint.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		hint.accessibility_name=g.keys.LABELS[j]
-		hint.position=g.keys.CENTERS[j]-Vector2.ONE*32
-		hint.size=Vector2.ONE*64
+		var radius=32 if j==4 else 35
+		hint.position=g.keys.CENTERS[j]-Vector2.ONE*radius
+		hint.size=Vector2.ONE*radius*2
 		add_child(hint)
 		touch_names.append(hint)
 
@@ -284,7 +285,13 @@ func world():
 			icon(10 if i==0 and "1-"+str(j+1) in p.d.done else (9 if j==total-1 else (13 if unlocked else 8)),x,y-6,MINT if unlocked else R.HUES[i])
 			mid("%d-%d"%[i+1,j+1],x-25,y+2,50,11)
 			hit(x-35,y-34,70,68,"stage/"+str(j))
-		if not g.card_open:return
+		if not g.card_open:
+			rect(0,253,640,107,"20555a")
+			rect(0,253,640,3,"71d5b1")
+			mid("Bir etap seç",0,265,640,16,GOLD)
+			btn(107,299,204,38,"Karakterler","characters",2,13,17)
+			btn(327,299,204,38,"Başarımlar","badges",0,13,18)
+			return
 		plate(28,185,584,162,"215966",GOLD)
 		plate(42,200,107,132,"243d56","53728a")
 		mid(R.NAMES[p.d.hero],42,206,107,13,MINT)
@@ -510,6 +517,9 @@ func shop():
 	var origin=Vector2(106,221+breath+(5 if nap else 0))
 	draw_set_transform(origin,angle)
 	draw_texture_rect(BOB,Rect2(-27,-86,140,120),false)
+	if g.mix.voice.playing and not nap:
+		disc(65,-6,4+(g.age/55)%2,"5e2428")
+		rect(62,-5,6,2,"f09871")
 	for pt in [Vector2(46,-32),Vector2(79,-34)]:
 		if nap or (g.age+2880)%3500<70:
 			draw_arc(pt-Vector2(0,3),9,.5,PI-.5,15,Color("412332"),2.7,true)

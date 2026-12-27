@@ -1,5 +1,5 @@
-# The Arther · V16 · 0.2.0
-Aşama 1 ve 2 için oynanabilir Android teslimi. Son durum 22. kayıtta. Aşama 3 kapalı.
+# The Arther · V16 · 0.2.1
+Aşama 1 ve 2 • Son kayıt en altta. Aşama 3 kapalı.
 
 - Arşivin 72 sayfası, 209 hareket ve 214 sinematik satırı incelendi. Oyun kaynakları arşivde yoktu. Özgün belgeler değiştirilmedi.
 - Kullanıcı kararı gereği görsel örnekler bağlayıcı değil. Özgün piksel tasarımı, Türkçe yatay çevrimdışı arayüz ve Godot 4.7.2 kullanılacak.
@@ -101,3 +101,9 @@ Kullanıcı indirmeyi sağlayacak şekilde devam edilmesini istedi. Kişisel Clo
 - Kullanıcı durdurduğu için ara sürümün görüntüsüz dayanıklılık testi 600,01 sn son örnekle kapatıldı. 36.008 kare, 65.571.685 bayt statik bellek, 95 düğüm, 4 düşman. 15 dakika geçmedi. pre21.log ve cache21.log 5,72 ile 5,83 FPS yazılımsal OpenGL ara karşılaştırması. Takılma çözüldü deneme.
 - Devamda önce son sürümde /workspace/scratch/xrun scratch/bench ile görüntülü ölçümü tekrarla (çalışma dizini /workspace). Darboğazı incele, son sürümde scratch/g --headless --script tests/soak.gd ile tam 900 saniye ölç. Yeşil Krallık HUD, platform erişimi, muhafız zıplama/takla ve kenar kilitleri için hareketli kanıt ve test ekle. Özellikle level1_0.png Bob tabelasını kesen platform, lab109.png sağ kenar boşluğu, bed94.png uyuyan Jack açık gözleri, harita alt boşluğu, doğal kol ve ağız hareketleri, ortam animasyonları, geniş ekran, ses eşleme ve kalan V16 maddelerini incele. Kullanılmayan sesleri paket dışında tut. Sonra bash scratch/all21 ve scratch/xrun scratch/show21 ile tekrar test et. TESTLER.md ve OYNA.md güncellenecek.
 - Son dağıtımda scratch/package12 içindeki 020 ve package20.log adlarını 021 ve package21.log olarak yeni betiğe al. İmzayı, paket kimliğini, sürüm kodu 4 ve ZIP bütünlüğünü doğrula. /workspace/output/TheArther-debug.apk bağı, /workspace/android/TheArther.zip ve index.html ancak doğrulamadan sonra değişmeli. Kişisel port 3000 indirmesini kontrol et. Mevcut anahtarları ve önceki APK'yı koru.
+
+## Devam noktası 25 • Yeşil Krallık, 0.2.1
+- 4e18ad8 üzerinden devam edildi. İlk ölçümdeki animasyon yükü tests/layers.gd ile ayrıldı. 467 çağrının 408’i karakterlerdendi. Muhafızların hazırlık, darbe ve dinlenme pozları art/strikes.png atlasına alındı. Standart sesler açılışta yükleniyor. Aynı fizik adımındaki oyun içi kayıt olayları birleştiriliyor. Ayrı anlık kopya sıralı olarak yazılıyor. Ekran değişiminde bekleyen kayıt tamamlanıyor.
+- Çatı takibinde ilk test başarısızdı. Muhafız hedef kat değiştirse bile saldırı ve dinlenmeyi sürdürüyordu. Artık hazırlığın erken bölümünde rotasını yenileyebiliyor. Atlamada ulaşılabilir yükseklik, mesafe ve alan sınırları denetleniyor. Takla merkezi düzeltildi. Bob'un tabelasından geçen tahta kaldırıldı. Katlar arasına ek basamak geldi. Çevre ayrıntıları tek zamanlayıcı kullanıyor.
+- Geniş ekranda oyun alanı iki yana açılıyor. HUD ve dokunma alanı aynı merkezden taşınıyor. Dik ekran oranlarında ve menülerde 16:9 korunuyor. Laboratuvardaki boş kenar kapatıldı, eldivene eklemler eklendi, yatak pozu ve satıcının yüz hareketi düzeltildi. Harita altına seçim düğmeleri eklendi. Eski tüfek ve bazuka mühimmatı silinmeden normal profilde kilitlendi.
+- Sonuçlar ve kalan işler TESTLER.md başında. Testler tests/routes.gd, tests/voices.gd, tests/replay.gd ve tests/layers.gd içinde. Girdi videosu ve örnekler /workspace/output/kanit021 altında. Aşama 3 için kullanıcı onayı bekleniyor.

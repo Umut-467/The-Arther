@@ -13,6 +13,7 @@ var cards=CARDS.new()
 var movie=preload("res://cinematics/green.gd").new()
 var room
 var last_camera=-1
+var inset=Vector2.ZERO
 var world_layer=CanvasLayer.new()
 var hud_layer=CanvasLayer.new()
 var screen="title"
@@ -64,6 +65,10 @@ func _ready():
 		suite=load("res://tests/suite.gd").new()
 		suite.run.call_deferred(self)
 
+func _exit_tree():
+	p.join_write()
+	if p.dirty:p.save()
+
 func _notification(what):
 	if not is_node_ready():return
 	if what==NOTIFICATION_WM_GO_BACK_REQUEST:back()
@@ -88,7 +93,20 @@ func note(s):
 		message=s
 		message_end=now+1450
 
+func layout():
+	var win=get_window()
+	var wide=win.size.x*9>win.size.y*16 and screen=="play" and room and room.green
+	win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND if wide else Window.CONTENT_SCALE_ASPECT_KEEP
+	var prior=inset
+	inset=Vector2(round((get_viewport_rect().size.x-1280.)*.5),0) if wide else Vector2.ZERO
+	position=inset
+	hud_layer.offset=inset
+	world_layer.offset+=inset-prior
+
 func go(to):
+	if screen=="play" and to!="play":
+		p.join_write()
+		if p.dirty:p.save()
 	keys.release_all()
 	mix.quiet()
 	drag_start=null
@@ -97,6 +115,7 @@ func go(to):
 		room.hero.contact=-1
 		room.visible=to in ["play","pause","cheat","lost","won"]
 	screen=to
+	layout()
 	opened=now
 	age=0
 	message_end=0
@@ -308,10 +327,10 @@ func _input(event):
 				"won":go("map")
 		return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
-		point(-1,event.position*.5,event.pressed)
-	elif event is InputEventScreenTouch:point(event.index,event.position*.5,event.pressed)
-	elif event is InputEventScreenDrag:point(event.index,event.position*.5,true,true)
-	elif event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT:point(-1,event.position*.5,true,true)
+		point(-1,(event.position-inset)*.5,event.pressed)
+	elif event is InputEventScreenTouch:point(event.index,(event.position-inset)*.5,event.pressed)
+	elif event is InputEventScreenDrag:point(event.index,(event.position-inset)*.5,true,true)
+	elif event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_LEFT:point(-1,(event.position-inset)*.5,true,true)
 
 func cycle():
 	p.select_weapon(true)
@@ -329,7 +348,7 @@ func point(idx,pos,pressed,drag=false):
 			if Rect2(570,6,63,38).has_point(pos):go("cheat");return
 			if Rect2(92,38,36,34).has_point(pos):room.hero.use_heart();return
 			if Rect2(161,38,89,34).has_point(pos) and p.d.weapon>=0:cycle();return
-			if room.tap_door(pos):return
+			if room.tap_door(pos+inset*.5):return
 		keys.pointer(idx,pos,pressed,true,drag)
 		return
 	if screen=="map" and theme<0:
@@ -357,7 +376,9 @@ func _physics_process(_delta):
 	age=now-opened
 	keys.tick(now)
 	if screen=="play":
+		p.batching=true
 		room.tick(delta,keys)
+		p.flush_frame()
 		keys.edges.clear()
 		keys.taps.clear()
 	elif screen=="film":movie.tick(delta)
@@ -374,6 +395,8 @@ func _physics_process(_delta):
 
 func _draw():
 	if screen in ["film","shop","characters"]:return
+	if inset.x>0:
+		draw_texture_rect(SKY,Rect2(-inset.x/2,0,640+inset.x,360),false)
 	sky(room.n if room and room.visible else now,mini(room.camera,1130) if room and room.visible else 0)
 	if screen=="title" or screen=="confirm" or screen=="developer":
 		draw_texture(OAK,Vector2(-123,0))
