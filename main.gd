@@ -130,6 +130,7 @@ func go(to):
 	opened=now
 	age=0
 	message_end=0
+	ui.held_id=""
 	ui.hits.clear()
 	match to:
 		"title":
@@ -148,7 +149,9 @@ func go(to):
 			shop_exit=-1
 			mix.song("bob")
 		"play":mix.song("dusk")
-		"won":mix.song("win")
+		"won":
+			mix.song("win")
+			if p.d.hero==0:mix.effort("joy")
 		"lost":mix.song("lose")
 		"dialogue":cards.start(p.d.get("hero",0),mix)
 		"gallery","jack":gallery=now
@@ -175,8 +178,11 @@ func enter_room():
 	world_layer.add_child(room)
 	room.setup(self)
 	go("play")
-	if p.d.stage=="1-1" and not p.d.ledger.has("scene3"):
-		film(3 if p.d.ledger.has("scene2") else (2 if p.d.ledger.has("scene1") else 1),3)
+	if p.d.stage=="1-1":
+		for id in range(1,6):
+			if not p.d.ledger.has("scene%d"%id):
+				film(id,5)
+				break
 
 func resume(key):
 	if p.open(key):
@@ -222,8 +228,10 @@ func act(id):
 			apply_options()
 			mix.cue("tap",2)
 		"quick":
-			if p.open("main"):go(part[1])
-			elif p.fresh("main"):go(part[1])
+			if p.open("main"):
+				selected=p.d.hero
+				go(part[1])
+			elif not has_main and p.fresh("main"):go(part[1])
 		"back":back()
 		"new":
 			if has_main:go("confirm")
@@ -388,6 +396,22 @@ func point(idx,pos,pressed,drag=false):
 			drag_start=null
 			if pos.distance_to(a)<12:ui.click(pos)
 			return
+	if screen not in ["map","dialogue"] and not drag:
+		ui.queue_redraw()
+		if pressed:
+			ui.held_id=""
+			for b in ui.hits:
+				if b[0].has_point(pos):
+					ui.held_id=b[1]
+					break
+		else:
+			var action=ui.held_id
+			ui.held_id=""
+			for b in ui.hits:
+				if action==b[1] and b[0].has_point(pos):
+					act(action)
+					break
+		return
 	if pressed and not drag:
 		if screen=="dialogue":cards.tap(pos.x>542 and pos.y<60)
 		else:ui.click(pos)

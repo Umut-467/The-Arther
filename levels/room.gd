@@ -95,6 +95,7 @@ func setup(owner_node):
 	hero=Hero.new()
 	add_child(hero)
 	hero.setup(self)
+	if green:green.course.stream(hero.position.x)
 	for i in (0 if green else R.DUMMIES.size()):
 		var enemy=Target.new()
 		targets.append(enemy)
@@ -113,20 +114,35 @@ func create_body(body,box):
 	body.add_child(shape)
 	add_child(body)
 
+var kick_until=-1
+var kick_dir=0
+var coin_at=-1000
+var look=0.
+func impact(dir,strong):
+	kick_dir=dir
+	kick_until=n+(80 if strong else 48)
+	if profile.options.vibrate and OS.has_feature("mobile"):Input.vibrate_handheld(28 if strong else 16)
+	spark(hero.position+Vector2(dir*34,-24),"fff6cf",115)
 var focus_x=-1.
 var lift_y=0.
 var desired_y=0.
 func snap_camera():
 	if green:
-		var target=clampf(hero.position.x-204,0,end_x-452)
-		if green.left_edge>=0:target=green.left_edge
+		var boss=green.boss!=null
+		var zoom=1.96 if boss else 2.2
+		look=lerpf(look,clampf(hero.velocity.x/R.RUN,-1.,1.)*58.,.092)
+		var target=clampf(hero.position.x-269+look,0,end_x-455)
+		if green.left_edge>=0:target=green.left_edge-(33 if boss else 0)
 		if focus_x<0 or abs(target-focus_x)>460:focus_x=target
-		focus_x=lerpf(focus_x,target,.20)
-		if hero.is_on_floor():desired_y=clampf(260-hero.position.y,0,100)
+		focus_x=lerpf(focus_x,target,.17)
+		if hero.is_on_floor() or hero.splash_at>=0:desired_y=clampf(260-hero.position.y,0,185)
+		if hero.position.y<110:desired_y=maxf(desired_y,120.-hero.position.y)
+		if boss:desired_y=clampf(desired_y,46,90)
 		lift_y=lerpf(lift_y,desired_y,.14)
 		camera=roundi(focus_x)
-		god.world_layer.scale=Vector2(2.2,2.2)
-		god.world_layer.offset=god.inset+Vector2(-camera*2.2,round(-96+lift_y*1.45))
+		god.world_layer.scale=Vector2.ONE*zoom
+		var kick=kick_dir*sin((kick_until-n)*.11)*3 if profile.options.shake and kick_until>n else 0.
+		god.world_layer.offset=god.inset+Vector2(round(-focus_x*zoom+kick),round((-38 if boss else -96)+lift_y*1.46))
 		return
 	god.world_layer.scale=Vector2(2,2)
 	god.world_layer.offset.y=0
@@ -138,6 +154,11 @@ func on_screen(x):
 	return x>=camera+14 and x<=camera+(568 if green else 626)
 
 func danger(pos):
+	if green and pos.x>=3000 and pos.y>=255:
+		var z=green.course.zone(pos.x)
+		if z:
+			for pit in z.hazards:
+				if pos.x>=z.position.x+pit[0] and pos.x<z.position.x+pit[1]:return pit[2]
 	if pos.x>=(910 if green else 920) and pos.x<=(1010 if green else 990) and pos.y>=(258 if green else 229):return "electric"
 	return ""
 
@@ -148,6 +169,9 @@ func nearest(direction):
 	for e in targets:
 		if not e.available or e.state in ["flight","held","down","roll","hop"]:continue
 		var delta=e.position-hero.position
+		if e.boss:
+			if delta.x*direction>=0 and absf(delta.x)<49 and hero.position.y>119:return e
+			continue
 		if delta.x*direction<0 or delta.y>=44*e.size_factor or delta.y< -14:continue
 		if abs(delta.x)<=13+e.size_factor*11 and abs(delta.x)<closest:
 			pick=e
@@ -159,6 +183,7 @@ func spark(pos,color,life):
 	fx.append([pos,color,n,life])
 
 func gold_flash(pos):
+	coin_at=n
 	spark(pos-Vector2(0,35),GOLD,350)
 
 func spawn_coins(x,old=false):
@@ -182,6 +207,7 @@ func smash(x):
 func strike(dmg,seen,move):
 	var count=0
 	var loc=hero.position
+	if green:green.course.break_at(loc,hero.dir,55 if move==6 else 44)
 	for x in crates:
 		var a=x-loc.x
 		if abs(a)<48 and a*hero.dir>=-10 and abs((212 if x==670 else 260)-loc.y)<37 and not profile.d.ledger.has("box%d"%x):
@@ -189,7 +215,7 @@ func strike(dmg,seen,move):
 	for e in targets:
 		if not e.available or seen.has(e.id):continue
 		var diff=e.position-loc
-		var reach=58 if move in [6,13] else 45
+		var reach=65 if e.boss else (58 if move in [6,13] else 45)
 		if move==191:
 			if diff.y<5 or diff.y>78 or abs(diff.x)>24:continue
 		elif abs(diff.x)>reach or (diff.x*hero.dir< -6 and move!=13) or diff.y>42*e.size_factor or diff.y< -22:continue
@@ -214,11 +240,12 @@ func projectiles():
 	for i in range(shots.size()-1,-1,-1):
 		var s=shots[i]
 		var w=s[0]
+		if green and n==s[3] and w<2:continue
 		var step=mini(SPEED[w],REACH[w]-s[4])
 		s[1].x+=s[2]*step
 		s[4]+=step
 		var q=s[1]
-		var spent=false
+		var spent=green!=null and green.course.break_at(q,s[2],9)
 		var dmg=profile.stat(1) if w==5 else R.POWER[w]
 		for x in crates:
 			if not profile.d.ledger.has("box%d"%x) and abs(x-q.x)<17 and abs((191 if x==670 else 239)-q.y)<23:
@@ -251,6 +278,7 @@ func pickup():
 		var d=coin_pos(c)-pos
 		if n-c[3]>=350 and abs(d.x)<21 and d.y>=-54 and d.y<=3:
 			if profile.claim(c[2],c[4]):
+				coin_at=n
 				coins.remove_at(i)
 				spark(pos-Vector2(0,44),GOLD,150)
 				mix.cue("coin",1)
@@ -440,10 +468,12 @@ func _draw():
 			disc(q.x,q.y,13*(1-f),"fff6a0")
 	for a in fx:
 		var f=(n-a[2])/float(a[3])
-		for j in 10:
+		for j in (10 if profile.options.effects_full else 5):
 			var q=a[0]+Vector2.from_angle(j*TAU/10)*f*(24+j%3*9)
 			rect(q.x,q.y,4-2*f,4-2*f,a[1])
 	for e in targets:
+		if green and not e.boss and green.left_edge>=0 and e.available and n-e.start<250 and e.state=="idle":
+			mid("!",e.position.x-10,e.position.y-66*e.size_factor,20,16,GOLD)
 		if e.state=="wind" and not e.damage_done and not e.boss:
 			var wx=clampf(e.position.x,camera+16,camera+(566 if green else 624))
 			var wy=e.ground-68*e.size_factor

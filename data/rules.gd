@@ -26,7 +26,7 @@ const ATTRIBUTE = [0,1,1,2,3,2,4,3,3,1,1,1,2,3,1,2]
 const TARGETS = {
 	"A":{"hp":25,"size":1.0,"hit":6,"wind":550,"rest":800},
 	"B":{"hp":20,"size":1.0,"hit":5,"wind":650,"rest":850},
-	"C":{"hp":30,"size":1.5,"hit":8,"wind":700,"rest":1000},
+	"C":{"hp":30,"size":1.39,"hit":8,"wind":700,"rest":1000},
 	"oak":{"hp":765,"size":2.6,"hit":12,"wind":800,"rest":1000},
 	"pad":{"hp":35,"size":1.0,"hit":9,"wind":650,"rest":900},
 	"tank":{"hp":100,"size":1.5,"hit":18,"wind":900,"rest":1100}}

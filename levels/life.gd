@@ -3,15 +3,28 @@ extends "res://ui/paint.gd"
 var room
 var stamp=-1
 const Rig=preload("res://actors/rig.gd")
+var cached=false
 var walker
 var window
 func _ready():
-	walker=Rig.new()
-	walker.acting="rest"
-	walker.scale=Vector2.ONE*.54
-	window=Rig.new()
-	window.portrait=true
-	window.scale=Vector2.ONE*.43
+	cached=ResourceLoader.exists("res://art/neighbours.png")
+	if cached:
+		walker=Sprite2D.new()
+		window=Sprite2D.new()
+		for a in [walker,window]:
+			a.texture=load("res://art/neighbours.png")
+			a.hframes=6
+		walker.scale=Vector2.ONE*.18
+		walker.offset.y=-78
+		window.scale=Vector2.ONE*.43/3.
+		window.frame=5
+	else:
+		walker=Rig.new()
+		walker.acting="rest"
+		walker.scale=Vector2.ONE*.54
+		window=Rig.new()
+		window.portrait=true
+		window.scale=Vector2.ONE*.43
 	for a in [walker,window]:
 		a.modulate=Color("e8dbc1")
 		add_child(a)
@@ -28,13 +41,17 @@ func _process(_dt):
 	walker.visible=abs(at-cam-290)<379 and room.green.has_floor(at+sin(stride)*72,260)
 	if walker.visible:
 		walker.position=Vector2(at+sin(stride)*72,257)
-		walker.walk=n
-		walker.scale.x=.54*sign(cos(stride))
-		walker.pose(6,0,0,n,n)
+		if cached:
+			walker.flip_h=cos(stride)<0
+			walker.frame=stamp%5
+		else:
+			walker.walk=n
+			walker.scale.x=.54*sign(cos(stride))
+			walker.pose(6,0,0,n,n)
 	window.visible=room.stage_no!=2 and cam<460
 	if window.visible:
 		window.position=Vector2(448,204+sin(n*.002))
-		window.pose(6,0,0,n,n)
+		if not cached:window.pose(6,0,0,n,n)
 	queue_redraw()
 
 func _draw():

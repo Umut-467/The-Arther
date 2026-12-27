@@ -46,6 +46,92 @@ var again=5000
 var safe=Vector2.ZERO
 var run_start=-1
 var hit_pause=0
+var splash_at=-1
+var peak_y=260.
+var rebound=104.
+var spring=false
+var coyote_end=-1
+var jump_until=-1
+var jump_start=-1000
+var stop_at=-1000
+var released_jump=false
+var drop_body
+var drop_until=0
+var climb_target=-1.
+var climb_at=0
+var stagger=0.
+var surge_until=-1
+var was_running=false
+const SURFACE=276.
+static func rebound_height(fall):
+	return clampf(R.HEIGHT*2.+maxf(fall-25.,0.)*.48,104.,215.)
+
+func enter_water():
+	interrupt()
+	spring=false
+	climb_target=-1.
+	coyote_end=-1
+	jump_until=-1
+	hit_pause=0
+	velocity=Vector2.ZERO
+	run_start=-1
+	rebound=rebound_height(SURFACE-peak_y)
+	splash_at=n
+	var kind=room.danger(position)
+	damage(R.HAZARDS.get(kind,R.HAZARDS.liquid) if kind!="electric" else R.HAZARDS.liquid,false,true)
+	mix.cue("splash",1)
+	room.spark(Vector2(position.x,SURFACE),"79efff",345)
+	if alive():protect=maxi(protect,n+660)
+	elif death>=0:splash_at=-1
+
+func paddle():
+	var elapsed=n-splash_at
+	if elapsed<345:
+		position.y=lerpf(SURFACE+1.,SURFACE+13.,smoothstep(0.,100.,elapsed))+sin(elapsed*.04)*2
+		velocity=Vector2.ZERO
+		sync()
+		return
+	splash_at=-1
+	peak_y=position.y
+	spring=true
+	heavy=false
+	released_jump=true
+	velocity.y=-sqrt(2.*R.GRAVITY*(rebound+position.y-SURFACE))-R.GRAVITY/120.
+	mix.cue("jump",1,1.18)
+	room.spark(position,"ceffff",230)
+	sync()
+
+func ground_jump(input):
+	if drop_body and n>=drop_until:
+		if is_instance_valid(drop_body):remove_collision_exception_with(drop_body)
+		drop_body=null
+	if is_on_floor() and velocity.y>=0:coyote_end=n+100
+	if jump_until<n or n>coyote_end or not mobile():return
+	jump_until=-1
+	coyote_end=-1
+	if input.down[0] and input.down[1] and is_on_floor() and position.y<252:
+		for idx in get_slide_collision_count():
+			var collision=get_slide_collision(idx)
+			if collision.get_normal().y<-.7:
+				drop_body=collision.get_collider()
+				add_collision_exception_with(drop_body)
+				drop_until=n+188
+				velocity.y=95.
+				return
+	if room.green and room.green.course:
+		var dest=room.green.course.ladder(position)
+		if dest>0:
+			climb_target=dest
+			climb_at=n
+			velocity=Vector2.ZERO
+			return
+	velocity.y=R.JUMP
+	jump_start=n
+	spring=false
+	released_jump=not input.down[3]
+	mix.cue("jump",1)
+	mix.effort("jump")
+
 var drop=0
 var heal=-1000
 var recent=[]
@@ -113,8 +199,11 @@ func interrupt():
 	cancel()
 
 func damage(amount,strong=false,terrain=false):
-	if n<protect or not alive() or p.d.immune:return
+	if (n<protect and not terrain) or not alive() or p.d.immune:return
 	interrupt()
+	climb_target=-1.
+	if not terrain and room.green:stagger=-dir*78.
+	if h==0:mix.effort("hurt")
 	hp=maxf(0,hp-amount*(1.-(p.stat(4)*.01 if h!=0 and not terrain else 0.)))
 	if hp<=0:
 		velocity=Vector2.ZERO
@@ -147,6 +236,7 @@ func attack_ready():
 	return n-hurt>=(480 if heavy else 180) and not grip and toss<0 and shot<0 and not move_id
 
 func mobile():
+	if room.green and move_id in [1,2,3,5] and n-hurt>180:return true
 	if n-hurt<(480 if heavy else 120) or grip or toss>=0:return false
 	if move_id:
 		var row=R.moves[str(move_id)]
@@ -172,6 +262,7 @@ func begin(duration,stamp):
 	buffer=-1
 	mix.cue("air",1,1.2 if move_id in [1,2,7,8] else .82)
 	if move_id==6:mix.cue("cell",1)
+	if h==0:mix.effort("power" if move_id==6 else ("kick" if move_id in [3,5] else "punch"))
 	recent.append(move_id)
 	if recent.size()>6:recent.pop_front()
 
@@ -187,7 +278,8 @@ func melee_tick():
 	elif t>=row[2] and t<row[2]+row[3]:
 		var dealt=room.strike(p.stat(R.ATTRIBUTE[move_id]),marked,move_id)
 		if dealt:
-			hit_pause=n+([0,33,33,50,67,50,67][move_id] if move_id<=6 else 33)
+			if move_id in [4,6]:room.impact(dir,move_id==6)
+			hit_pause=n+([0,33,33,50,50,50,50][move_id] if move_id<=6 else 33)
 			if n>chain_end and chain_end>0:chain=0
 			chain+=1
 			p.d.run[3]=maxi(p.d.run[3],chain)
@@ -217,7 +309,7 @@ func shoot_tick():
 			reload_step=0
 			mix.cue("clack",1)
 	elif not p.consume(w):return
-	room.projectile(w,position+Vector2(18*dir,-21 if w>=2 else -27),dir)
+	room.projectile(w,position+Vector2(28*dir if w<2 else 18*dir,-21 if w>=2 else -27),dir)
 	mix.cue(["star","knife","pistol","rifle","rocket","cell"][w],1,[1.,1.45,1.,1.,1.,1.2][w])
 	last_shot=n
 	display=w
@@ -297,10 +389,13 @@ func input_edges(input):
 					if move_id and n-start>=R.ms(move_id)-120:buffer=duration
 					elif attack_ready():begin(duration,n)
 			3:
-				if e[1] and mobile() and is_on_floor():
+				if e[1] and room.green:jump_until=n+133
+				elif e[1] and mobile() and is_on_floor():
 					velocity.y=R.JUMP
 					mix.cue("jump",1)
-				elif not e[1]:jet=-1
+				elif not e[1]:
+					jet=-1
+					released_jump=true
 			4:
 				if e[1]:aim()
 
@@ -317,6 +412,17 @@ func tick(now,dt,input):
 		elif age<750:
 			sync()
 			return
+	if splash_at>=0:
+		paddle()
+		return
+	if climb_target>=0:
+		velocity=Vector2(0,-123)
+		move_and_slide()
+		if position.y<=climb_target-2 or n-climb_at>1200:
+			climb_target=-1.
+			velocity=Vector2.ZERO
+		sync()
+		return
 	reload_tick()
 	if n-last_shot>=1000:display=-1
 	if not move_id and n>chain_end:
@@ -324,18 +430,31 @@ func tick(now,dt,input):
 		chain=0
 	melee_tick()
 	input_edges(input)
+	if room.green:ground_jump(input)
 	if input.down[4] and p.d.weapon in [3,5]:aim()
 	shoot_tick()
 	var x=int(input.down[1])-int(input.down[0])
 	if not mobile():x=0
+	if not x and was_running and is_on_floor():
+		stop_at=n
+		mix.cue("skid",3)
+	was_running=x!=0
 	if x and move_id==0:
-		if x!=dir:turned=n
+		if x!=dir:
+			turned=n
+			mix.cue("skid",4,1.18)
 		dir=x
 	var floor_before=is_on_floor()
 	if heavy and not floor_before and n-hurt>=280 and n-hurt<480:hurt=n-279
 	var blocker=room.nearest(x)
 	grab_tick(x,blocker)
-	velocity.x=0 if blocker or grip or toss>=0 else x*R.RUN
+	var desired=x*R.RUN*(.55 if room.green and move_id and move_id!=5 else 1.)
+	if blocker or grip or toss>=0:velocity.x=0
+	elif room.green and not floor_before:velocity.x=move_toward(velocity.x,desired,25.)
+	else:velocity.x=desired
+	if not blocker:velocity.x+=stagger
+	stagger=move_toward(stagger,0.,11.)
+	if room.green and not spring and released_jump and n-jump_start>100 and velocity.y< -160 and n-jump_start<350:velocity.y=-160
 	if floor_before:
 		jet_used=false
 		jet=-1
@@ -355,6 +474,8 @@ func tick(now,dt,input):
 	move_and_slide()
 	position.x=clampf(position.x,18,room.end_x+52)
 	if is_on_floor():
+		peak_y=position.y
+		spring=false
 		if not floor_before:
 			landing=n
 			mix.cue("step",4)
@@ -363,8 +484,14 @@ func tick(now,dt,input):
 			if run_start<0:run_start=n
 			if (n-run_start)%200<dt:mix.cue("step",4,1.3 if position.y<251 else .89)
 		else:run_start=-1
-	else:run_start=-1
-	if position.y>346:
+	else:
+		run_start=-1
+		peak_y=minf(peak_y,position.y)
+	if room.green and position.y>=SURFACE and velocity.y>0 and not is_on_floor() and alive():
+		enter_water()
+		sync()
+		return
+	if position.y>346 and not room.green:
 		position=safe
 		velocity=Vector2.ZERO
 		damage(R.HAZARDS.void,true,true)
@@ -406,6 +533,12 @@ func sync():
 	elif revive>=0 and n-revive<750:
 		m=185 if n-revive<300 else 183
 		age=n-revive if m==185 else n-revive-300
+	elif splash_at>=0:
+		m=201
+		age=n-splash_at
+	elif climb_target>=0:
+		m=202
+		age=n-climb_at
 	elif n-hurt<(480 if heavy else 180):
 		m=27 if heavy and n-hurt>=100 else 26
 		age=n-hurt
@@ -420,13 +553,23 @@ func sync():
 		var row=R.moves[str(m)]
 		age=n-start
 		rig.phase=0 if age<row[2] else (1 if age<row[2]+row[3] else 2)
-	elif charge>=0 and h in [0,2] and n-charge>=250:
+	elif shot in [0,1] or (display in [0,1] and n-shot_time<R.ms(16+display)):
+		m=16+(shot if shot>=0 else display)
+		age=n-shot_time
+		rig.gun=shot
+	elif charge>=0 and h in [0,2] and n-charge>=(100 if h==0 else 250):
 		m=188 if h==0 else 190
 		age=n-charge
 	elif jet>=0:m=191
 	elif joke>=0:
 		m=44+h
 		age=n-joke
+	elif n-jump_start<67:
+		m=203
+		age=n-jump_start
+	elif n-stop_at<120 and is_on_floor() and run_start<0:
+		m=204
+		age=n-stop_at
 	elif n-landing<100:
 		m=25
 		age=n-landing

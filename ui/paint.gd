@@ -47,7 +47,19 @@ func plate(x,y,w,h,c=DARK,edge="476088",cut=4):
 	rect(x+1,y+cut,w-2,h-cut*2,c)
 
 func coin(x,y,t=0):
-	draw_texture_rect_region(COIN,Rect2(x,y,12,16),Rect2((int(t/80)%6)*6,0,6,8))
+	var spin=int(t/76.)%10
+	var w=[7,6,5,3,1,2,3,5,6,7][spin]
+	var cx=x+6
+	rect(cx-w-1,y+3,2*w+2,10,"5d3518")
+	rect(cx-w+1,y+1,2*w-2,14,"7d4018")
+	rect(cx-w,y+3,2*w,10,"faaf1b")
+	if w>=4:
+		rect(cx-w+1,y+2,2*w-2,11,"ffdb36")
+		rect(cx-w+2,y+3,2*w-4,10,"db8417")
+		rect(cx-w+1,y+2,w,2,"fff8b5")
+		draw_texture_rect_region(COIN,Rect2(cx-3,y+4,6,8),Rect2(0,0,6,8))
+		rect(cx-1,y+5,2,6,"fff5a4")
+	if spin==0:sparkle(cx+4,y+2,TEXT,2)
 
 func sparkle(x,y,c=TEXT,k=3):
 	rect(x-k,y,2*k+1,1,c)

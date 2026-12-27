@@ -3,11 +3,10 @@ extends RefCounted
 # advances the simulation. Each contact interval comes from the V16 motion table.
 const R=preload("res://data/rules.gd")
 const STEPS=[
-	[-13,-5,13,-10,3,-16,-13,17,-22],
-	[-7,-5,7,-15,1,-9,-17,14,-21],
-	[5,-12,-5,-5,-2,6,-22,4,-16],
-	[13,-10,-13,-5,3,15,-22,-8,-13],
-	[4,-5,-6,-14,0,1,-18,9,-16]]
+	[-12,-6,10,-12,1,-13,17,-21,-14],[-15,-9,15,-9,-2,-17,17,-25,-14],
+	[-8,-12,12,-5,3,-9,15,-20,-16],[-4,-15,3,-5,2,0,10,-17,-19],
+	[10,-5,-12,-6,1,17,-13,-14,-21],[15,-9,-15,-9,-2,18,-16,-14,-25],
+	[12,-5,-8,-16,3,15,-8,-16,-20],[3,-5,-4,-16,2,10,0,-19,-17]]
 const GALLERY=[21,22,23,24,25,1,2,3,4,5,188,6,26,27,34,36,37,38,44,48,16,17,18,19,20,172,185,183]
 const GUARD=[Vector2(0,-19),Vector2(0,-10),Vector2(2,-33),Vector2(-6,-20),Vector2(15,-22),Vector2(-10,-5),Vector2(10,-5)]
 const FLOOR=[Vector2(-11,-9),Vector2(2,-7),Vector2(-23,-14),Vector2(-8,-5),Vector2(10,-6),Vector2(16,-5),Vector2(24,-5)]
@@ -22,6 +21,49 @@ static func sample(r,p):
 	var age=r.t
 	var run=r.walk
 	if r.title_pose:return p
+	if m==201:
+		var flail=sin(age*.045)
+		var bob=sin(age*.022)
+		return [Vector2(flail*4,-19),Vector2(0,-9),Vector2(2+flail*5,-32+bob*3),
+			Vector2(-17-bob*4,-34+flail*17),Vector2(19+bob*3,-34-flail*17),
+			Vector2(-10,-6-flail*5),Vector2(10,-6+flail*5)]
+	if m==202:
+		var pull=sin(age*.024)
+		return [Vector2(0,-20),Vector2(0,-10),Vector2(3,-34),Vector2(-8,-28+12*pull),
+			Vector2(9,-28-12*pull),Vector2(-6,-9-6*pull),Vector2(6,-9+6*pull)]
+	if m in [203,204]:
+		var footwork=[Vector2(-2,-14),Vector2(0,-7),Vector2(0,-27),Vector2(-13,-12),Vector2(13,-16),Vector2(-14,-5),Vector2(12,-5)]
+		if m==204:
+			footwork[0].x=-6
+			footwork[2].x=-7
+			footwork[6].x=17
+		return blend(footwork,GUARD,smoothstep(0.,67. if m==203 else 120.,age))
+	if m==183:
+		var hand=[Vector2(-10,-12),Vector2(-7,-8),Vector2(-17,-19),Vector2(-13,-4),Vector2(3,-5),Vector2(9,-5),Vector2(20,-5)]
+		var knee=[Vector2(0,-13),Vector2(-1,-7),Vector2(5,-26),Vector2(-12,-5),Vector2(14,-12),Vector2(-9,-5),Vector2(10,-5)]
+		if age<=140:return blend(FLOOR,hand,smoothstep(0.,140.,age))
+		if age<=280:return blend(hand,knee,smoothstep(140.,280.,age))
+		return blend(knee,GUARD,smoothstep(280.,450.,age))
+	if m in [16,17]:
+		var back=[Vector2(-4,-17),Vector2(-2,-9),Vector2(-5,-31),Vector2(-17,-39),Vector2(11,-19),Vector2(-12,-5),Vector2(11,-5)]
+		var release=[Vector2(6,-20),Vector2(4,-10),Vector2(8,-32),Vector2(28,-27),Vector2(4,-21),Vector2(-15,-5),Vector2(12,-5)]
+		if age<34:return blend(GUARD,back,age/34.)
+		if age<84:return blend(back,release,smoothstep(34.,float(R.moves[str(m)][2]),age))
+		if age<=115:return release
+		return blend(release,GUARD,smoothstep(115.,float(R.ms(m)),age))
+	if m in [6,188]:
+		var wind=[Vector2(-5,-15),Vector2(-4,-7),Vector2(-5,-29),Vector2(-19,-22),Vector2(9,-21),Vector2(-15,-5),Vector2(12,-5)]
+		if m==188:
+			wind[3].y+=sin(age*.042)*minf(age*.0012,1.)
+			wind[2].y+=sin(age*.016)
+			wind[1].y+=sin(age*.009)*1.1
+			return blend(GUARD,wind,smoothstep(70.,900.,age))
+		var strike=[Vector2(9,-19),Vector2(5,-10),Vector2(10,-32),Vector2(42,-24),Vector2(4,-19),Vector2(-15,-3),Vector2(15,-5)]
+		if age<80:return blend(wind,strike,pow(age/80.,2.3))
+		if age<200:
+			strike[3].x+=sin((age-80)*PI/120)*3
+			return strike
+		return blend(strike,GUARD,smoothstep(200.,440.,age))
 	if m==0 and r.air==0 and run<0:
 		if r.gun<0:
 			var breath=sin(r.clock*.0052)
@@ -31,7 +73,7 @@ static func sample(r,p):
 			p[4].x+=sin(r.clock*.0052)*.5
 		return p
 	if run>=0 and r.air==0:
-		var s=STEPS[int(run/80)%5]
+		var s=STEPS[int(run/55)%8]
 		var bob=s[4]*.63
 		p=[Vector2(3,-19+bob),Vector2(0,-11+bob),Vector2(6,-33+bob),
 			Vector2(s[5],s[6]),Vector2(s[7],s[8]),Vector2(s[0],s[1]),Vector2(s[2],s[3])]

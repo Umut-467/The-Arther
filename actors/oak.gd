@@ -26,7 +26,7 @@ func timber_plate(x,y,w,h):
 		disc(x+k,y+h-9,1.7,"d5b584")
 func gear(x,y):
 	for j in 8:
-		var v=Vector2.from_angle(j*PI/4)
+		var v=Vector2.from_angle(j*PI/4+(elapsed*.004 if not dead else 0.))
 		stroke(x,y,x+v.x*13,y+v.y*13,"302635",6)
 	disc(x,y,10,"a89b8a")
 	disc(x,y,7,"423746")
@@ -60,7 +60,17 @@ func _draw():
 		timber_plate(foot.x-18,foot.y-10,40,19)
 	timber_plate(-37,y-14,74,49)
 	for j in 4:rect(-29+j*15,y+4,12,4,"76391a")
-	emblem(5,y+9,1.16)
+	for d in [-1,1]:
+		plate(d*26-5,y-11,10,44,"56536a","282132",2)
+		for line in 4:rect(d*26-3,y-6+10*line,6,3,"c9bfa9")
+	plate(-20,y-10,40,37,"464057","231e29",5)
+	gear(0,y+8)
+	disc(0,y+8,8,"342533")
+	var heat="55313c" if dead else ("ff5527" if charging else "42e3ea")
+	disc(0,y+8,6,heat)
+	if not dead:disc(-1,y+6,3,"fffae0")
+	for d in [-1,1]:
+		for i in 3:rect(d*14-2,y+1+6*i,4,3,heat)
 	timber_plate(-23,y-47,58,38)
 	plate(-15,y-36,47,15,"2b1f29","452124")
 	for x in [-6,17]:
@@ -75,7 +85,12 @@ func _draw():
 			hand=Vector2(d*42+10,-149) if charging and f>.76 else hand.lerp(Vector2(d*42+10,-149),minf(f*1.32,1.))
 			if smash:hand=Vector2(50+d*17,-19)
 		var shoulder=Vector2(d*34,y)
-		piston(shoulder,hand)
+		var elbow=shoulder.lerp(hand,.51)+Vector2(d*12,4)
+		piston(shoulder,elbow)
+		piston(elbow,hand)
+		var base=hand.lerp(elbow,.3)
+		stroke(base.x-10,base.y,base.x+10,base.y,"272338",8)
+		stroke(base.x-9,base.y-1,base.x+9,base.y-1,"afa396",4)
 		timber_plate(hand.x-18,hand.y-16,37,33)
 		for i in 3:rect(hand.x-14+i*10,hand.y+2,8,9,"633421")
 	if wave>=0:

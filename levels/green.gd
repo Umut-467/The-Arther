@@ -2,11 +2,20 @@ extends "res://ui/paint.gd"
 const Guard=preload("res://actors/village_guard.gd")
 const Oak=preload("res://actors/guardian.gd")
 const WAVES=[
-	["A","AA","AAB","AA","AAAB"],
-	["AB","AAB","CAAB","AA","CAB","CABB"],
-	["CAA","BB","CAB","CBAA","CB","CBAB","CAB"]]
-const MARKS=[275,622,1080,1470,1860,2250,2640]
-const GATE=3040
+	["A","AA","AAB","AA","AAAB","AA","AAB","ABB"],
+	["AB","AAB","CAAB","AA","CAB","CABB","AAB","AB","CAA"],
+	["CAA","BB","CAB","CBAA","CB","CBAB","CAB","ABB","AC","CBA","CAB"]]
+var MARKS=[275,622,1080,1470]
+var GATE=3040
+var course
+var jumper
+var alerted=false
+func permit(a):
+	if is_instance_valid(jumper) and jumper.available and jumper.state=="hop":return false
+	jumper=a
+	return true
+func steps(x):
+	return course.steps(x) if course else room.grounds
 var room
 var level
 var waves
@@ -27,9 +36,12 @@ func setup(r):
 	room=r
 	level=r.stage_no
 	waves=WAVES[level-1]
-	r.end_x=[2250,2640,3610][level-1]
+	course=preload("res://levels/course.gd").new()
+	r.add_child(course)
+	course.setup(self)
+	if r.profile.d.flag==3040:r.profile.d.flag=2840
 	r.checkpoint=[1600,1320,1710][level-1]
-	r.grounds[1][2]=r.end_x+130-990
+	r.grounds[1][2]=3000-990
 	r.grounds[3]=[1220,212,176,12]
 	r.crates[1510]=200
 	r.pickups=[[350,5],[855,6],[1570,7]]
@@ -68,6 +80,7 @@ func setup(r):
 	r.add_child(decor)
 
 func has_floor(x,y):
+	if x>=3000:return course.floor_at(x,y)
 	for box in room.grounds:
 		if x>=box[0] and x<=box[0]+box[2] and abs(y-box[1])<4:return true
 	return false
@@ -95,7 +108,7 @@ func cleared_wave(i):
 
 func spawn(i):
 	var wave=waves[i]
-	room.mix.cue("drop")
+	alerted=false
 	for j in wave.length():
 		var key="g%d_%d"%[i,j]
 		if room.profile.d.ledger.has(key):continue
@@ -108,15 +121,28 @@ func spawn(i):
 		if wave[j]=="B" and i==2:
 			x=1340
 			elevation=212
-		if i==4 and j==1:
-			x=1889
-			elevation=166
+		if i>=4 and j==1 and i%2==0:
+			x=MARKS[i]+63
+			elevation=157
 		if level==2 and i==0 and j==1:
 			x=613
 			elevation=212
+		if absf(room.hero.position.x-x)<54:
+			for shift in range(248,-119,-36):
+				var candidate=MARKS[i]+shift
+				if absf(candidate-room.hero.position.x)<54 or not has_floor(candidate,260):continue
+				var free=true
+				for other in room.targets:
+					if other!=unit and absf(other.position.x-candidate)<29:free=false
+				if free:
+					x=candidate
+					elevation=260
+					break
 		unit.setup(room,j,[x,wave[j]])
 		unit.id=key
-		unit.arrive(elevation)
+		unit.arrive(elevation,i,j)
+
+func lock_arena(i):
 	left_edge=MARKS[i]-204 if i!=1 else 315
 	limit=left_edge+564
 
@@ -131,7 +157,8 @@ func advance():
 	var h=room.hero
 	var p=room.profile
 	var x=h.position.x
-	runner.position.x=932+sin(room.n*.00172)*65
+	course.tick(h)
+	if x<1690:runner.position.x=932+sin(room.n*.00172)*65
 	for item in roof_loot:
 		if abs(x-item[0])<20 and abs(h.position.y-item[1]-15)<23 and not p.d.ledger.has("roof%d"%item[0]):
 			if item[0]==464:p.grant(0)
@@ -157,14 +184,9 @@ func advance():
 			h.damage(5)
 			stones.remove_at(i)
 		elif s[2]>312 or not room.on_screen(s[0].x):stones.remove_at(i)
-	if level==1 and next==0:
-		for id in [4,5]:
-			if x>=[178,255][id-4] and not p.d.ledger.has("scene%d"%id):
-				room.god.film(id,id)
-				return
 	if next<waves.size():
 		if room.targets.is_empty():
-			if x>=MARKS[next]:spawn(next)
+			if x>=MARKS[next]-(80 if next==0 else 166):spawn(next)
 		elif room.targets.all(func(e):return e.state=="fade" and e.state_age>=160):
 			for e in room.targets:e.queue_free()
 			room.targets.clear()
@@ -174,6 +196,9 @@ func advance():
 			limit=room.end_x
 			room.mix.cue("bell",4,1.35,-8)
 		if room.targets.size()>0:
+			if left_edge<0:
+				if x<MARKS[next] and not alerted:return
+				lock_arena(next)
 			# Keep both sides of the fight reachable, even after long throws.
 			h.position.x=clampf(x,left_edge+18,limit)
 			separate(h)
@@ -189,13 +214,13 @@ func advance():
 			boss=Oak.new()
 			room.add_child(boss)
 			room.targets.append(boss)
-			boss.setup(room,0,[3430,"oak"])
+			boss.setup(room,0,[GATE+390,"oak"])
 			boss.init_oak()
 			if not p.d.ledger.has("scene6"):room.god.film(6,6)
 			else:boss.begin()
 		if boss:
 			left_edge=GATE-17
-			h.position.x=clampf(x,GATE,left_edge+564)
+			h.position.x=clampf(h.position.x,GATE,left_edge+564)
 			if not boss.available and boss.state_age>=1250:
 				room.god.film(7,7)
 				return
@@ -227,11 +252,12 @@ func _draw():
 		disc(s[0].x-1,s[0].y-1,1.6,TEXT)
 	if level==3 and abs(room.camera+320-GATE)<360:
 		flag(GATE,260,room.n-room.flag_time if room.profile.d.flag==GATE else -1,room.n)
-	if next<waves.size() and not room.targets.is_empty():
+	if next<waves.size() and not room.targets.is_empty() and left_edge>=0:
 		for x in [left_edge+6,limit+12]:
 			for i in 5:rect(x,218+i*8,3,5,"ffcf59")
 		for e in room.targets:
 			if e.state=="drop":
+				mid("!",e.position.x-10,e.ground-52,20,18,RED)
 				draw_set_transform(Vector2(e.position.x,e.ground),0,Vector2(1,.18))
 				disc(0,0,17,"33183099")
 				draw_set_transform(Vector2.ZERO)
@@ -250,7 +276,7 @@ func timber_draw():
 			var y=273+sin(i+t)*3
 			rect(910+i*10,y,10,8,"65d8e5")
 			rect(910+i*10,y,7,2,TEXT)
-	if secret:
+	if secret and absf(room.camera-1300)<650:
 		rect(1560,210,89,10,"ac713e")
 		if not room.profile.d.ledger.has("secretPath"):coin(1597,188,room.n)
 

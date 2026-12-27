@@ -7,6 +7,7 @@ var touch_names=[]
 var g
 var p
 var t=0
+var held_id=""
 var hits=[]
 var pool=[]
 var used=0
@@ -152,8 +153,9 @@ func hit(x,y,w,h,id):
 	hits.append([Rect2(x,y,w,h),id])
 
 func btn(x,y,w,h,txt,id,style=0,sz=12,sym=-1):
-	var bg=["31537e","ffbb36","1a6761","442d48","1a233d"][style]
-	var edge=["526a95","ffeb90","4dddcf","e6666d","354261"][style]
+	if id!="" and id==held_id:y+=2
+	var bg=["306898","ffbb36","157970","842e43","314256"][style]
+	var edge=["8ccaf5","fff1a3","69ebbe","ff8b6b","627486"][style]
 	var ink=[TEXT,"341e33",MINT,"ffb696","8291a8"][style]
 	plate(x,y+3,w,h,DEEP,DEEP)
 	plate(x,y,w,h,bg,edge)
@@ -199,22 +201,26 @@ func _draw():
 		mid("Kayıt hatası" if p.error else g.message,205,y+7,230,12,MINT)
 
 func title():
-	draw_texture(TITLE,Vector2(299,22))
-	plate(318,122,276,23,"131830db","313051")
-	mid("Bir hayat uğruna bütün bir dünya.",321,125,270,12,TEXT)
-	var y=164 if g.has_main else 180
-	if g.has_main:
-		btn(338,y,230,44,"Devam","continue",1,16,13)
-		y+=53
-	btn(338,y,230,44,"Yeni Oyun","new",0 if g.has_main else 1,16,13)
-	btn(338,y+53,230,40,"Ayarlar","settings",0,14)
-	if g.has_cheat:btn(14,310,152,30,"Hileli kayda dön","cheated",3,11)
-	btn(496,316,130,30,"Geliştirici","developer",0,11)
-	label("v0.2.1",348,326,10,DIM)
-	for j in 8:
-		var x=42+(j*109)%232
-		var v=posmod(t/18+j*61,156)
-		sparkle(x,290-v,"ffdb73" if j%2 else MINT,2)
+	for i in 4:
+		var x=int(fposmod(i*240+t*.008,865))-125
+		for v in [[0,0,92,7],[16,-6,52,10],[36,-13,26,8]]:rect(x+v[0],62+i%3*35+v[1],v[2],v[3],"fff5dc56")
+	var drift=roundi(3*sin(t*.0021))
+	plate(292,14,318,99,"432039bc","672d38")
+	draw_texture(TITLE,Vector2(292,14+drift))
+	for k in 3:sparkle(318+112*k,30+int(6*sin(k+t*.004)),TEXT,2)
+	plate(320,110,262,20,"5c263a","f8ac4b")
+	mid("Y E Ş İ L   K R A L L I K",322,112,258,11,"fff1a1")
+	btn(304,145,295,51,"Devam Et" if g.has_main else "Yeni Oyun","continue" if g.has_main else "new",1,20,13)
+	var labels=["Dünya Haritası","Karakterler","Başarımlar","Ayarlar"]
+	var keys=["quick/map","quick/characters","quick/badges","settings"]
+	for j in 4:btn(304+j%2*151,206+j/2*45,144,37,labels[j],keys[j],2 if j<2 else 0,13)
+	if g.has_main:btn(304,297,144,33,"Yeni Oyun","new",3,12)
+	btn(455,297,144,33,"Geliştirici","developer",0,11)
+	if g.has_cheat:btn(16,310,152,31,"Hileli kayda dön","cheated",3,11)
+	for j in 10:
+		var x=32+(j*109)%236
+		var v=posmod(t/18+j*61,150)
+		sparkle(x,286-v,"ffdb73" if j%2 else MINT,2)
 
 func developer():
 	rect(0,0,640,360,"12132acb")
@@ -418,21 +424,29 @@ func badges():
 	if p.slot=="cheat":mid("Hileli profilde başarımlar kapalı",0,328,640,11,RED)
 
 func settings():
-	rect(0,0,640,360,"0d132aea")
+	rect(0,0,640,360,"18334bee")
 	head("Ayarlar",false)
 	for j in 3:
 		var v=p.options[["music","effects","voice"][j]]
-		var y=75+j*52
-		label(["Müzik","Efekt","Konuşma"][j],73,y+7,14)
-		btn(195,y,42,36,"−","volume/%d/-5"%j,0,17)
-		rect(254,y+14,188,9,"304160")
-		rect(254,y+14,v*1.88,9,MINT)
-		label("%%%d"%v,460,y+8,13)
-		btn(518,y,42,36,"+","volume/%d/5"%j,0,17)
-	label("Fırlatma gücü",72,244,14)
-	for i in 3:
-		btn(72+i*169,276,156,44,["Kısa   1×","Orta   1,5×","Uzun   2×"][i],"range/"+str(i),1 if p.options.range==i else 0,13)
-
+		var x=19+j*204
+		mid(["Müzik","Efekt","Karakter sesi"][j],x,62,188,13,TEXT)
+		btn(x,85,39,34,"−","volume/%d/-5"%j,0,17)
+		rect(x+49,109,90,6,DEEP)
+		rect(x+49,109,v*.9,6,MINT)
+		mid("%%%d"%v,x+45,84,98,13)
+		btn(x+149,85,39,34,"+","volume/%d/5"%j,0,17)
+	var keys=["vibrate","shake","subtitles","meter","buttons","opacity","fps","effects_full"]
+	var labels=["Titreşim","Kamera sarsıntısı","Altyazılar","Performans paneli","Tuş boyutu","Tuş görünürlüğü","FPS sınırı","Grafik efektleri"]
+	for i in 8:
+		var key=keys[i]
+		var v=p.options[key]
+		var value="Açık" if v else "Kapalı"
+		if i in [4,5]:value="%%%d"%v
+		if i==6:value=str(v)
+		if i==7:value="Tam" if v else "Sade"
+		btn(19+305*(i%2),132+i/2*41,289,34,labels[i]+"     "+value,"option/"+key,2 if v else 0,12)
+	label("Fırlatma",19,308,13)
+	for i in 3:btn(113+167*i,299,156,38,["Kısa   1×","Orta   1,5×","Uzun   2×"][i],"range/"+str(i),1 if p.options.range==i else 0,13)
 
 func hud():
 	var room=g.room
@@ -464,7 +478,7 @@ func hud():
 		rect(163,71,86,4,DEEP)
 		rect(163,71,86*(room.n-hero.reload_at)/1500.,4,GOLD)
 	plate(460,13,106,25,"231a30ed",DEEP)
-	emblem(463,25,1.08)
+	emblem(463,25,1.08+maxf(0.,1.-(room.n-room.coin_at)/225.)*.19)
 	label(str(p.d.gold).pad_zeros(6),489,17,12,GOLD)
 	plate(575,11,52,29,DARK,RED if p.slot=="cheat" else "53668b")
 	mid("HİLE",575,17,52,11,RED if p.slot=="cheat" else TEXT)
@@ -476,10 +490,10 @@ func hud():
 		if b and b.available:
 			mid("WOODEN GUARDIAN",298,41,254,12,GOLD)
 			plate(301,59,248,15,DEEP,TEXT)
-			rect(305,63,240*b.hp/900.,7,RED)
+			rect(305,63,240*b.hp/R.TARGETS.oak.hp,7,RED)
 		elif not b:
 			plate(304,45,115,23,DARK,"57405c")
-			mid("%s   •   %d / %d"%[p.d.stage,p.d.run[1],[12,18,21][room.stage_no-1]],287,48,151,12,GOLD)
+			mid("%s   •   %d / %d"%[p.d.stage,p.d.run[1],[20,26,32][room.stage_no-1]],287,48,151,12,GOLD)
 	if hero.chain>1:
 		plate(278,16,85,24,DARK,GOLD)
 		mid("%d vuruş"%hero.chain,278,20,85,12,GOLD)
@@ -488,8 +502,13 @@ func hud():
 		var passive=i==4 and (w<0 or w==5 and hero.reload_at>=0)
 		var pressed=g.keys.down[i] and not passive
 		var color="ecf6ff70" if passive else (GOLD if pressed else "fffdf2ec")
-		var radius=22 if i==4 else 29
-		disc(q.x,q.y,radius,"10173263" if passive else ("11243de3" if pressed else "121b3299"))
+		var radius=(22 if i==4 else 29)*g.keys.size_factor
+		var ink=Color(color)
+		ink.a*=p.options.opacity*.01
+		color=ink
+		var tint=Color("10173263" if passive else ("11243de3" if pressed else "121b3299"))
+		tint.a*=p.options.opacity*.01
+		disc(q.x,q.y,radius,tint)
 		if pressed:draw_arc(q,radius,0,TAU,36,Color(GOLD),2)
 		if i<2:
 			var direction=i*2-1
@@ -633,7 +652,7 @@ func refresh():
 	var room=g.room
 	var h=room.hero
 	var boss=room.green.boss if room.green else null
-	var state=[p.d.run[1],boss.hp if boss else -1,room.get_instance_id(),h.hp,h.chain,h.mag,h.death,p.d.weapon,p.d.gold,
+	var state=[room.n/50 if room.n-room.coin_at<225 else -1,p.d.run[1],boss.hp if boss else -1,room.get_instance_id(),h.hp,h.chain,h.mag,h.death,p.d.weapon,p.d.gold,
 		p.d.heart,p.d.potion,p.d.ammo.duplicate(),g.keys.down.duplicate(),p.slot,
 		room.knock>=0 and room.n-room.knock>=550,g.now<g.message_end,g.message,p.error,h.reload_at]
 	if state!=hud_state or h.reload_at>=0:

@@ -1,6 +1,10 @@
 extends "res://actors/target.gd"
 var dash_hits={}
 var strike_id
+var rank=0
+var patrol_x=0.
+var taunt=0
+var acted=false
 var walked=-1
 var last_jump=-1200
 var last_dodge=-5000
@@ -10,6 +14,9 @@ var scan_at=0
 var start_pos=Vector2.ZERO
 var goal_pos=Vector2.ZERO
 func travel(mode,destination):
+	if mode=="hop" and not room.green.permit(self):
+		scan_at=n+92+rank*11
+		return
 	stop_joke()
 	set_state(mode)
 	start_pos=position
@@ -41,11 +48,18 @@ func pursue(h):
 	if ground-y<=83 and abs(x-position.x)<=147:
 		travel("hop",Vector2(x,y))
 		return true
-	if ground-y<=83:return false
+	if ground-y<=83:
+		var near=move_toward(position.x,x,1.)
+		if room.green.has_floor(near,ground):
+			position.x=near
+			walked=n
+			sync()
+			return true
+		return false
 	# Choose a step with a reachable ascent and a landing inside this arena.
 	var cost=INF
 	var goal=Vector2.ZERO
-	for box in room.grounds:
+	for box in room.green.steps(position.x):
 		if box[1]>=ground or ground-box[1]>83 or box[1]<=y:continue
 		var a=maxf(box[0]+6,left)
 		var b=minf(box[0]+box[2]-6,right)
@@ -73,27 +87,40 @@ func pursue(h):
 	travel("hop",goal)
 	return true
 
-func arrive(y):
+func arrive(y,group=0,slot=0):
 	n=room.n
 	ground=y
-	position.y=-35
-	available=false
+	rank=slot
+	patrol_x=position.x
+	taunt=[71,72,62,74,73,70,75,76][group%8] if not slot else 0
+	var falling=slot==2 and group>=4 and group%3==2
+	position.y=-35 if falling else y
+	available=not falling
+	if type=="C" and group==room.green.waves.size()-1:
+		size_factor=1.61
+		hp=54.
+		rig.scale=Vector2.ONE*size_factor
+		get_child(1).shape.size=Vector2(22,49)*size_factor
+		get_child(1).position.y=-24.5*size_factor
 	strike_id={"A":82,"B":83,"C":84}[type]
 	rig.village=type
 	special={"A":77,"B":0,"C":78}[type]
-	due=n+randi_range(2100,3700)
-	set_state("drop")
+	due=n+70
+	set_state("drop" if falling else "idle")
 	sync()
 
 func hit(value,source,attack):
 	if state in ["drop","roll"]:return false
+	room.green.alerted=true
 	if type=="C" and state!="rest" and (source-position.x)*dir>=0 and attack!=84:
 		room.mix.cue("block")
 		room.spark(position+Vector2(dir*19,-21),"f2b65a",175)
 		value*=.15
 	var accepted=super.hit(value,source,attack)
 	if accepted and available and type!="C":
-		position.x+=sign(position.x-source)*5
+		var sign_x=signf(position.x-source)
+		var knock=sign_x*(38 if attack==6 else (14 if attack==4 else 5))
+		if room.green.has_floor(position.x+knock,ground):position.x+=knock
 		position.y=ground
 		pause_end=n+225
 		set_state("flinch")
@@ -125,7 +152,11 @@ func tick(now):
 		sync()
 		return
 	if state=="drop":
-		var f=clampf(state_age/500.,0,1)
+		if state_age<360:return
+		if absf(position.x-room.hero.position.x)<45:
+			position.x=clampf(position.x+(-6 if room.hero.position.x>=position.x else 6),patrol_x-110,patrol_x+95)
+			ground=260
+		var f=clampf((state_age-360)/500.,0,1)
 		position.y=lerpf(-35.,float(ground),f*f)
 		if f>=1:
 			set_state("rest")
@@ -139,16 +170,41 @@ func tick(now):
 	var dist=absf(dx)
 	var conf=R.TARGETS[type]
 	var visible_now=room.on_screen(position.x)
-	var line=absf(ground-h.position.y)<44
+	var line=absf(ground-h.position.y)<(29 if h.is_on_floor() else 44)
 	walked=-1
 	if state=="idle":
 		if dx!=0:dir=1 if dx>0 else -1
-		if dist<420 and h.alive() and (dist<178 or type=="B" or room.n-due>0):
+		if room.green.left_edge<0:
+			if not acted and taunt and visible_now and n>=due:
+				acted=true
+				var other=room.targets[1] if taunt==62 and room.targets.size()>1 and room.targets[1].available else null
+				play_joke(taunt if taunt!=62 or other else 74,other)
+			if comedy:joke_tick()
+			else:
+				var x=move_toward(position.x,patrol_x+sin(n*.0024+rank)*29,.7)
+				if room.green.has_floor(x,ground):
+					dir=1 if x>=position.x else -1
+					position.x=x
+					walked=n
+			sync()
+			return
+		if dist<580 and h.alive():
+			if comedy and dist>110 and n-start<(3200 if comedy in [62,63] else R.ms(comedy)):
+				joke_tick()
+				sync()
+				return
 			if comedy:stop_joke()
 			if pursue(h):return
 			if type!="C" and dist<45 and h.move_id in [1,2,7,8,10,11,14,15] and h.start!=observed and h.n-h.start>=50:
 				observed=h.start
 				if randf()<[.10,.2,.25][room.stage_no-1] and evade():return
+			if type=="B" and dist<116 and n-last_jump>1200 and ground==260:
+				var retreat=position.x-dir*.85
+				if retreat>room.green.left_edge+30 and retreat<room.green.limit-10 and room.green.has_floor(retreat,ground):
+					position.x=retreat
+					walked=n
+					sync()
+					return
 			if visible_now and dist<{"A":41,"B":255,"C":119}[type] and line:
 				set_state("wind")
 				damage_done=false
@@ -157,7 +213,7 @@ func tick(now):
 			elif dist>30:
 				var goal=position.x+dir*(.72 if type=="C" else .96)
 				if ground<260 and not room.green.has_floor(goal,ground):
-					if n-last_jump>760:travel("hop",Vector2(goal+dir*24,260))
+					if n-last_jump>760 and room.green.has_floor(goal+dir*24,260):travel("hop",Vector2(goal+dir*24,260))
 				elif ground>=259 and goal>909 and goal<1011:
 					if n-last_jump>760:travel("hop",Vector2(1021 if dir>0 else 899,260))
 				else:

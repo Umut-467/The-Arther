@@ -144,6 +144,8 @@ func head(p):
 	if kind==0:
 		var lag=sin((clock-65)*.012)*.19
 		if mode in [1,2,3,4,5,6]:lag-=.48*sin(PI*clampf(t/float(R.ms(mode)),0,1))
+		if mode==188:lag-=.42*smoothstep(70.,900.,t)
+		if mode in [201,202]:lag+=sin(t*.033)*.41
 		lag+=turn*.66
 		if mode==44 and t>750:lag=-.42
 		if not portrait:piece(2,p+Vector2(-10,-2),lag-(.23 if walk<0 else 0),1.,Color("b9739c") if alt else Color.WHITE)
@@ -276,7 +278,7 @@ const JACK_STEPS=preload("res://art/jackSteps.png")
 const MARCH=preload("res://art/march.png")
 func _draw():
 	if not baking and kind==0 and not alt and not portrait and not title_pose and acting=="" and not mood and not mouth and not flash and not mode and not air and gun<0 and not turn and clock%3300>=95:
-		var col=(walk/80)%5 if walk>=0 else (clock/100)%12
+		var col=(walk/55)%8 if walk>=0 else (clock/100)%12
 		draw_texture_rect_region(JACK_STEPS,Rect2(-32,-58,72,62),Rect2(col*288,248 if walk>=0 else 0,288,248))
 		return
 	if not baking and not mouth and village!="" and not flash and (mode in [82,83] or lower):
@@ -658,6 +660,12 @@ func _draw():
 		for j in 6:
 			var p=a+Vector2.from_angle(j*TAU/6+now*.63)*(7+(now+j)%4)
 			r(p.x,p.y,3,3,WHITE if j%2 else BLUE)
+	if mode==201:
+		for j in 9:
+			var u=fposmod(t*.005+j*.33,1.)
+			var xx=(1 if j%2 else -1)*(8+u*22)
+			r(xx,-9-18*sin(u*PI),3,3,"bdffff")
+		for k in 12:r(-23+k*4,-10+sin(t*.028+k)*2,5,4,"74dcec")
 	if flash>0:
 		for j in 7:
 			var d=Vector2.from_angle(j*TAU/7+clock*.004)

@@ -102,6 +102,18 @@ func run():
 			a.phase=1
 			a.lower=i==11
 	await snapshot("strikes")
+	stage.free()
+	stage=Node2D.new()
+	view.add_child(stage)
+	stage.scale=Vector2.ONE*3
+	view.size=Vector2i(1296,192)
+	for j in 6:
+		var a=figure(stage,6,36+72*j,58 if j<5 else 32,0,0)
+		if j==5:a.portrait=true
+		else:
+			a.acting="rest"
+			a.walk=j*80
+	await snapshot("neighbours")
 	game.mix.finish()
 	OS.delay_msec(280)
 	quit()

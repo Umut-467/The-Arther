@@ -1,6 +1,25 @@
 extends Node
 const VARIANTS={"light":5,"heavy":5,"kick":4,"upper":3,"energy":3,"air":6,"metal":5,"shield":4,"fall":5}
 var bank={}
+var last_index={}
+var effort_until=0
+var exertion
+const EVENTS={"splash":["drop","puff","dash"],"skid":["air1","air3","step"],"splinter":["wood","knock","impact"],"pot":["vase","glass","clack"],"loot":["bell","coin","buy"]}
+const VOICES={"jump":[0,3,4],"hurt":[10,11,13],"power":[10,12,11],"punch":[2,5,8],"kick":[3,6,9],"joy":[0,4,7],"tired":[2,6,8],"surprise":[11,12,13]}
+func pick(key,count):
+	var i=randi()%count
+	if last_index.get(key,-1)==i:i=(i+1+randi()%(count-1))%count
+	last_index[key]=i
+	return i
+func effort(key):
+	if stamp<effort_until and key not in ["power","hurt","joy"]:return
+	var list=VOICES[key]
+	var index=list[pick("voice_"+key,list.size())]
+	exertion.stream=bank["v0_"+str(index)]
+	exertion.pitch_scale=1.06 if key!="hurt" else .85
+	exertion.volume_db=-13 if key!="power" else -6
+	exertion.play()
+	effort_until=stamp+(600 if key in ["power","joy"] else 265)
 var voices=[]
 var fx=[]
 var priorities=[]
@@ -35,6 +54,8 @@ func _ready():
 		fx.append(player("effects"))
 		priorities.append(8)
 	voice=player("voice")
+	exertion=player("voice")
+	for k in ["dusk","pulse","win","lose","bob"]:bank["music_"+k]=load("res://audio/"+k+".ogg")
 	for i in 3:songs.append(player("music"))
 	for n in ["hum","jet","wind"]:
 		var a=player("ambience" if n=="wind" else "effects")
@@ -84,6 +105,7 @@ func sustain(key,on):
 	elif not on:loops[key].stop()
 
 func quiet():
+	exertion.stop()
 	for k in ["hum","jet"]:sustain(k,false)
 	voice.stop()
 	for p in fx:p.stop()
@@ -92,7 +114,8 @@ func cue(key,priority=2,pitch=1.,gain=0.0):
 	if key=="":return
 	if priority>0 and stamp-played.get(key,-60)<60:return
 	played[key]=stamp
-	if VARIANTS.has(key):key+=str(randi()%VARIANTS[key])
+	if EVENTS.has(key):key=EVENTS[key][pick(key,EVENTS[key].size())]
+	if VARIANTS.has(key):key+=str(pick(key,VARIANTS[key]))
 	var ch=-1
 	for i in 24:
 		if not fx[i].playing:
