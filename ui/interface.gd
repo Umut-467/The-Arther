@@ -215,7 +215,7 @@ func title():
 	var keys=["quick/map","quick/characters","quick/badges","settings"]
 	for j in 4:btn(304+j%2*151,206+j/2*45,144,37,labels[j],keys[j],2 if j<2 else 0,13)
 	if g.has_main:btn(304,297,144,33,"Yeni Oyun","new",3,12)
-	btn(455,297,144,33,"Geliştirici","developer",0,11)
+	if OS.is_debug_build():btn(455,297,144,33,"Geliştirici","developer",0,11)
 	if g.has_cheat:btn(16,310,152,31,"Hileli kayda dön","cheated",3,11)
 	for j in 10:
 		var x=32+(j*109)%236
@@ -307,7 +307,7 @@ func world():
 		label(best,166,232,12,DIM)
 		var cond="Hikâye açıldığında oynanabilir." if not i and not g.stage else "Önce %d-%d etabını tamamla."%([i+1,g.stage] if g.stage else [i,R.LEVELS[i-1].size()])
 		var open=i==0 and p.unlocked(g.stage+1)
-		if open:cond=["Festival yolu   •   12 düşman","Bob’un dükkânı   •   18 düşman","21 düşman   •   WOODEN GUARDIAN"][g.stage]
+		if open:cond=["Festival yolu   •   20 düşman","Bob’un dükkânı   •   26 düşman","32 düşman   •   Ahşap Muhafız"][g.stage]
 		label(cond,166,257,12,TEXT)
 		btn(166,291,211,34,"Karakter ve kostüm","characters",2)
 		btn(389,291,198,34,"Oyna" if open else "Kilitli","green" if open else "",1 if open else 4,13,13 if open else 8)
@@ -633,7 +633,7 @@ func results():
 	if not won:icon(8,176,186,RED)
 	mid("Test odası" if p.d.stage==R.LAB else p.d.stage+"  "+R.LEVELS[0][g.room.stage_no-1],93,83,166,15,MINT)
 	if won and p.d.stage=="1-3":
-		mid("51 düşman   •   1 boss",80,237,195,12,GOLD)
+		mid("78 düşman   •   1 boss",80,237,195,12,GOLD)
 	var stats=p.d.run
 	for i in 5:
 		var val=[R.time_text(stats[0]),stats[1],stats[2],stats[3],"Bayrak" if p.d.flag else "Giriş"][i]

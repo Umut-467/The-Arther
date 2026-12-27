@@ -114,6 +114,7 @@ func layout():
 	world_layer.offset+=inset-prior
 
 func go(to):
+	if to in ["map","badges","characters"] and p.d.is_empty():to="title"
 	if screen=="play" and to!="play":
 		p.join_write()
 		if p.dirty:p.save()

@@ -19,10 +19,19 @@ func snap(tag):
 	RenderingServer.render_loop_enabled=false
 	if status!=OK:check(false,"capture "+tag)
 func stage(level):
-	g.go("map")
-	g.p.fresh("main")
-	g.p.select_level("1-"+str(level))
-	g.enter_room()
+	g.go("title")
+	g.act("fresh")
+	if level==1:
+		g.act("theme/0")
+		await frames(2)
+		await snap("00-map")
+		g.act("stage/0")
+		await frames(2)
+		await snap("00-stage")
+		g.act("green")
+	else:
+		g.p.select_level("1-"+str(level))
+		g.enter_room()
 	if g.screen=="film":
 		await frames(10)
 		await snap("01-lab")
@@ -91,6 +100,33 @@ func corner(dir):
 	g.keys.release_all()
 	await snap("05-escape"+str(dir))
 	check(crossed and low<=119,"escape "+str([dir,low,jumps,h.position,b.position,h.hp]))
+func clip(tag,count):
+	for i in count:
+		await snap(tag+"-%03d"%i)
+		await frames(2)
+func poses():
+	await stage(2)
+	var r=g.room
+	var h=r.hero
+	var w=r.green
+	g.p.d.immune=true
+	g.keys.set_key(2,2,true)
+	await clip("jack",26)
+	await frames(22)
+	g.keys.set_key(2,2,false)
+	await clip("jack-strike",11)
+	await frames(27)
+	h.position.x=235
+	await frames(3)
+	var a=r.targets[0]
+	var ok=a.evade()
+	print("V2_DODGE ",ok)
+	await clip("dodge",10)
+	h.position=Vector2(350,139)
+	h.velocity=Vector2.ZERO
+	await frames(4)
+	await clip("pursuit",40)
+	print("V2_PLATFORM ",[h.position,a.position,a.state,a.last_jump])
 func run():
 	RenderingServer.render_loop_enabled=false
 	g=load("res://main.tscn").instantiate()
@@ -107,6 +143,8 @@ func run():
 	check(g.p.options.meter==expected,"persistent meter")
 	await frames(3)
 	await snap("00-settings")
+	g.go("map")
+	check(g.screen=="title","empty profile guard")
 	await stage(1)
 	var r=g.room
 	var h=r.hero
@@ -135,6 +173,7 @@ func run():
 	check(h.move_id==6,"power punch "+str(h.move_id))
 	await snap("07-punch")
 	for dir in [1,-1]:await corner(dir)
+	await poses()
 	print("V2_TOTAL ",total," FAILED ",errors)
 	g.mix.finish()
 	OS.delay_msec(300)

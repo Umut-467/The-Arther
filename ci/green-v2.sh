@@ -16,7 +16,11 @@ run bench xvfb-run -a godot47 --audio-driver Dummy --disable-vsync --fixed-fps 6
 
 failed=0
 run paths xvfb-run -a godot47 --audio-driver Dummy --fixed-fps 60 --script tests/v2.gd || failed=1
+if node -e 'process.exit(typeof require("node:zlib").crc32 === "function" ? 0 : 1)'; then
+  node ci/preview.mjs | tee "$out/clips.log"
+fi
 run journey godot47 --headless --fixed-fps 60 --script tests/journey.gd || failed=1
+grep -Fq 'V2_JOURNEY [stages,seconds,falls,deaths] [3,' "$out/journey.log" || failed=1
 bash ci/export-v2.sh
 {
   cat GELISTIRME_SONUCLARI.md

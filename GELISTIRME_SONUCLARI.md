@@ -24,7 +24,15 @@ Sohbetteki avlu, mağara, alevli geçiş, kapalı kale ve dikenli geçit görsel
 
 Android cihaz kurulumu, fiziksel dokunmatik gecikme, GPU süresi, termal davranış, 15 dakika gerçek zamanlı telefon testi, seslerin kulakla denetlenmesi ve insan oynayışı süresi doğrulanmadı. Otomatik güzergâh denemesi gerçek fizik ve giriş kullanır, hızlandırılmış simülasyondur. Yalnızca won ile biten etaplar tamamlanmış sayılır. Çıktıdaki V2_JOURNEY örnekleri işlem belleğinin tamamını göstermez. Son ölçüm ve paket doğrulamasını derleme çıktısındaki raporun sonunda inceleyin.
 
+## Oyun denemesi
+
+İlk tam otomatik koşuda üç etap 473,98 / 529,37 / 607,58 saniye sürdü. Toplam 26 dakika 51 saniyede 78 muhafız ve boss yenildi. Simülasyonda 6 tehlikeye düşüş ve bir yenilgi kaydedildi. Boş kayıtla harita geçişinde bulunan erişim hatası için koruma ve başlangıç testi eklendi. Aşama kartlarındaki muhafız sayıları düzeltildi. Kısa şarj eşiği 250 ms, tam güç 1200 ms. İlk tam koşunun ayrı katman deneyinde 152,9 çizim, medyan 13,50 ms, p95 18,26 ms görüldü. Godot'un kısa testteki fizik zaman sayacı ilk yüklemeyi de içerebildiği için doğrudan kare süresiyle karşılaştırılmamalı.
+
+Rapor arşivindeki jack, dodge ve pursuit görüntüleri oyun motorundan alınır. Takla pozu için kaçış komutu testten verilir. Takipte hedef çatıya yerleştirilir ve muhafız kendi yolunu bulur. Köşe kontrolünde normal hasar ve fizik açık, poz çekiminde ayrı korumalı test profili kullanılır. Hareketli PNG desteklenmediğinde arşivde kareler ayrı olabilir.
+
 ## Dosyalar
+
+- ci/preview.mjs
 
 - tests/profile_v2.gd
 - .github/workflows/green-v2.yml
