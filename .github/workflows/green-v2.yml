@@ -39,7 +39,7 @@ jobs:
           name: Godot-reports
           path: ${{ runner.temp }}/results
       - uses: actions/upload-artifact@v4
-        if: success() && hashFiles('ci/green-v2.sh') != ''
+        if: success() && env.EXPORT_DONE == 'yes'
         with:
           name: TheArther-V2
           path: ${{ runner.temp }}/TheArther-V2.apk
