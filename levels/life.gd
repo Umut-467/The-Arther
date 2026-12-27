@@ -25,7 +25,7 @@ func _process(_dt):
 	var block=roundi((cam+290-666)/1100.)
 	var at=666+1100*block
 	var stride=n*.00057+block
-	walker.visible=abs(at-cam-290)<379
+	walker.visible=abs(at-cam-290)<379 and room.green.has_floor(at+sin(stride)*72,260)
 	if walker.visible:
 		walker.position=Vector2(at+sin(stride)*72,257)
 		walker.walk=n

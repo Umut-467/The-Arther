@@ -44,6 +44,7 @@ func setup(world,i,desc):
 	add_child(rig)
 	rig.scale=Vector2.ONE*size_factor
 	rig.variant=i%2
+	if room.green:rig.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	collision_layer=4
 	collision_mask=1
 	var shape=CollisionShape2D.new()

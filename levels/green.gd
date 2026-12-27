@@ -61,9 +61,9 @@ func setup(r):
 		else:break
 	limit=r.end_x
 	z_index=-1
-	var decor=preload("res://levels/village.gd").new()
+	decor=preload("res://levels/village.gd").new()
 	decor.level=level
-	decor.finish=r.end_x
+	decor.finish=3000
 	decor.z_index=-2
 	r.add_child(decor)
 
@@ -253,3 +253,31 @@ func timber_draw():
 	if secret:
 		rect(1560,210,89,10,"ac713e")
 		if not room.profile.d.ledger.has("secretPath"):coin(1597,188,room.n)
+
+var decor
+func panels(r,back,front):
+	if not ResourceLoader.exists("res://art/village%d2.png"%level):return
+	back.hide()
+	front.hide()
+	decor.baked=true
+	decor.queue_redraw()
+	for i in 3:
+		var strip=Sprite2D.new()
+		strip.texture=load("res://art/village%d%d.png"%[level,i])
+		strip.scale=Vector2.ONE/2.2
+		strip.position.x=i*1000
+		strip.centered=false
+		strip.z_index=-3
+		r.add_child(strip)
+
+func lesson(r):
+	if not ResourceLoader.exists("res://art/v2lesson.png"):return false
+	var strip=Sprite2D.new()
+	strip.texture=load("res://art/v2lesson.png")
+	strip.centered=false
+	strip.vframes=4
+	strip.frame=r.profile.d.hero
+	strip.position=Vector2(910,77)
+	strip.scale=Vector2.ONE/3.
+	r.add_child(strip)
+	return true

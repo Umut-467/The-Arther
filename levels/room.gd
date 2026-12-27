@@ -36,6 +36,8 @@ var crates=R.CRATES.duplicate()
 var pickups=R.PICKUPS.duplicate()
 var grounds=R.GROUNDS.duplicate(true)
 var green
+var backdrop
+var scenery
 var shop_here=true
 
 func setup(owner_node):
@@ -59,14 +61,14 @@ func setup(owner_node):
 	create_body(door_zone,[R.DOOR-47,175,94,90])
 	door_zone.collision_layer=0
 	door_zone.collision_mask=2
-	var backdrop=Node2D.new()
+	backdrop=Node2D.new()
 	add_child(backdrop)
 	backdrop.z_index=-2
 	backdrop.draw.connect(func():
 		for x in [-90,205,552,1140,1513,1890,2440,2910,3420]:
-			if x>end_x:continue
+			if x>=3000:continue
 			backdrop.draw_texture(OAK,Vector2(x,0))
-		for x in range(0,end_x,1760):backdrop.draw_texture(FENCE,Vector2(x,0)))
+		for x in range(0,mini(end_x,3000),1760):backdrop.draw_texture(FENCE,Vector2(x,0)))
 	storefront.z_index=-1
 	storefront.position=Vector2(R.DOOR,260)
 	storefront.scale=Vector2(SHOP_WIDTH/262.,.79)
@@ -75,11 +77,12 @@ func setup(owner_node):
 	add_child(storefront)
 	storefront.visible=shop_here
 	# Godot retains the drawing commands until explicitly invalidated.
-	var scenery=preload("res://levels/scenery.gd").new()
+	scenery=preload("res://levels/scenery.gd").new()
 	scenery.tiles=grounds
 	scenery.stage_no=stage_no
 	scenery.z_index=-1
 	add_child(scenery)
+	if green:green.panels(self,backdrop,scenery)
 	instruction.z_index=-1
 	add_child(instruction)
 	if stage_no<=1:lesson_art()
@@ -152,6 +155,7 @@ func nearest(direction):
 	return pick
 
 func spark(pos,color,life):
+	if fx.size()>=32 or absf(pos.x-camera-310)>620:return
 	fx.append([pos,color,n,life])
 
 func gold_flash(pos):
@@ -308,7 +312,7 @@ func tick(dt,keys):
 		return
 	profile.d.run[0]+=dt
 	if lift<0 and abs(hero.position.x-528)<30 and hero.is_on_floor():lift=n
-	if lift>=0 and n-lift>=500:
+	if lift>=0 and n-lift>=500 and camera<710:
 		var t=(n-lift-500)%3400
 		if t<dt or abs(t-1700)<dt/2:mix.cue("jet",3)
 		var f=clampf((t%1700)/1300.,0,1)
@@ -334,7 +338,7 @@ func tick(dt,keys):
 	for i in range(fx.size()-1,-1,-1):
 		if n-fx[i][2]>=fx[i][3]:fx.remove_at(i)
 	# Static terrain, signs and pickups retain their commands between animation steps.
-	if camera!=last_render or shots.size() or fx.size() or n/33!=(n-dt)/33 or hero.revive>=0:
+	if shots.size() or fx.size() or blasts.size() or n/33!=(n-dt)/33 or hero.revive>=0:
 		last_render=camera
 		queue_redraw()
 
@@ -351,15 +355,17 @@ func _draw():
 		plate(943,250,24,21,DARK,RED)
 		mid("!",943,250,24,15,GOLD)
 
-	draw_shop()
-	timber(500,panel.position.y-4,55)
-	for j in range(4):
-		rect(507+j*13,panel.position.y+5,4,5,GOLD)
-
-	flag(checkpoint,260,n-flag_time if profile.d.flag else -1,n)
-	if profile.d.flag and n-flag_time<800:mid("Kaydedildi",checkpoint-34,161,84,11,MINT)
+	if near:draw_shop()
+	var view=320+camera
+	var radius=410+god.inset.x*.5
+	if absf(527-view)<radius:
+		timber(500,panel.position.y-4,55)
+		for j in range(4):rect(507+j*13,panel.position.y+5,4,5,GOLD)
+	if absf(checkpoint-view)<radius:
+		flag(checkpoint,260,n-flag_time if profile.d.flag==checkpoint else -1,n)
+		if profile.d.flag==checkpoint and n-flag_time<800:mid("Kaydedildi",checkpoint-34,161,84,11,MINT)
 	for x in crates:
-		if abs(x-camera-320)>355:continue
+		if abs(x-view)>radius:continue
 		if "box%d"%x in profile.d.ledger:continue
 		var y=173 if x==670 else 221
 		if green and x>1200:
@@ -377,11 +383,11 @@ func _draw():
 			rect(x-19,y+2+i,38,4,"ffb856")
 			for q in [-16,14]:rect(x+q,y+3+i,2,2,"6f3f3a")
 	for c in coins:
-		if abs(c[0].x-camera-320)>400:continue
+		if abs(c[0].x-view)>radius:continue
 		var z=coin_pos(c)
 		coin(z.x-6,z.y-7,n)
 	for a in pickups:
-		if abs(a[0]-camera-320)>360:continue
+		if abs(a[0]-view)>radius:continue
 		if "pickup%d"%a[0] in profile.d.ledger:continue
 		var y=(187 if a[0] in [590,1240] else 236)+roundi(sin(n*.005+a[0])*3)
 		var x=a[0]
@@ -489,6 +495,7 @@ func pickup_art(id,at,ms):
 	draw_set_transform(Vector2.ZERO)
 
 func lesson_art():
+	if green and green.lesson(self):return
 	# Static miniatures use the actual skeleton. They do not run an AI or collision step.
 	for i in 4:
 		var x=1060-102+i*68

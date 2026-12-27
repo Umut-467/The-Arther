@@ -7,6 +7,7 @@ const RED="ec3142"
 const BLUE="39f6ee"
 const Motion=preload("res://actors/jack_motion.gd")
 const CAST=preload("res://art/cast.svg")
+var baking=false
 var village=""
 var lower=false
 var draw_back=0.
@@ -57,7 +58,8 @@ func pose(k,c,m,elapsed,now,dir=1):
 	# Retain idle/portrait commands until a visible pose changes.
 	var frame_key=clock/100 if m==0 and walk<0 and air==0 and shot_age>=220 else clock
 	if portrait:frame_key=int((clock+variant*620)%3300<95)
-	var key=[frame_key,k,c,m,dir,phase,flash,gun,mouth,acting,mood,portrait,title_pose,variant,village,lower]
+	if not m and walk>=0 and not air and gun<0 and not turn and not acting and clock%3300>95:frame_key=walk/(55 if k==0 else 80)
+	var key=[frame_key,air,turn,walk>=0,k,c,m,dir,phase,flash,gun,mouth,acting,mood,portrait,title_pose,variant,village,lower]
 	if previous_pose==key:return
 	previous_pose=key
 	queue_redraw()
@@ -149,7 +151,13 @@ func head(p):
 	var blink=(clock+variant*620)%3300<95 or mode in [26,52,53,64,74] or mood==3
 	for dx in [1,7]:
 		var pos=p+Vector2(dx,4)
-		if blink and kind<4:
+		if village!="" and mode in [64,74]:
+			band(pos+Vector2(-2,0),pos+Vector2(0,-2),1.6,INK)
+			band(pos+Vector2(0,-2),pos+Vector2(2,0),1.6,INK)
+		elif village!="" and not blink:
+			r(pos.x-2,pos.y-4,5,9,"fff9e1")
+			r(pos.x,pos.y-4,2,8,"191626")
+		elif blink and (kind<4 or village!=""):
 			band(pos-Vector2(1.6,.1),pos+Vector2(1.6,-.4),1.65,INK)
 		else:
 			draw_rect(Rect2(pos-Vector2(2.7,4),Vector2(5.4,8)),Color("fffdf9"))
@@ -161,7 +169,17 @@ func head(p):
 		if not kind and mode in [3,5] and phase==1:
 			draw_circle(lip,3.6,Color(INK))
 			draw_circle(lip+Vector2(-1,1),1.5,Color("ff697a"))
-		elif mouth or mode in [35,53,64,71,74]:
+		elif mode==71:
+			var u=smoothstep(65.,186.,t)-smoothstep(422.,558.,t)
+			var tip=lip+Vector2(8*u,(4+sin(t*.038))*u)
+			band(lip,tip,5,INK)
+			band(lip,tip,3.3,"ff5a65")
+		elif mode in [64,74]:
+			var beat=abs(sin(t*.016))
+			band(lip,lip+Vector2(0,beat*3),5,INK)
+			band(lip-Vector2(2,1),lip+Vector2(2,-1),1.7,WHITE)
+			band(lip+Vector2(-1,beat*3),lip+Vector2(1,beat*3),1.5,"f77169")
+		elif mouth or mode in [35,53]:
 			band(lip+Vector2(0,-.65),lip+Vector2(0,mouth*.55),3.7,INK)
 			band(lip+Vector2(-.7,.8),lip+Vector2(.8,.8),1.1,"f77169")
 		elif mood==3:
@@ -257,15 +275,15 @@ const STRIKES=preload("res://art/strikes.png")
 const JACK_STEPS=preload("res://art/jackSteps.png")
 const MARCH=preload("res://art/march.png")
 func _draw():
-	if kind==0 and not alt and not portrait and not title_pose and acting=="" and not mood and not mouth and not flash and not mode and not air and gun<0 and not turn and clock%3300>=95:
+	if not baking and kind==0 and not alt and not portrait and not title_pose and acting=="" and not mood and not mouth and not flash and not mode and not air and gun<0 and not turn and clock%3300>=95:
 		var col=(walk/80)%5 if walk>=0 else (clock/100)%12
 		draw_texture_rect_region(JACK_STEPS,Rect2(-32,-58,72,62),Rect2(col*288,248 if walk>=0 else 0,288,248))
 		return
-	if not mouth and village!="" and not flash and (mode in [82,83] or lower):
+	if not baking and not mouth and village!="" and not flash and (mode in [82,83] or lower):
 		var col=11 if lower else (roundi(8*draw_back) if mode==83 else 9+(t/90)%2)
 		draw_texture_rect_region(STRIKES,Rect2(-33,-61,86,68),Rect2(col*258,"ABC".find(village)*204,258,204))
 		return
-	if mouth==0 and village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
+	if not baking and mouth==0 and village!="" and mode==0 and not lower and flash==0 and (clock+variant*620)%3300>=95:
 		var col=4+(walk/80)%8 if walk>=0 else (clock/136)%4
 		draw_texture_rect_region(MARCH,Rect2(-32,-58,72,62),Rect2(col*288,"ABC".find(village)*248,288,248))
 		return
@@ -422,7 +440,11 @@ func _draw():
 		lean=-4
 		a=Vector2(hip-10,-18)
 		if mode==72:
-			a.x-=0 if abs(t-450)<80 or abs(t-750)<80 else 8
+			var pat=minf(absf(t-450.),absf(t-750.))
+			var strike=1.-smoothstep(20.,133.,pat)
+			a=Vector2(hip-21+strike*13,-21+strike*9)
+			b=Vector2(14,-18-strike*5)
+			lean-=strike*3
 	elif mode==75:
 		left.y-=maxf(0,wave)*9;right.y-=maxf(0,-wave)*9
 		a=Vector2(-16,-38+wave*12);b=Vector2(15,-38-wave*12)
@@ -572,7 +594,7 @@ func _draw():
 	var jacket=cloth if kind!=0 else "d56520"
 	var hi=trim if kind!=0 else "ffb837"
 	if kind==4:
-		jacket={"A":"874022","B":"587c33"}.get(village,"383653")
+		jacket={"A":"272534","B":"234d42"}.get(village,"383653")
 		hi="586281"
 	if kind==5:
 		jacket="343750"

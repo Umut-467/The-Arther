@@ -36,7 +36,7 @@ func _draw():
 		rect(x-3,172,12,13,GOLD)
 		rect(x,173,6,10,TEXT)
 	if stage_no==1:
-		for j in [0,5,7]:
+		for j in [0,5]:
 			var u=[153,496,700,1100,1300,1665,1840,2210][j]
 			post(u,185,260,2)
 			board(u,180,91,30,-.04)

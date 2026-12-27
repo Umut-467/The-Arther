@@ -5,6 +5,7 @@ const MIX=preload("res://audio/mixer.gd")
 const UI=preload("res://ui/interface.gd")
 const CONTROLS=preload("res://combat/controls.gd")
 const CARDS=preload("res://cinematics/cards.gd")
+var meter=preload("res://ui/performance.gd").new()
 var p=PROFILE.new()
 var mix=MIX.new()
 var keys=CONTROLS.new()
@@ -44,6 +45,13 @@ var gallery=0
 var suite
 var back_time=-1000
 
+func apply_options():
+	keys.size_factor=p.options.buttons*.01
+	if OS.has_feature("mobile"):Engine.max_fps=p.options.fps
+	meter.reset(screen=="play" and p.options.meter)
+	mix.levels(p.options)
+	ui.queue_redraw()
+
 func _ready():
 	if "--verify" in OS.get_cmdline_user_args() or "--capture" in OS.get_cmdline_user_args():
 		p.folder="user://qa/visual/" if "--capture" in OS.get_cmdline_user_args() else "user://qa/"
@@ -57,8 +65,10 @@ func _ready():
 	hud_layer.add_child(ui)
 	ui.setup(self)
 	hud_layer.add_child(movie)
+	hud_layer.add_child(meter)
+	meter.game=self
 	p.settings(true)
-	mix.levels(p.options)
+	apply_options()
 	cards.finished.connect(func():go(return_screen))
 	go("title")
 	if "--verify" in OS.get_cmdline_user_args() or "--capture" in OS.get_cmdline_user_args():
@@ -115,6 +125,7 @@ func go(to):
 		room.hero.contact=-1
 		room.visible=to in ["play","pause","cheat","lost","won"]
 	screen=to
+	meter.reset(to=="play" and p.options.meter)
 	layout()
 	opened=now
 	age=0
@@ -200,6 +211,19 @@ func act(id):
 	var part=id.split("/")
 	var j=int(part[1]) if part.size()>1 else 0
 	match part[0]:
+		"option":
+			var opt=part[1]
+			var choices={"buttons":[90,100,110,120],"opacity":[45,65,85,100],"fps":[60,90,120]}
+			if choices.has(opt):
+				var items=choices[opt]
+				p.options[opt]=items[(items.find(p.options[opt])+1)%items.size()]
+			else:p.options[opt]=not p.options[opt]
+			p.settings()
+			apply_options()
+			mix.cue("tap",2)
+		"quick":
+			if p.open("main"):go(part[1])
+			elif p.fresh("main"):go(part[1])
 		"back":back()
 		"new":
 			if has_main:go("confirm")
@@ -397,7 +421,7 @@ func _draw():
 	if screen in ["film","shop","characters"]:return
 	if inset.x>0:
 		draw_texture_rect(SKY,Rect2(-inset.x/2,0,640+inset.x,360),false)
-	sky(room.n if room and room.visible else now,mini(room.camera,1130) if room and room.visible else 0)
+	sky(room.n if room and room.visible else now,int(pingpong(room.camera,785)) if room and room.visible else int(pingpong(now*.015,785)))
 	if screen=="title" or screen=="confirm" or screen=="developer":
 		draw_texture(OAK,Vector2(-123,0))
 		draw_texture(OAK,Vector2(538,0))
